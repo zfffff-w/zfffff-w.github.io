@@ -4,6 +4,8 @@ on:
     paths:
       - '.tmp_parts/**'
   workflow_dispatch:
+permissions:
+  contents: write
 jobs:
   deploy:
     runs-on: ubuntu-latest
@@ -12,15 +14,18 @@ jobs:
       - name: Rebuild index.html
         run: |
           ls .tmp_parts/part*.b64 >/dev/null 2>&1 || { echo "no parts"; exit 0; }
-          cat .tmp_parts/part*.b64 | tr -d '\n' | base64 -d > /tmp/site.gz
-          gunzip -t /tmp/site.gz || { echo "incomplete archive, waiting"; exit 0; }
+          cat .tmp_parts/part*.b64 | tr -d '\n' > /tmp/site.b64
+          wc -c /tmp/site.b64
+          base64 -d /tmp/site.b64 > /tmp/site.gz
+          gunzip -t /tmp/site.gz
           gunzip -c /tmp/site.gz > index.html
+          wc -c index.html
       - name: Commit
         run: |
           if git diff --quiet -- index.html; then echo "no change"; exit 0; fi
           git config user.name "site-bot"
           git config user.email "site-bot@users.noreply.github.com"
           git add index.html
-          git commit -m "[skip ci] update index.html"
+          git commit -m "Update site index.html"
           git pull --rebase || true
           git push
