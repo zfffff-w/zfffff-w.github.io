@@ -5,419 +5,713 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>期末复习 · 食品三科刷题</title>
 <style>
-  :root{
-    --bg:#f3f7f1; --bg2:#eef4ec; --ink:#10231b; --ink-2:#3d544a; --ink-3:#78908a;
-    --card:#ffffff; --card-2:#fbfdfa; --line:#e0eae1; --line-2:#eef4ee;
-    --brand:#136b4f; --brand-2:#1c8763; --brand-soft:#e3f3e9; --brand-ink:#0d4e3a;
-    --amber:#c07a1e; --amber-soft:#fdf1de;
-    --red:#bd4437; --red-soft:#fbeae7;
-    --shadow:0 1px 2px rgba(16,35,27,.04), 0 12px 30px -18px rgba(16,35,27,.28);
-    --shadow-lg:0 2px 4px rgba(16,35,27,.05), 0 26px 60px -28px rgba(16,35,27,.35);
-    --r:18px;
-  }
-  html[data-theme="dark"]{
-    --bg:#0b1512; --bg2:#0e1a16; --ink:#eaf3ee; --ink-2:#b7c9c0; --ink-3:#7e948b;
-    --card:#121f1a; --card-2:#152420; --line:#22352d; --line-2:#1b2b24;
-    --brand:#5cc79d; --brand-2:#7ad8b3; --brand-soft:#153528; --brand-ink:#a8ecd0;
-    --amber:#e0a24e; --amber-soft:#2b2214;
-    --red:#e0796c; --red-soft:#2e1a17;
-    --shadow:0 1px 2px rgba(0,0,0,.2), 0 12px 30px -18px rgba(0,0,0,.6);
-    --shadow-lg:0 2px 4px rgba(0,0,0,.3), 0 26px 60px -28px rgba(0,0,0,.7);
-  }
-  *{box-sizing:border-box}
-  html,body{margin:0;padding:0}
-  body{
-    background:var(--bg); color:var(--ink);
-    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif;
-    -webkit-font-smoothing:antialiased; line-height:1.65;
-    min-height:100vh; display:flex; flex-direction:column;
-  }
-  body::before{
-    content:""; position:fixed; inset:0; z-index:-1; pointer-events:none;
-    background:
-      radial-gradient(900px 500px at 8% -5%, rgba(28,135,99,.14), transparent 60%),
-      radial-gradient(800px 480px at 100% 0%, rgba(192,122,30,.10), transparent 55%),
-      linear-gradient(180deg, var(--bg2), var(--bg) 40%);
-  }
-  html[data-theme="dark"] body::before{
-    background:
-      radial-gradient(900px 520px at 10% -8%, rgba(70,190,145,.16), transparent 62%),
-      radial-gradient(760px 500px at 100% 0%, rgba(224,162,78,.08), transparent 60%),
-      linear-gradient(180deg, #0b1512, #0b1512 50%);
-  }
-  a{color:inherit}
-  button{font-family:inherit}
-  ::selection{background:rgba(28,135,99,.22)}
+/* =========================================================
+   期末复习 · 编辑排版风格设计系统
+   暖纸底 + 墨绿 / 柿红 / 靛蓝三科色 + 宋体大标题
+   ========================================================= */
+:root{
+  --paper:#f2ecdf;
+  --paper-2:#e9e1cf;
+  --sheet:#fbf7ee;
+  --sheet-2:#f5efe3;
+  --ink:#1d261f;
+  --ink-2:#475044;
+  --ink-3:#7c8273;
+  --rule:#d5ccb8;
+  --rule-soft:#e6decd;
+  --accent:#1f5a44;
+  --accent-2:#2e7b5e;
+  --accent-soft:#e3eee4;
+  --red:#bf472e;
+  --red-soft:#f7e3d8;
+  --amber:#a9761f;
+  --amber-soft:#f6ebd5;
+  --blue:#2c4f79;
+  --shadow:0 1px 0 rgba(29,38,31,.04), 0 22px 46px -34px rgba(29,38,31,.38);
+  --shadow-sm:0 1px 0 rgba(29,38,31,.05);
+  --r:4px;
+  --serif:"Noto Serif SC","Source Han Serif SC","Songti SC","STSong","SimSun",Georgia,serif;
+  --sans:"Noto Sans SC","PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;
+  --mono:ui-monospace,"SF Mono","Cascadia Mono","Roboto Mono",Menlo,Consolas,monospace;
+}
+body[data-subj="chem"]{--accent:#ad442d;--accent-2:#c55a41;--accent-soft:#f5e4d9;}
+body[data-subj="eng"]{--accent:#2c4f79;--accent-2:#406897;--accent-soft:#e4ecf5;}
+[data-k="safety"]{--k:#1f5a44;--k-soft:#e3eee6;}
+[data-k="chem"]{--k:#ad442d;--k-soft:#f5e4d9;}
+[data-k="eng"]{--k:#2c4f79;--k-soft:#e4ecf5;}
 
-  .topbar{
-    position:sticky; top:0; z-index:40;
-    backdrop-filter:saturate(1.4) blur(14px); -webkit-backdrop-filter:saturate(1.4) blur(14px);
-    background:color-mix(in srgb, var(--bg) 78%, transparent);
-    border-bottom:1px solid var(--line);
-  }
-  .topbar-inner{
-    max-width:1020px; margin:0 auto; padding:12px 22px;
-    display:flex; align-items:center; gap:18px;
-  }
-  .brand{display:flex; align-items:center; gap:10px; text-decoration:none; flex:0 0 auto}
-  .brand-mark{
-    width:34px; height:34px; border-radius:11px; display:grid; place-items:center;
-    background:linear-gradient(145deg, var(--brand), var(--brand-2)); color:#fff;
-    font-weight:900; font-size:15px; letter-spacing:-.5px;
-    box-shadow:0 6px 16px -8px rgba(19,107,79,.8);
-  }
-  .brand-name{font-weight:700; font-size:15.5px; letter-spacing:.01em}
-  .brand-name small{display:block; font-size:11px; color:var(--ink-3); font-weight:400; letter-spacing:.14em; margin-top:-3px}
-  .nav{display:flex; gap:4px; margin-left:auto; overflow:auto; scrollbar-width:none}
-  .nav::-webkit-scrollbar{display:none}
-  .nav button{
-    border:0; background:transparent; color:var(--ink-3); padding:7px 13px; border-radius:999px;
-    font-size:13.5px; cursor:pointer; white-space:nowrap; transition:.18s;
-  }
-  .nav button:hover{color:var(--ink); background:var(--line-2)}
-  .nav button.on{color:var(--brand-ink); background:var(--brand-soft); font-weight:600}
-  html[data-theme="dark"] .nav button.on{color:var(--brand-ink)}
-  .icon-btn{
-    border:1px solid var(--line); background:var(--card); color:var(--ink-2);
-    width:34px; height:34px; border-radius:11px; cursor:pointer; display:grid; place-items:center;
-    font-size:15px; flex:0 0 auto; transition:.18s;
-  }
-  .icon-btn:hover{border-color:var(--brand); color:var(--brand)}
+html[data-theme="dark"]{
+  --paper:#151712;
+  --paper-2:#1c1f18;
+  --sheet:#1e211a;
+  --sheet-2:#25281f;
+  --ink:#f0e9d9;
+  --ink-2:#c8c0ad;
+  --ink-3:#938c7c;
+  --rule:#383c31;
+  --rule-soft:#2b2f25;
+  --accent:#7fc6a4;
+  --accent-2:#9ad9ba;
+  --accent-soft:#1b3328;
+  --red:#ef8e73;
+  --red-soft:#3a211b;
+  --amber:#e0ac58;
+  --amber-soft:#352916;
+  --blue:#8fb5e2;
+  --shadow:0 1px 0 rgba(0,0,0,.35), 0 24px 50px -32px rgba(0,0,0,.85);
+  --shadow-sm:0 1px 0 rgba(0,0,0,.35);
+}
+html[data-theme="dark"] body[data-subj="chem"]{--accent:#f09279;--accent-2:#f5aa92;--accent-soft:#3a221b;}
+html[data-theme="dark"] body[data-subj="eng"]{--accent:#93b9e5;--accent-2:#afcaed;--accent-soft:#1d2c3f;}
+html[data-theme="dark"] [data-k="safety"]{--k:#85caa8;--k-soft:#1c3329;}
+html[data-theme="dark"] [data-k="chem"]{--k:#f09279;--k-soft:#3a221b;}
+html[data-theme="dark"] [data-k="eng"]{--k:#93b9e5;--k-soft:#1d2c3f;}
 
-  main{width:100%; max-width:1020px; margin:0 auto; padding:26px 22px 60px; flex:1}
-  .foot{max-width:1020px; margin:0 auto; padding:0 22px 26px; color:var(--ink-3); font-size:12px}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--paper);
+  color:var(--ink);
+  font-family:var(--sans);
+  font-size:15px;
+  line-height:1.7;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+}
+body::before{
+  content:""; position:fixed; inset:0; z-index:-2; pointer-events:none;
+  background:
+    radial-gradient(760px 460px at 6% -8%, rgba(191,71,46,.075), transparent 60%),
+    radial-gradient(820px 520px at 96% 4%, rgba(31,90,68,.10), transparent 62%),
+    linear-gradient(180deg, var(--paper-2), var(--paper) 420px);
+}
+body::after{
+  content:""; position:fixed; inset:0; z-index:-1; pointer-events:none;
+  background-image:radial-gradient(rgba(29,38,31,.16) .55px, transparent .75px);
+  background-size:5px 5px; opacity:.22; mix-blend-mode:multiply;
+}
+html[data-theme="dark"] body::before{
+  background:
+    radial-gradient(760px 460px at 6% -8%, rgba(239,142,115,.08), transparent 60%),
+    radial-gradient(820px 520px at 96% 4%, rgba(127,198,164,.08), transparent 62%),
+    linear-gradient(180deg, #161913, #151712 420px);
+}
+html[data-theme="dark"] body::after{
+  background-image:radial-gradient(rgba(240,233,217,.2) .55px, transparent .75px);
+  opacity:.16; mix-blend-mode:normal;
+}
+a{color:inherit}
+button{font-family:inherit}
+input{font-family:inherit}
+::selection{background:rgba(191,71,46,.22)}
+:focus-visible{outline:2px solid var(--red); outline-offset:2px}
 
-  /* ===== 首页 ===== */
-  .hero{
-    position:relative; overflow:hidden; border-radius:26px; padding:34px 34px 26px;
-    background:linear-gradient(135deg, #0f5940, #17845f 55%, #2b9a72);
-    color:#eefaf3; box-shadow:var(--shadow-lg);
-  }
-  html[data-theme="dark"] .hero{background:linear-gradient(135deg,#0e3a2b,#11543d 55%,#166348)}
-  .hero::after{
-    content:""; position:absolute; width:420px; height:420px; right:-120px; top:-180px; border-radius:50%;
-    background:radial-gradient(circle, rgba(255,255,255,.16), transparent 62%);
-  }
-  .hero::before{
-    content:""; position:absolute; inset:0; opacity:.35; pointer-events:none;
-    background-image:linear-gradient(rgba(255,255,255,.06) 1px, transparent 1px),linear-gradient(90deg, rgba(255,255,255,.06) 1px, transparent 1px);
-    background-size:36px 36px;
-    mask-image:radial-gradient(circle at 70% 20%, #000, transparent 72%);
-  }
-  .hero-tag{
-    display:inline-flex; align-items:center; gap:7px; font-size:12px; letter-spacing:.16em;
-    padding:5px 11px; border-radius:999px; background:rgba(255,255,255,.13); border:1px solid rgba(255,255,255,.2);
-  }
-  .hero h1{
-    font-family:"Noto Serif SC","Songti SC","STZhongsong","SimSun","Noto Sans SC",serif;
-    font-size:clamp(30px,4.6vw,44px); line-height:1.22; margin:16px 0 8px; font-weight:700; letter-spacing:-.01em;
-  }
-  .hero h1 em{font-style:normal; color:#ffe0a8}
-  .hero p{margin:0; color:rgba(238,250,243,.78); font-size:14px}
-  .hero-actions{display:flex; flex-wrap:wrap; gap:10px; margin-top:22px; position:relative; z-index:1}
-  .btn{
-    border:0; cursor:pointer; border-radius:12px; padding:11px 18px; font-size:14px; font-weight:600;
-    display:inline-flex; align-items:center; gap:7px; transition:.18s; text-decoration:none;
-  }
-  .btn:active{transform:translateY(1px)}
-  .btn.primary{background:#fff; color:#0f5f45; box-shadow:0 10px 24px -12px rgba(0,0,0,.5)}
-  .btn.primary:hover{background:#f4fff9}
-  .btn.ghost{background:rgba(255,255,255,.12); color:#eefaf3; border:1px solid rgba(255,255,255,.26)}
-  .btn.ghost:hover{background:rgba(255,255,255,.2)}
-  .btn.solid{background:var(--brand); color:#fff}
-  .btn.solid:hover{background:var(--brand-2)}
-  .btn.line{background:var(--card); color:var(--ink); border:1px solid var(--line)}
-  .btn.line:hover{border-color:var(--brand); color:var(--brand)}
-  .btn:disabled{opacity:.5; cursor:not-allowed}
-  .hero-stats{
-    display:grid; grid-template-columns:repeat(4,1fr); gap:1px; margin-top:26px;
-    background:rgba(255,255,255,.14); border-radius:16px; overflow:hidden; position:relative; z-index:1;
-  }
-  .hero-stats div{background:rgba(8,48,34,.22); padding:12px 16px}
-  .hero-stats b{display:block; font-size:21px; font-weight:700; line-height:1.2; font-variant-numeric:tabular-nums}
-  .hero-stats span{font-size:11.5px; color:rgba(238,250,243,.68); letter-spacing:.04em}
+/* ===== 顶栏 ===== */
+.topbar{
+  position:sticky; top:0; z-index:40;
+  background:color-mix(in srgb, var(--paper) 91%, transparent);
+  -webkit-backdrop-filter:blur(12px); backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--rule);
+}
+.topbar-inner{
+  max-width:1120px; margin:0 auto; padding:13px 28px;
+  display:flex; align-items:center; gap:26px;
+}
+.brand{display:flex; align-items:center; gap:11px; text-decoration:none; flex:0 0 auto; color:var(--ink)}
+.brand-mark{
+  width:36px; height:36px; border-radius:2px; display:grid; place-items:center;
+  background:var(--accent); color:var(--paper);
+  font-family:var(--serif); font-weight:700; font-size:17px; line-height:1;
+  transition:background .25s;
+}
+.brand-name{display:flex; flex-direction:column; line-height:1.1}
+.brand-name #brandName{font-family:var(--serif); font-weight:700; font-size:17px; letter-spacing:.04em}
+.brand-name small{display:block; font-family:var(--mono); font-size:9.5px; color:var(--ink-3); letter-spacing:.13em; margin-top:4px; text-transform:uppercase}
+.nav{display:flex; align-items:center; gap:22px; margin-left:auto; overflow:auto; scrollbar-width:none}
+.nav::-webkit-scrollbar{display:none}
+.nav button{
+  border:0; background:transparent; color:var(--ink-3); padding:6px 0; cursor:pointer;
+  font-size:13.5px; letter-spacing:.06em; white-space:nowrap; position:relative;
+  border-bottom:2px solid transparent; transition:color .18s, border-color .18s;
+}
+.nav button:hover{color:var(--ink)}
+.nav button.on{color:var(--ink); font-weight:600; border-bottom-color:var(--red)}
+.icon-btn{
+  width:34px; height:34px; border:1px solid var(--rule); background:transparent; color:var(--ink-2);
+  border-radius:2px; cursor:pointer; display:grid; place-items:center; font-family:var(--serif); font-weight:600; font-size:14px; flex:0 0 auto;
+  transition:border-color .18s, color .18s, background .18s;
+}
+.icon-btn:hover{border-color:var(--ink); color:var(--ink); background:var(--sheet)}
 
-  .search-wrap{margin-top:22px; position:relative; z-index:1}
-  .search-box{
-    display:flex; align-items:center; gap:9px; background:rgba(255,255,255,.14);
-    border:1px solid rgba(255,255,255,.24); border-radius:14px; padding:10px 14px;
-  }
-  .search-box input{
-    flex:1; border:0; background:transparent; outline:none; color:#fff; font-size:13.5px; font-family:inherit;
-  }
-  .search-box input::placeholder{color:rgba(238,250,243,.55)}
+main{width:100%; max-width:1120px; margin:0 auto; padding:32px 28px 72px; flex:1}
+.foot{
+  max-width:1120px; width:100%; margin:0 auto; padding:22px 28px 34px;
+  border-top:1px solid var(--rule); color:var(--ink-3); font-size:11.5px; line-height:1.8;
+}
 
-  .section-head{display:flex; align-items:baseline; gap:12px; margin:30px 0 14px}
-  .section-head h2{font-size:17px; margin:0; letter-spacing:.01em}
-  .section-head span{font-size:12.5px; color:var(--ink-3)}
-  .section-head .link{margin-left:auto; font-size:12.5px; color:var(--brand); cursor:pointer; background:none; border:0; padding:0}
+/* ===== 通用组件 ===== */
+.btn{
+  display:inline-flex; align-items:center; justify-content:center; gap:8px;
+  border:1px solid transparent; border-radius:3px; padding:12px 22px;
+  font-size:14px; font-weight:600; letter-spacing:.02em; line-height:1.3;
+  cursor:pointer; background:transparent; color:var(--ink); text-decoration:none;
+  transition:background .18s, color .18s, border-color .18s, transform .18s;
+}
+.btn:active{transform:translateY(1px)}
+.btn.solid,.btn.primary{background:var(--accent); border-color:var(--accent); color:var(--paper)}
+.btn.solid:hover,.btn.primary:hover{background:var(--accent-2); border-color:var(--accent-2)}
+.btn.line{background:transparent; border-color:var(--ink); color:var(--ink)}
+.btn.line:hover{background:var(--ink); color:var(--paper)}
+.btn.ghost{background:transparent; border-color:var(--rule); color:var(--ink-2)}
+.btn.ghost:hover{border-color:var(--ink); color:var(--ink)}
+.btn.text{border-color:transparent; padding:12px 6px; color:var(--ink-2); text-decoration:underline; text-underline-offset:4px; text-decoration-color:var(--rule)}
+.btn.text:hover{color:var(--red); text-decoration-color:var(--red)}
+.btn:disabled{opacity:.38; cursor:not-allowed; transform:none}
+.btn .ar{display:inline-block; transition:transform .18s}
+.btn:hover .ar{transform:translateX(3px)}
+.btn .kbd{background:transparent; border-color:currentColor; color:inherit; opacity:.7}
 
-  .cards{display:grid; grid-template-columns:repeat(auto-fill,minmax(214px,1fr)); gap:12px}
-  .type-card{
-    position:relative; text-align:left; border:1px solid var(--line); background:var(--card);
-    border-radius:var(--r); padding:16px 16px 14px; cursor:pointer; transition:.2s;
-    display:flex; flex-direction:column; gap:10px; color:inherit;
-  }
-  .type-card:hover{transform:translateY(-3px); box-shadow:var(--shadow); border-color:color-mix(in srgb,var(--brand) 40%, var(--line))}
-  .tc-top{display:flex; align-items:center; gap:11px}
-  .tc-icon{
-    width:38px; height:38px; border-radius:12px; display:grid; place-items:center;
-    font-family:"Noto Serif SC","Songti SC","STZhongsong","SimSun",serif; font-weight:700; font-size:17px;
-    background:var(--brand-soft); color:var(--brand-ink);
-  }
-  .tc-name{font-weight:600; font-size:14.5px}
-  .tc-count{font-size:12px; color:var(--ink-3); margin-top:-2px}
-  .tc-desc{font-size:12.5px; color:var(--ink-3); line-height:1.5; min-height:19px}
-  .bar{height:5px; border-radius:99px; background:var(--line-2); overflow:hidden}
-  .bar i{display:block; height:100%; border-radius:99px; background:linear-gradient(90deg,var(--brand),var(--brand-2)); transition:width .5s}
-  .tc-foot{display:flex; align-items:center; justify-content:space-between; font-size:11.5px; color:var(--ink-3)}
-  .tc-foot b{color:var(--brand); font-weight:600}
+.badge{
+  display:inline-flex; align-items:center; font-size:11px; padding:2px 8px; border-radius:2px;
+  background:var(--accent-soft); color:var(--accent); font-weight:600; letter-spacing:.04em; white-space:nowrap;
+}
+.badge.gray{background:var(--rule-soft); color:var(--ink-3); font-weight:400}
+.bar{display:block; height:3px; border-radius:0; background:var(--rule-soft); overflow:hidden}
+.bar i{display:block; height:100%; background:var(--k, var(--accent)); transition:width .45s ease}
+.empty{color:var(--ink-3); font-size:13px; padding:22px 0; text-align:center}
+.panel{
+  background:var(--sheet); border:1px solid var(--rule); border-radius:var(--r);
+  padding:20px 22px; box-shadow:var(--shadow-sm);
+}
+.mini-title{
+  display:flex; align-items:center; gap:8px; margin:0 0 12px; padding-bottom:10px;
+  border-bottom:1px solid var(--rule-soft); font-family:var(--serif); font-size:16px; font-weight:700; color:var(--ink);
+}
+.mini-title span{margin-left:auto; font-family:var(--mono); font-weight:400; color:var(--ink-3); font-size:10.5px; letter-spacing:.06em}
+.link{
+  margin-left:auto; border:0; border-bottom:1px solid var(--rule); background:none; padding:2px 0;
+  color:var(--ink-2); font-size:12.5px; cursor:pointer; white-space:nowrap; transition:color .18s, border-color .18s;
+}
+.link:hover{color:var(--red); border-color:var(--red)}
+.toast{
+  position:fixed; left:50%; bottom:26px; transform:translate(-50%,16px); z-index:90;
+  background:var(--ink); color:var(--paper); padding:9px 18px; border-radius:3px; font-size:13px;
+  opacity:0; pointer-events:none; transition:.25s; box-shadow:var(--shadow);
+}
+.toast.show{opacity:1; transform:translate(-50%,0)}
 
-  .panel{background:var(--card); border:1px solid var(--line); border-radius:var(--r); padding:18px 20px; box-shadow:var(--shadow)}
-  .two-col{display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-top:14px}
-  .mini-title{font-size:13px; font-weight:600; color:var(--ink-2); margin:0 0 10px; display:flex; align-items:center; gap:8px}
-  .mini-title span{margin-left:auto; font-weight:400; color:var(--ink-3); font-size:11.5px}
-  .empty{color:var(--ink-3); font-size:13px; padding:16px 0; text-align:center}
-  .exam-row{display:flex; align-items:center; gap:12px; padding:9px 0; border-bottom:1px dashed var(--line-2); font-size:13px}
-  .exam-row:last-child{border-bottom:0}
-  .exam-row .score{margin-left:auto; font-weight:700; font-variant-numeric:tabular-nums}
-  .exam-row .score.good{color:var(--brand)}
-  .exam-row .score.mid{color:var(--amber)}
-  .exam-row .score.bad{color:var(--red)}
+/* ===== 首页 · 主视觉 & 考试日程 ===== */
+.hero{
+  position:relative; display:grid; grid-template-columns:minmax(0,1.28fr) minmax(350px,.82fr);
+  background:var(--sheet); border:1px solid var(--rule); border-top:3px solid var(--ink);
+  border-radius:2px; box-shadow:var(--shadow); overflow:hidden;
+}
+.hero-copy{
+  position:relative; padding:46px 44px 38px; display:flex; flex-direction:column; justify-content:center;
+  min-width:0;
+}
+.hero-top{display:flex; align-items:center; gap:12px; margin-bottom:28px}
+.eyebrow{
+  display:inline-flex; align-items:center; gap:10px; font-family:var(--mono); font-size:11px;
+  letter-spacing:.16em; color:var(--ink-3); text-transform:uppercase;
+}
+.eyebrow::before{content:""; display:inline-block; width:28px; height:1px; background:var(--red)}
+.seal{
+  position:absolute; top:38px; right:36px; width:64px; height:64px; display:grid; place-items:center;
+  border:2px solid var(--red); color:var(--red); font-family:var(--serif); font-weight:700;
+  font-size:16px; line-height:1.2; text-align:center; letter-spacing:.08em;
+  transform:rotate(3deg); opacity:.82; border-radius:2px;
+}
+.hero h1{
+  font-family:var(--serif); font-weight:700; font-size:clamp(46px,6.1vw,78px); line-height:1.1;
+  letter-spacing:-.02em; margin:0 0 22px; color:var(--ink);
+}
+.hero h1 .hl{color:var(--red); font-style:normal}
+.hero-sub{
+  margin:0 0 24px; max-width:31em; color:var(--ink-2); font-size:15px; line-height:1.9;
+}
+.hero-sub b{font-family:var(--serif); font-size:1.2em; color:var(--ink); font-weight:700; padding:0 2px}
+.hero-actions{display:flex; flex-wrap:wrap; align-items:center; gap:10px; margin-bottom:22px}
+.hero-current{
+  margin:0; padding-top:16px; border-top:1px solid var(--rule-soft);
+  font-size:12.5px; color:var(--ink-3); letter-spacing:.02em;
+}
+.hero-current b{color:var(--ink); font-weight:600}
+.hero-current em{font-style:normal; color:var(--accent); font-weight:600}
 
-  /* ===== 刷题页 ===== */
-  .quiz-head{display:flex; align-items:center; gap:12px; margin-bottom:16px}
-  .back-btn{width:38px;height:38px;border-radius:12px;border:1px solid var(--line);background:var(--card);cursor:pointer;color:var(--ink-2);font-size:16px;display:grid;place-items:center}
-  .back-btn:hover{border-color:var(--brand);color:var(--brand)}
-  .quiz-title{font-size:14.5px; font-weight:600}
-  .quiz-title small{display:block; font-size:11.5px; color:var(--ink-3); font-weight:400; letter-spacing:.04em}
-  .quiz-tools{margin-left:auto; display:flex; align-items:center; gap:8px}
-  .timer{
-    font-variant-numeric:tabular-nums; font-size:13.5px; font-weight:600; padding:6px 12px;
-    border-radius:10px; background:var(--amber-soft); color:var(--amber); letter-spacing:.04em;
-  }
-  .timer.low{background:var(--red-soft); color:var(--red)}
-  .switch{
-    display:flex; align-items:center; gap:6px; font-size:12px; color:var(--ink-3); cursor:pointer;
-    border:1px solid var(--line); background:var(--card); padding:6px 10px; border-radius:10px; user-select:none;
-  }
-  .switch input{accent-color:var(--brand); margin:0}
-  .progress{height:4px; background:var(--line-2); border-radius:99px; overflow:hidden; margin-bottom:18px}
-  .progress i{display:block;height:100%;background:linear-gradient(90deg,var(--brand),var(--brand-2));transition:width .35s}
+.exam-board{
+  background:var(--paper-2); border-left:1px solid var(--rule); padding:38px 32px 26px;
+  display:flex; flex-direction:column; min-width:0;
+}
+.eb-head{display:flex; align-items:baseline; gap:10px; padding-bottom:13px; border-bottom:1px solid var(--ink)}
+.eb-head h2{font-family:var(--serif); font-size:22px; line-height:1.2; font-weight:700; margin:0}
+.eb-kicker{margin-left:auto; font-family:var(--mono); font-size:9.5px; letter-spacing:.13em; color:var(--ink-3); white-space:nowrap}
+.exam-list{list-style:none; margin:0; padding:0}
+.exam-list li{margin:0; padding:0}
+.exam-item{
+  width:100%; display:grid; grid-template-columns:54px minmax(0,1fr) auto; gap:12px; align-items:center;
+  padding:16px 2px 16px 11px; border:0; border-bottom:1px solid var(--rule); border-left:3px solid transparent;
+  background:transparent; text-align:left; cursor:pointer; color:inherit; transition:background .18s, border-color .18s;
+}
+.exam-item:hover{background:color-mix(in srgb, var(--sheet) 68%, transparent)}
+.exam-item.on{border-left-color:var(--k); background:var(--sheet)}
+.ei-date{display:flex; flex-direction:column; align-items:flex-start; line-height:1}
+.ei-date b{
+  font-family:var(--serif); font-size:34px; font-weight:700; line-height:1; color:var(--k);
+  font-variant-numeric:tabular-nums; letter-spacing:-.02em;
+}
+.ei-date small{font-size:10px; color:var(--ink-3); margin-top:6px; letter-spacing:.02em; white-space:nowrap}
+.ei-body{display:flex; flex-direction:column; gap:3px; min-width:0}
+.ei-name{font-family:var(--serif); font-size:17px; font-weight:700; line-height:1.3; white-space:nowrap}
+.ei-where{font-size:11.5px; color:var(--ink-2); font-variant-numeric:tabular-nums; white-space:nowrap}
+.ei-cd{
+  font-size:11px; line-height:1.2; padding:5px 8px; border:1px solid var(--rule); border-radius:999px;
+  background:var(--sheet); color:var(--ink-2); white-space:nowrap; font-variant-numeric:tabular-nums;
+}
+.ei-cd.urgent{border-color:var(--red); color:var(--red)}
+.ei-cd.done{opacity:.55}
+.eb-foot{margin:auto 0 0; padding-top:15px; font-size:11px; line-height:1.7; color:var(--ink-3)}
 
-  .q-card{
-    background:var(--card); border:1px solid var(--line); border-radius:22px; padding:26px;
-    box-shadow:var(--shadow); animation:rise .28s ease both;
-  }
-  @keyframes rise{from{opacity:0; transform:translateY(8px)} to{opacity:1; transform:none}}
-  .q-meta{display:flex; align-items:center; gap:8px; margin-bottom:14px}
-  .badge{font-size:11px; padding:3px 9px; border-radius:99px; background:var(--brand-soft); color:var(--brand-ink); font-weight:600; letter-spacing:.03em}
-  .badge.gray{background:var(--line-2); color:var(--ink-3); font-weight:400}
-  .q-no{margin-left:auto; font-size:12px; color:var(--ink-3); font-variant-numeric:tabular-nums}
-  .star-btn{border:0;background:none;cursor:pointer;font-size:18px;line-height:1;color:var(--ink-3);opacity:.4;transition:.2s}
-  .star-btn:hover{opacity:1;color:#e0a24e}
-  .star-btn.on{color:#e0a24e; opacity:1}
-  .stem{font-size:17px; line-height:1.85; font-weight:500; letter-spacing:.01em; margin-bottom:20px}
-  .stem .blank{
-    display:inline-block; min-width:96px; max-width:180px; border:0; border-bottom:2px solid var(--brand);
-    background:var(--card-2); padding:0 8px; margin:0 4px; font-size:15px; font-family:inherit;
-    color:var(--ink); outline:none; text-align:center; height:30px; border-radius:6px 6px 0 0;
-  }
-  .stem .blank:focus{background:var(--brand-soft)}
-  .stem .blank.ok{border-color:var(--brand); background:var(--brand-soft); color:var(--brand-ink); font-weight:600}
-  .stem .blank.bad{border-color:var(--red); background:var(--red-soft); color:var(--red); text-decoration:line-through}
+/* ===== 首页 · 学习数字 ===== */
+.ledger{
+  display:grid; grid-template-columns:repeat(4,1fr); margin-top:22px;
+  border-top:1px solid var(--ink); border-bottom:1px solid var(--rule);
+}
+.ledger-item{display:flex; flex-direction:column; gap:2px; padding:18px 24px 16px; border-left:1px solid var(--rule-soft)}
+.ledger-item:first-child{border-left:0; padding-left:0}
+.lg-label{font-size:11px; color:var(--ink-3); letter-spacing:.12em}
+.lg-val{
+  font-family:var(--serif); font-weight:700; font-size:38px; line-height:1.15; letter-spacing:-.02em;
+  color:var(--ink); font-variant-numeric:tabular-nums;
+}
+.lg-val small{font-family:var(--sans); font-size:12.5px; font-weight:400; color:var(--ink-3); letter-spacing:0; margin-left:4px}
 
-  .options{display:flex; flex-direction:column; gap:9px}
-  .opt{
-    display:flex; align-items:flex-start; gap:11px; text-align:left; width:100%;
-    border:1px solid var(--line); background:var(--card); border-radius:13px; padding:12px 14px;
-    font-size:14.5px; line-height:1.6; cursor:pointer; transition:.15s; color:inherit;
-  }
-  .opt:hover{border-color:color-mix(in srgb,var(--brand) 45%, var(--line)); background:var(--card-2)}
-  .opt .key{
-    flex:0 0 auto; width:24px; height:24px; border-radius:8px; display:grid; place-items:center;
-    background:var(--line-2); color:var(--ink-2); font-size:12.5px; font-weight:600; margin-top:1px;
-  }
-  .opt.sel{border-color:var(--brand); background:var(--brand-soft)}
-  .opt.sel .key{background:var(--brand); color:#fff}
-  .opt.correct{border-color:var(--brand); background:var(--brand-soft)}
-  .opt.correct .key{background:var(--brand); color:#fff}
-  .opt.wrong{border-color:var(--red); background:var(--red-soft)}
-  .opt.wrong .key{background:var(--red); color:#fff}
-  .opt.dim{opacity:.55}
-  .opt:disabled{cursor:default}
-  .opt-note{font-size:11.5px; color:var(--brand); margin-left:6px; font-weight:600}
+/* ===== 首页 · 搜索 ===== */
+.search-panel{
+  display:flex; align-items:center; gap:16px; margin-top:24px; padding:11px 18px;
+  background:var(--sheet); border:1px solid var(--rule); border-radius:2px;
+  transition:border-color .18s;
+}
+.search-panel:focus-within{border-color:var(--ink)}
+.sp-label{flex:0 0 auto; font-family:var(--serif); font-size:14px; font-weight:700; letter-spacing:.05em; color:var(--ink)}
+.search-box{display:flex; align-items:center; gap:9px; flex:1; min-width:0}
+.sp-icon{font-size:17px; color:var(--ink-3); line-height:1}
+.search-box input{
+  flex:1; min-width:0; border:0; background:transparent; outline:none; color:var(--ink);
+  font-size:14px; padding:4px 0;
+}
+.search-box input::placeholder{color:var(--ink-3); opacity:.85}
+.sp-clear{
+  flex:0 0 auto; border:1px solid var(--rule); background:transparent; color:var(--ink-2);
+  border-radius:2px; padding:3px 9px; font-size:11.5px; cursor:pointer;
+}
+.sp-clear:hover{border-color:var(--ink); color:var(--ink)}
+.search-hits{
+  margin-top:8px; background:var(--sheet); border:1px solid var(--rule); border-radius:2px; padding:4px 16px;
+}
+.hit-item{
+  display:grid; grid-template-columns:auto minmax(0,1fr) auto; gap:12px; align-items:center;
+  padding:12px 0; border-bottom:1px solid var(--rule-soft); cursor:pointer;
+}
+.hit-item:last-child{border-bottom:0}
+.hit-item:hover .hit-stem{color:var(--red)}
+.hit-main{display:flex; flex-direction:column; gap:3px; min-width:0}
+.hit-stem{font-size:13.5px; color:var(--ink); overflow:hidden; display:-webkit-box; -webkit-line-clamp:1; -webkit-box-orient:vertical}
+.hit-ans{font-size:12px; color:var(--ink-3); overflow:hidden; display:-webkit-box; -webkit-line-clamp:1; -webkit-box-orient:vertical}
+.hit-arrow{color:var(--ink-3); font-size:14px}
 
-  .judge-btns{display:grid; grid-template-columns:1fr 1fr; gap:12px}
-  .judge-btn{
-    border:1px solid var(--line); background:var(--card); border-radius:15px; padding:20px;
-    font-size:17px; font-weight:600; cursor:pointer; color:var(--ink); transition:.15s;
-    display:flex; align-items:center; justify-content:center; gap:9px;
-  }
-  .judge-btn:hover{border-color:var(--brand); background:var(--brand-soft)}
-  .judge-btn .k{font-size:11px; color:var(--ink-3); border:1px solid var(--line); border-radius:5px; padding:1px 5px; font-weight:400}
-  .judge-btn.correct{border-color:var(--brand); background:var(--brand-soft); color:var(--brand-ink)}
-  .judge-btn.wrong{border-color:var(--red); background:var(--red-soft); color:var(--red)}
-  .judge-btn:disabled{cursor:default}
+/* ===== 首页 · 分区标题 ===== */
+.section-head{display:flex; align-items:baseline; gap:12px; margin:44px 0 16px; flex-wrap:wrap}
+.sh-no{font-family:var(--mono); font-size:11px; color:var(--red); letter-spacing:.08em}
+.section-head h2{font-family:var(--serif); font-size:clamp(23px,2.7vw,30px); font-weight:700; line-height:1.25; margin:0; letter-spacing:-.01em}
+.sh-sub{font-size:12px; color:var(--ink-3); letter-spacing:.02em}
 
-  .fill-actions{display:flex; gap:10px; margin-top:18px}
-  .answer-box{
-    margin-top:18px; border-radius:14px; padding:15px 17px; font-size:13.5px; line-height:1.8;
-    border:1px dashed var(--line); background:var(--card-2);
-  }
-  .answer-box.ok{border-color:color-mix(in srgb,var(--brand) 55%, var(--line)); background:var(--brand-soft)}
-  .answer-box.bad{border-color:color-mix(in srgb,var(--red) 55%, var(--line)); background:var(--red-soft)}
-  .answer-box .fb-title{font-weight:700; margin-bottom:6px; display:flex; align-items:center; gap:7px}
-  .answer-box.ok .fb-title{color:var(--brand-ink)}
-  .answer-box.bad .fb-title{color:var(--red)}
-  .answer-box .ans-line{color:var(--ink-2)}
-  .answer-box .ans-line b{color:var(--ink); font-weight:600}
-  .answer-box .note{margin-top:8px; font-size:12.5px; color:var(--ink-3)}
-  .ref-answer{white-space:pre-wrap}
-  .self-rate{display:flex; gap:10px; margin-top:14px; flex-wrap:wrap}
+/* ===== 首页 · 科目索引 ===== */
+.subj-cards{
+  display:grid; grid-template-columns:repeat(3,1fr); border-top:1px solid var(--ink); border-bottom:1px solid var(--rule);
+}
+.subj-card{
+  position:relative; display:flex; flex-direction:column; text-align:left; cursor:pointer; color:var(--ink);
+  background:transparent; border:0; border-left:1px solid var(--rule); border-radius:0;
+  padding:22px 22px 20px; min-width:0; transition:background .18s;
+}
+.subj-card:first-child{border-left:0}
+.subj-card::before{
+  content:""; position:absolute; left:0; right:0; top:-1px; height:3px; background:var(--k);
+  transform:scaleX(0); transform-origin:left; transition:transform .22s ease;
+}
+.subj-card:hover{background:color-mix(in srgb, var(--sheet) 72%, transparent)}
+.subj-card.on{background:var(--sheet)}
+.subj-card.on::before{transform:scaleX(1)}
+.sc-top{display:flex; align-items:center; gap:10px; margin-bottom:16px}
+.sc-mark{
+  width:30px; height:30px; border-radius:2px; display:grid; place-items:center; flex:0 0 auto;
+  background:var(--k); color:var(--paper); font-family:var(--serif); font-weight:700; font-size:15px; line-height:1;
+}
+.sc-index{font-family:var(--mono); font-size:10.5px; letter-spacing:.1em; color:var(--ink-3)}
+.sc-now{
+  margin-left:auto; font-size:10.5px; color:var(--k); border:1px solid var(--k);
+  padding:1px 7px; border-radius:999px; white-space:nowrap;
+}
+.sc-name{display:block; font-family:var(--serif); font-weight:700; font-size:23px; line-height:1.25; margin-bottom:4px}
+.sc-en{display:block; font-family:var(--mono); font-size:9.5px; letter-spacing:.1em; color:var(--ink-3); margin-bottom:14px; text-transform:uppercase}
+.sc-exam{display:flex; align-items:center; flex-wrap:wrap; gap:6px 8px; margin-bottom:14px; font-size:12px; color:var(--ink-2)}
+.sc-exam-time{font-variant-numeric:tabular-nums}
+.sc-exam-room{
+  font-family:var(--mono); font-size:11px; font-weight:600; color:var(--k); background:var(--k-soft);
+  padding:2px 6px; border-radius:2px; white-space:nowrap;
+}
+.sc-meta{display:block; font-size:11.5px; color:var(--ink-3); margin-bottom:10px}
+.sc-foot{display:flex; align-items:center; justify-content:space-between; gap:10px; margin-top:8px; font-size:11px; color:var(--ink-3)}
+.sc-foot b{color:var(--k); font-weight:700; font-variant-numeric:tabular-nums}
 
-  .quiz-foot{display:flex; align-items:center; gap:10px; margin-top:18px}
-  .quiz-foot .spacer{flex:1}
-  .hint-key{font-size:11.5px; color:var(--ink-3)}
-  .kbd{border:1px solid var(--line); border-bottom-width:2px; border-radius:5px; padding:1px 5px; font-size:11px; background:var(--card)}
-  .btn.solid .kbd{background:rgba(255,255,255,.16); border-color:rgba(255,255,255,.4); color:#fff}
+/* ===== 首页 · 题型目录 ===== */
+.type-list{border-top:1px solid var(--ink)}
+.type-row{
+  width:100%; display:grid; grid-template-columns:36px 46px minmax(0,1fr) 84px 190px 22px;
+  align-items:center; column-gap:14px; padding:16px 8px 16px 2px; border:0; border-bottom:1px solid var(--rule);
+  background:transparent; text-align:left; cursor:pointer; color:inherit;
+  transition:background .18s, padding .18s;
+}
+.type-row:hover{background:var(--sheet); padding-left:10px; padding-right:0}
+.tr-no{font-family:var(--mono); font-size:10.5px; color:var(--ink-3); letter-spacing:.06em}
+.tr-icon{
+  display:grid; place-items:center; width:38px; height:38px; border:1px solid var(--rule); border-radius:2px;
+  font-family:var(--serif); font-size:17px; font-weight:700; color:var(--accent); background:var(--sheet);
+}
+.tr-main{display:flex; flex-direction:column; gap:2px; min-width:0}
+.tr-name{font-family:var(--serif); font-size:18px; font-weight:700; line-height:1.3; color:var(--ink)}
+.tr-desc{font-size:11.5px; color:var(--ink-3); letter-spacing:.01em}
+.tr-count{display:flex; align-items:baseline; justify-content:flex-end; gap:3px}
+.tr-count b{font-family:var(--serif); font-size:22px; font-weight:700; line-height:1; font-variant-numeric:tabular-nums}
+.tr-count span{font-size:11px; color:var(--ink-3)}
+.tr-prog{display:flex; flex-direction:column; gap:6px; min-width:0}
+.tr-stat{font-size:11px; color:var(--ink-3); font-variant-numeric:tabular-nums; letter-spacing:.01em}
+.tr-arrow{color:var(--ink-3); font-size:16px; transition:transform .18s, color .18s}
+.type-row:hover .tr-arrow{transform:translateX(4px); color:var(--red)}
 
-  .palette{display:grid; grid-template-columns:repeat(auto-fill,minmax(36px,1fr)); gap:7px; margin-top:12px}
-  .p-cell{
-    aspect-ratio:1; border-radius:9px; border:1px solid var(--line); background:var(--card);
-    font-size:12px; cursor:pointer; color:var(--ink-2); display:grid; place-items:center; padding:0;
-  }
-  .p-cell.done{background:var(--brand-soft); border-color:color-mix(in srgb,var(--brand) 40%, var(--line)); color:var(--brand-ink); font-weight:600}
-  .p-cell.cur{outline:2px solid var(--brand); outline-offset:1px}
+/* ===== 首页 · 模考与建议 ===== */
+.two-col{display:grid; grid-template-columns:1.08fr .92fr; gap:18px; margin-top:22px}
+.exam-row{display:flex; align-items:center; gap:12px; padding:10px 0; border-bottom:1px dashed var(--rule-soft); font-size:12.5px}
+.exam-row:last-child{border-bottom:0}
+.exam-row .score{margin-left:auto; font-weight:700; font-variant-numeric:tabular-nums; font-family:var(--serif); font-size:15px}
+.exam-row .score.good{color:var(--accent)}
+.exam-row .score.mid{color:var(--amber)}
+.exam-row .score.bad{color:var(--red)}
 
-  /* ===== 结果 ===== */
-  .result-card{background:var(--card); border:1px solid var(--line); border-radius:24px; padding:32px; box-shadow:var(--shadow-lg); text-align:center; animation:rise .3s ease both}
-  .ring{
-    width:150px; height:150px; border-radius:50%; margin:0 auto 14px; display:grid; place-items:center;
-    background:conic-gradient(var(--brand) calc(var(--p) * 1%), var(--line-2) 0);
-    position:relative;
-  }
-  .ring::after{content:""; position:absolute; inset:11px; border-radius:50%; background:var(--card)}
-  .ring-in{position:relative; z-index:1}
-  .ring-in b{font-size:38px; font-weight:700; letter-spacing:-.03em; font-variant-numeric:tabular-nums}
-  .ring-in span{font-size:12px; color:var(--ink-3); display:block; margin-top:-4px}
-  .result-card h2{margin:6px 0 4px; font-size:22px}
-  .result-card p.sub{margin:0; color:var(--ink-3); font-size:13.5px}
-  .res-stats{display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin:22px 0 8px}
-  .res-stats div{background:var(--card-2); border:1px solid var(--line-2); border-radius:14px; padding:12px}
-  .res-stats b{display:block; font-size:19px; font-variant-numeric:tabular-nums}
-  .res-stats span{font-size:11.5px; color:var(--ink-3)}
-  .result-actions{display:flex; gap:10px; justify-content:center; flex-wrap:wrap; margin-top:20px}
+/* ===== 刷题页 ===== */
+.quiz-head{display:flex; flex-wrap:wrap; align-items:center; gap:10px 12px; margin-bottom:16px}
+.back-btn{
+  width:38px; height:38px; flex:0 0 auto; border-radius:2px; border:1px solid var(--rule);
+  background:var(--sheet); cursor:pointer; color:var(--ink-2); font-size:16px; display:grid; place-items:center;
+  transition:border-color .18s, color .18s;
+}
+.back-btn:hover{border-color:var(--ink); color:var(--ink)}
+.quiz-title{font-family:var(--serif); font-size:17px; font-weight:700; line-height:1.35; min-width:0; flex:1 1 300px; color:var(--ink)}
+.quiz-title small{display:block; font-family:var(--sans); font-size:11px; color:var(--ink-3); font-weight:400; letter-spacing:.02em; margin-top:3px; line-height:1.55}
+.quiz-tools{margin-left:auto; display:flex; align-items:center; gap:8px; flex-wrap:wrap; justify-content:flex-end}
+.timer{
+  font-family:var(--mono); font-variant-numeric:tabular-nums; font-size:13px; font-weight:600; padding:6px 11px;
+  border-radius:2px; background:var(--amber-soft); color:var(--amber); letter-spacing:.04em; border:1px solid transparent;
+}
+.timer.low{background:var(--red-soft); color:var(--red)}
+.switch{
+  display:flex; align-items:center; gap:6px; font-size:11.5px; color:var(--ink-2); cursor:pointer;
+  border:1px solid var(--rule); background:var(--sheet); padding:6px 10px; border-radius:2px; user-select:none;
+}
+.switch:hover{border-color:var(--ink)}
+.switch input{accent-color:var(--accent); margin:0}
+.star-btn{border:0; background:none; cursor:pointer; font-size:17px; line-height:1; color:var(--ink-3); opacity:.45; transition:.18s; padding:4px}
+.star-btn:hover{opacity:1; color:var(--amber)}
+.star-btn.on{color:var(--amber); opacity:1}
+.progress{display:block; height:3px; background:var(--rule-soft); border-radius:0; overflow:hidden; margin-bottom:20px}
+.progress i{display:block; height:100%; background:var(--accent); transition:width .35s ease}
 
-  /* ===== 列表 / 统计 ===== */
-  .page-head{margin:2px 0 18px}
-  .page-head h1{font-size:23px; margin:0 0 4px; letter-spacing:-.01em}
-  .page-head p{margin:0; color:var(--ink-3); font-size:13px}
-  .filter-row{display:flex; gap:7px; flex-wrap:wrap; margin:14px 0}
-  .chip{
-    border:1px solid var(--line); background:var(--card); color:var(--ink-2); border-radius:99px;
-    padding:6px 12px; font-size:12.5px; cursor:pointer; transition:.15s;
-  }
-  .chip:hover{border-color:var(--brand); color:var(--brand)}
-  .chip.on{background:var(--brand); border-color:var(--brand); color:#fff}
-  .list{display:flex; flex-direction:column; gap:10px}
-  .list-item{
-    background:var(--card); border:1px solid var(--line); border-radius:15px; padding:14px 16px;
-    cursor:pointer; transition:.18s; display:flex; gap:12px; align-items:flex-start;
-  }
-  .list-item:hover{border-color:color-mix(in srgb,var(--brand) 40%, var(--line)); box-shadow:var(--shadow)}
-  .li-main{min-width:0; flex:1}
-  .li-stem{font-size:14px; line-height:1.65; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden}
-  .li-sub{font-size:12px; color:var(--ink-3); margin-top:5px; display:flex; gap:8px; flex-wrap:wrap}
-  .li-ans{color:var(--brand); font-weight:600}
-  .li-x{border:0; background:none; color:var(--ink-3); cursor:pointer; font-size:15px; padding:2px 4px}
-  .li-x:hover{color:var(--red)}
+.q-card{
+  background:var(--sheet); border:1px solid var(--rule); border-top:2px solid var(--ink); border-radius:var(--r);
+  padding:30px 34px 32px; box-shadow:var(--shadow-sm); animation:rise .26s ease both;
+}
+@keyframes rise{from{opacity:0; transform:translateY(6px)} to{opacity:1; transform:none}}
+.q-meta{display:flex; align-items:center; gap:8px; margin-bottom:16px; flex-wrap:wrap}
+.q-no{margin-left:auto; font-family:var(--mono); font-size:11.5px; color:var(--ink-3); font-variant-numeric:tabular-nums}
+.stem{
+  font-size:17.5px; line-height:1.9; font-weight:500; letter-spacing:.01em; margin:0 0 22px;
+  color:var(--ink); overflow-wrap:anywhere;
+}
+.stem .blank{
+  display:inline-block; min-width:98px; max-width:190px; border:0; border-bottom:2px solid var(--accent);
+  background:var(--sheet-2); padding:0 8px; margin:0 4px; font-size:15px; color:var(--ink);
+  outline:none; text-align:center; height:30px; border-radius:2px 2px 0 0;
+}
+.stem .blank:focus{background:var(--accent-soft)}
+.stem .blank.ok{border-color:var(--accent); background:var(--accent-soft); color:var(--accent); font-weight:600}
+.stem .blank.bad{border-color:var(--red); background:var(--red-soft); color:var(--red); text-decoration:line-through}
 
-  .stat-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:12px; margin-bottom:16px}
-  .stat-box{background:var(--card); border:1px solid var(--line); border-radius:16px; padding:16px}
-  .stat-box b{display:block; font-size:26px; letter-spacing:-.02em; font-variant-numeric:tabular-nums}
-  .stat-box span{font-size:12px; color:var(--ink-3)}
-  .type-stat{display:flex; align-items:center; gap:12px; padding:11px 0; border-bottom:1px dashed var(--line-2)}
-  .type-stat:last-child{border-bottom:0}
-  .ts-name{width:74px; font-size:13px; flex:0 0 auto}
-  .ts-bar{flex:1; height:7px; background:var(--line-2); border-radius:99px; overflow:hidden}
-  .ts-bar i{display:block;height:100%;background:linear-gradient(90deg,var(--brand),var(--brand-2))}
-  .ts-val{width:92px; text-align:right; font-size:12px; color:var(--ink-3); font-variant-numeric:tabular-nums; flex:0 0 auto}
-  .danger{border-color:color-mix(in srgb,var(--red) 30%, var(--line))}
-  .danger h3{color:var(--red); font-size:14px; margin:0 0 6px}
-  .danger p{font-size:12.5px; color:var(--ink-3); margin:0 0 12px}
+.options{display:flex; flex-direction:column; gap:8px}
+.opt{
+  display:flex; align-items:flex-start; gap:12px; text-align:left; width:100%;
+  border:1px solid var(--rule); background:transparent; border-radius:2px; padding:12px 14px;
+  font-size:14.5px; line-height:1.65; cursor:pointer; transition:border-color .15s, background .15s; color:inherit;
+}
+.opt:hover{border-color:var(--ink); background:var(--sheet-2)}
+.opt .key{
+  flex:0 0 auto; width:24px; height:24px; border-radius:2px; display:grid; place-items:center;
+  background:var(--rule-soft); color:var(--ink-2); font-family:var(--mono); font-size:12px; font-weight:600; margin-top:1px;
+}
+.opt.sel{border-color:var(--accent); background:var(--accent-soft)}
+.opt.sel .key{background:var(--accent); color:var(--paper)}
+.opt.correct{border-color:var(--accent); background:var(--accent-soft)}
+.opt.correct .key{background:var(--accent); color:var(--paper)}
+.opt.wrong{border-color:var(--red); background:var(--red-soft)}
+.opt.wrong .key{background:var(--red); color:var(--paper)}
+.opt.dim{opacity:.5}
+.opt:disabled{cursor:default}
+.opt-note{font-size:11.5px; color:var(--accent); margin-left:6px; font-weight:600}
 
-  .toast{
-    position:fixed; left:50%; bottom:26px; transform:translate(-50%,20px); z-index:90;
-    background:var(--ink); color:var(--bg); padding:9px 16px; border-radius:99px; font-size:13px;
-    opacity:0; pointer-events:none; transition:.25s; box-shadow:var(--shadow-lg);
-  }
-  .toast.show{opacity:1; transform:translate(-50%,0)}
+.judge-btns{display:grid; grid-template-columns:1fr 1fr; gap:12px}
+.judge-btn{
+  border:1px solid var(--rule); background:transparent; border-radius:2px; padding:20px;
+  font-size:17px; font-weight:600; cursor:pointer; color:var(--ink); transition:.15s;
+  display:flex; align-items:center; justify-content:center; gap:9px;
+}
+.judge-btn:hover{border-color:var(--accent); background:var(--accent-soft)}
+.judge-btn .k{font-family:var(--mono); font-size:10.5px; color:var(--ink-3); border:1px solid var(--rule); border-radius:2px; padding:1px 5px; font-weight:400}
+.judge-btn.correct{border-color:var(--accent); background:var(--accent-soft); color:var(--accent)}
+.judge-btn.wrong{border-color:var(--red); background:var(--red-soft); color:var(--red)}
+.judge-btn:disabled{cursor:default}
 
-  @media (max-width:720px){
-    .topbar-inner{padding:9px 12px; gap:8px}
-    .brand{gap:8px}
-    .brand-mark{width:30px;height:30px;border-radius:9px;font-size:13px}
-    .brand-name{font-size:14px}
-    .brand-name small{display:none}
-    .nav{gap:1px}
-    .nav button{padding:6px 8px; font-size:12.5px}
-    main{padding:18px 14px 48px}
-    .hero{padding:24px 20px 20px; border-radius:20px}
-    .hero-stats{grid-template-columns:1fr 1fr}
-    .hero-stats div:nth-child(3),.hero-stats div:nth-child(4){border-top:1px solid rgba(255,255,255,.12)}
-    .two-col{grid-template-columns:1fr}
-    .q-card{padding:18px 16px; border-radius:18px}
-    .stem{font-size:15.5px}
-    .opt{font-size:14px; padding:11px 12px}
-    .res-stats{grid-template-columns:repeat(3,1fr)}
-    .quiz-head .switch span{display:none}
-    .quiz-foot .hint-key{display:none}
-    .ts-name{width:58px}
-    .ts-val{width:76px}
-    .cards{grid-template-columns:1fr 1fr; gap:10px}
-    .type-card{padding:14px 13px}
-    .tc-desc{display:none}
-    .section-head{flex-wrap:wrap; gap:6px 10px}
-    .section-head h2{font-size:17px}
-    .section-head span{font-size:12px}
-    .hero h1{font-size:30px}
-  }
+.fill-actions{display:flex; align-items:center; gap:10px; margin-top:18px; flex-wrap:wrap}
+.answer-box{
+  margin-top:18px; border-radius:2px; padding:16px 18px; font-size:13.5px; line-height:1.85;
+  border:1px solid var(--rule); border-left:3px solid var(--ink-3); background:var(--sheet-2);
+}
+.answer-box.ok{border-color:var(--accent); border-left-color:var(--accent); background:var(--accent-soft)}
+.answer-box.bad{border-color:var(--red); border-left-color:var(--red); background:var(--red-soft)}
+.answer-box .fb-title{font-weight:700; margin-bottom:6px; display:flex; align-items:center; gap:7px; font-size:13.5px}
+.answer-box.ok .fb-title{color:var(--accent)}
+.answer-box.bad .fb-title{color:var(--red)}
+.answer-box .ans-line{color:var(--ink-2)}
+.answer-box .ans-line b{color:var(--ink); font-weight:600}
+.answer-box .note{margin-top:8px; font-size:12.5px; color:var(--ink-3); line-height:1.8}
+.ref-answer{white-space:pre-wrap; color:var(--ink-2)}
+.self-rate{display:flex; gap:10px; margin-top:16px; flex-wrap:wrap}
 
-  /* ===== 科目切换 ===== */
-  .subj-switch{display:flex; gap:8px; flex-wrap:wrap; position:relative; z-index:1; margin-bottom:14px}
-  .subj-pill{
-    display:inline-flex; align-items:center; gap:7px; padding:7px 13px; border-radius:999px; cursor:pointer;
-    border:1px solid rgba(255,255,255,.26); background:rgba(255,255,255,.10); color:#eefaf3;
-    font-size:13px; transition:.18s;
+.quiz-foot{display:flex; align-items:center; gap:10px; margin-top:20px; flex-wrap:wrap}
+.quiz-foot .spacer{flex:1}
+.hint-key{font-size:11px; color:var(--ink-3); letter-spacing:.02em}
+.kbd{
+  font-family:var(--mono); border:1px solid var(--rule); border-bottom-width:2px; border-radius:2px;
+  padding:1px 5px; font-size:10.5px; background:var(--sheet); color:var(--ink-2);
+}
+.palette{display:grid; grid-template-columns:repeat(auto-fill,minmax(36px,1fr)); gap:7px; margin-top:12px}
+.p-cell{
+  aspect-ratio:1; border-radius:2px; border:1px solid var(--rule); background:var(--sheet);
+  font-family:var(--mono); font-size:11.5px; cursor:pointer; color:var(--ink-2); display:grid; place-items:center; padding:0;
+}
+.p-cell:hover{border-color:var(--ink)}
+.p-cell.done{background:var(--accent-soft); border-color:var(--accent); color:var(--accent); font-weight:600}
+.p-cell.cur{outline:2px solid var(--ink); outline-offset:1px}
+
+/* ===== 结果页 ===== */
+.result-card{
+  max-width:780px; margin:14px auto 0; background:var(--sheet); border:1px solid var(--rule);
+  border-top:3px solid var(--ink); border-radius:2px; padding:40px 36px 36px; box-shadow:var(--shadow);
+  text-align:center; animation:rise .28s ease both;
+}
+.ring{
+  width:156px; height:156px; border-radius:50%; margin:0 auto 16px; display:grid; place-items:center;
+  background:conic-gradient(var(--accent) calc(var(--p) * 1%), var(--rule-soft) 0); position:relative;
+}
+.ring::after{content:""; position:absolute; inset:11px; border-radius:50%; background:var(--sheet)}
+.ring-in{position:relative; z-index:1}
+.ring-in b{font-family:var(--serif); font-size:44px; font-weight:700; line-height:1.1; letter-spacing:-.03em; font-variant-numeric:tabular-nums}
+.ring-in span{font-size:11.5px; color:var(--ink-3); display:block; margin-top:2px; letter-spacing:.04em}
+.result-card h2{font-family:var(--serif); font-size:27px; line-height:1.35; margin:8px 0 6px; font-weight:700}
+.result-card p.sub{margin:0; color:var(--ink-3); font-size:13px}
+.res-stats{
+  display:grid; grid-template-columns:repeat(3,1fr); gap:0; margin:26px 0 8px;
+  border-top:1px solid var(--rule); border-bottom:1px solid var(--rule);
+}
+.res-stats div{background:transparent; border:0; border-left:1px solid var(--rule-soft); border-radius:0; padding:16px 10px}
+.res-stats div:first-child{border-left:0}
+.res-stats b{display:block; font-family:var(--serif); font-size:28px; line-height:1.2; font-variant-numeric:tabular-nums}
+.res-stats span{font-size:11.5px; color:var(--ink-3)}
+.result-actions{display:flex; gap:10px; justify-content:center; flex-wrap:wrap; margin-top:24px}
+
+/* ===== 错题 / 收藏 / 统计 ===== */
+.page-head{margin:8px 0 22px; padding-bottom:18px; border-bottom:1px solid var(--ink)}
+.page-head h1{font-family:var(--serif); font-size:clamp(29px,4vw,42px); line-height:1.2; font-weight:700; margin:0 0 8px; letter-spacing:-.015em}
+.page-head p{margin:0; color:var(--ink-3); font-size:12.5px; line-height:1.75}
+.filter-row{display:flex; gap:8px; flex-wrap:wrap; margin:14px 0 18px}
+.chip{
+  border:1px solid var(--rule); background:transparent; color:var(--ink-2); border-radius:2px;
+  padding:5px 11px; font-size:12px; cursor:pointer; transition:.15s;
+}
+.chip:hover{border-color:var(--ink); color:var(--ink)}
+.chip.on{background:var(--ink); border-color:var(--ink); color:var(--paper)}
+.list{display:flex; flex-direction:column; border-top:1px solid var(--ink)}
+.list-item{
+  display:flex; align-items:flex-start; gap:12px; padding:16px 6px; cursor:pointer;
+  background:transparent; border:0; border-bottom:1px solid var(--rule); border-radius:0;
+  transition:background .18s, padding .18s;
+}
+.list-item:hover{background:var(--sheet); padding-left:12px; padding-right:0}
+.li-main{min-width:0; flex:1}
+.li-stem{font-size:14px; line-height:1.7; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; color:var(--ink)}
+.li-sub{font-size:11.5px; color:var(--ink-3); margin-top:6px; display:flex; align-items:center; gap:8px; flex-wrap:wrap}
+.li-ans{color:var(--accent); font-weight:600; overflow-wrap:anywhere}
+.li-x{border:0; background:none; color:var(--ink-3); cursor:pointer; font-size:17px; line-height:1; padding:2px 4px}
+.li-x:hover{color:var(--red)}
+
+.stat-grid{
+  display:grid; grid-template-columns:repeat(4,1fr); gap:0; margin-bottom:18px;
+  border-top:1px solid var(--ink); border-bottom:1px solid var(--rule);
+}
+.stat-box{background:transparent; border:0; border-left:1px solid var(--rule-soft); border-radius:0; padding:18px 20px}
+.stat-box:first-child{border-left:0; padding-left:0}
+.stat-box b{display:block; font-family:var(--serif); font-size:36px; line-height:1.15; letter-spacing:-.02em; font-variant-numeric:tabular-nums}
+.stat-box span{font-size:11px; color:var(--ink-3); letter-spacing:.04em}
+.type-stat{display:flex; align-items:center; gap:14px; padding:12px 0; border-bottom:1px dashed var(--rule-soft)}
+.type-stat:last-child{border-bottom:0}
+.ts-name{width:78px; font-size:13px; flex:0 0 auto; color:var(--ink)}
+.ts-bar{flex:1; height:4px; background:var(--rule-soft); border-radius:0; overflow:hidden}
+.ts-bar i{display:block; height:100%; background:var(--accent)}
+.ts-val{width:112px; text-align:right; font-family:var(--mono); font-size:11px; color:var(--ink-3); font-variant-numeric:tabular-nums; flex:0 0 auto}
+.danger{border-color:color-mix(in srgb, var(--red) 35%, var(--rule)); border-left:3px solid var(--red); background:transparent; box-shadow:none}
+.danger h3{font-family:var(--serif); color:var(--red); font-size:16px; margin:0 0 6px}
+.danger p{font-size:12.5px; color:var(--ink-3); margin:0 0 14px}
+
+/* ===== 响应式 ===== */
+@media (max-width:960px){
+  .hero{grid-template-columns:1fr}
+  .hero-copy{padding:36px 32px 30px; min-height:0}
+  .hero h1{font-size:clamp(44px,7.4vw,66px)}
+  .exam-board{border-left:0; border-top:1px solid var(--rule); padding:26px 32px 22px}
+  .eb-foot{padding-top:12px}
+  .type-row{grid-template-columns:30px 42px minmax(0,1fr) 76px 160px 20px; column-gap:12px}
+}
+@media (max-width:840px){
+  .subj-cards{grid-template-columns:1fr; border-bottom:0}
+  .subj-card{border-left:0; border-bottom:1px solid var(--rule); padding:20px 10px}
+  .subj-card:last-child{border-bottom:0}
+  .subj-card::before{top:-1px}
+  .two-col{grid-template-columns:1fr}
+  .stat-grid{grid-template-columns:repeat(2,1fr)}
+  .stat-box:nth-child(3){border-left:0; padding-left:0}
+  .stat-box:nth-child(1),.stat-box:nth-child(2){border-bottom:1px solid var(--rule-soft)}
+}
+@media (max-width:720px){
+  .topbar-inner{padding:10px 14px; gap:12px}
+  .brand{gap:8px}
+  .brand-mark{width:31px; height:31px; font-size:15px}
+  .brand-name #brandName{font-size:15.5px}
+  .brand-name small{display:none}
+  .nav{gap:13px}
+  .nav button{font-size:12.5px; letter-spacing:.03em}
+  .icon-btn{width:31px; height:31px}
+  main{padding:18px 14px 48px}
+  .foot{padding:18px 14px 28px; font-size:11px}
+  .hero-copy{padding:26px 20px 24px}
+  .hero-top{margin-bottom:22px}
+  .eyebrow{font-size:10px; letter-spacing:.12em; gap:8px}
+  .eyebrow::before{width:20px}
+  .seal{top:22px; right:18px; width:48px; height:48px; font-size:12px; border-width:1.5px}
+  .hero h1{font-size:clamp(40px,12vw,54px); margin-bottom:18px}
+  .hero-sub{font-size:13.5px; line-height:1.8; margin-bottom:20px}
+  .hero-actions{gap:8px; margin-bottom:18px}
+  .hero-actions .btn{padding:10px 15px; font-size:13px}
+  .exam-board{padding:22px 18px 18px}
+  .eb-head h2{font-size:20px}
+  .exam-item{grid-template-columns:46px minmax(0,1fr) auto; gap:9px; padding:13px 0 13px 8px}
+  .ei-date b{font-size:30px}
+  .ei-name{font-size:16px}
+  .ei-where{font-size:11px}
+  .ei-cd{font-size:10px; padding:4px 6px}
+  .ledger{grid-template-columns:repeat(2,1fr); margin-top:18px}
+  .ledger-item{padding:14px 14px 12px; border-left:1px solid var(--rule-soft)}
+  .ledger-item:nth-child(odd){border-left:0; padding-left:0}
+  .ledger-item:nth-child(1),.ledger-item:nth-child(2){border-bottom:1px solid var(--rule-soft)}
+  .lg-val{font-size:31px}
+  .search-panel{padding:9px 12px; gap:10px; margin-top:18px}
+  .sp-label{font-size:13px}
+  .search-box input{font-size:13px}
+  .search-hits{padding:2px 12px}
+  .section-head{margin:34px 0 13px; gap:6px 10px}
+  .section-head h2{font-size:23px}
+  .sh-sub{flex-basis:100%; order:3}
+  .link{order:2}
+  .subj-card{padding:18px 4px}
+  .sc-name{font-size:21px}
+  .type-row{
+    grid-template-columns:26px 36px minmax(0,1fr) auto 18px;
+    grid-template-areas:"no icon main count arrow" "no icon prog prog prog";
+    column-gap:10px; row-gap:9px; padding:14px 2px;
   }
-  .subj-pill b{font-weight:700}
-  .subj-pill span{opacity:.72; font-size:12px}
-  .subj-pill:hover{background:rgba(255,255,255,.18)}
-  .subj-pill.on{background:#fff; color:#0f5940; border-color:#fff; font-weight:600}
-  .subj-pill.on span{opacity:.6; color:#0f5940}
-  .subj-cards{display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:14px; margin-bottom:26px}
-  .subj-card{
-    text-align:left; cursor:pointer; padding:16px 18px; border-radius:var(--r);
-    background:var(--card); border:1px solid var(--line); box-shadow:var(--shadow); transition:.18s; color:var(--ink);
-  }
-  .subj-card:hover{border-color:var(--brand); transform:translateY(-2px)}
-  .subj-card.on{border-color:var(--brand); background:var(--card-2); box-shadow:var(--shadow-lg)}
-  .sc-top{display:flex; align-items:center; gap:9px}
-  .sc-mark{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:linear-gradient(145deg,var(--brand),var(--brand-2));color:#fff;font-weight:900;font-size:13px}
-  .sc-name{font-weight:700; font-size:15px}
-  .sc-now{margin-left:auto; font-size:11px; color:var(--brand-ink); background:var(--brand-soft); padding:2px 8px; border-radius:999px}
-  .sc-meta{font-size:12.5px; color:var(--ink-3); margin:8px 0 10px}
-  .sc-foot{display:flex; justify-content:space-between; font-size:12px; color:var(--ink-3); margin-top:7px}
-  .sc-foot b{color:var(--brand)}
+  .type-row:hover{padding-left:2px; padding-right:2px}
+  .tr-no{grid-area:no}
+  .tr-icon{grid-area:icon; width:34px; height:34px; font-size:15px}
+  .tr-main{grid-area:main}
+  .tr-name{font-size:17px}
+  .tr-desc{display:none}
+  .tr-count{grid-area:count}
+  .tr-count b{font-size:20px}
+  .tr-prog{grid-area:prog}
+  .tr-arrow{grid-area:arrow}
+  .panel{padding:16px 16px}
+  .quiz-head{align-items:flex-start}
+  .quiz-title{flex:1 1 60%; font-size:16px}
+  .quiz-title small{font-size:10.5px}
+  .quiz-tools{gap:6px}
+  .q-card{padding:20px 16px 22px}
+  .stem{font-size:16px; line-height:1.85; margin-bottom:18px}
+  .opt{font-size:14px; padding:11px 12px; gap:10px}
+  .judge-btn{padding:17px 12px; font-size:16px}
+  .quiz-foot{gap:8px}
+  .quiz-foot .hint-key{display:none}
+  .quiz-foot .btn{padding:10px 15px; font-size:13px}
+  .result-card{padding:28px 18px 26px}
+  .ring{width:136px; height:136px}
+  .ring-in b{font-size:38px}
+  .result-card h2{font-size:23px}
+  .res-stats b{font-size:24px}
+  .res-stats div{padding:12px 6px}
+  .page-head h1{font-size:30px}
+  .list-item{padding:14px 2px}
+  .stat-grid{margin-bottom:16px}
+  .stat-box{padding:15px 14px}
+  .stat-box b{font-size:30px}
+  .ts-name{width:64px; font-size:12px}
+  .ts-val{width:96px; font-size:10.5px}
+}
+@media (max-width:460px){
+  .nav{gap:10px}
+  .brand-name{display:none}
+  .hero-actions .btn.solid{flex:1 1 100%}
+  .hero-actions .btn.line{flex:1 1 auto}
+  .hero-actions .btn.text{flex:1 1 auto; padding:10px 4px}
+  .seal{width:42px; height:42px; font-size:11px}
+  .ei-date b{font-size:27px}
+  .ei-where{white-space:normal; line-height:1.45}
+  .ei-name{font-size:15px}
+  .ei-cd{font-size:9.5px; padding:3px 5px}
+  .res-stats b{font-size:22px}
+  .filter-row .chip{font-size:11.5px; padding:4px 9px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001ms !important; transition-duration:.001ms !important; scroll-behavior:auto !important}
+}
 </style>
 </head>
-<body>
+<body data-subj="safety">
 <header class="topbar">
   <div class="topbar-inner">
     <a class="brand" href="#" onclick="go('home');return false">
       <span class="brand-mark" id="brandMark">复</span>
-      <span class="brand-name"><span id="brandName">期末复习</span><small id="brandSub">FINAL REVIEW · 三科目</small></span>
+      <span class="brand-name"><span id="brandName">期末复习</span><small id="brandSub">FINAL REVIEW · 三科题库</small></span>
     </a>
     <nav class="nav" id="nav">
       <button data-view="home" onclick="go('home')">练习</button>
@@ -425,14 +719,13 @@
       <button data-view="star" onclick="go('star')">收藏</button>
       <button data-view="stats" onclick="go('stats')">统计</button>
     </nav>
-    <button class="icon-btn" id="themeBtn" title="切换深色模式" onclick="toggleTheme()">☾</button>
+    <button class="icon-btn" id="themeBtn" title="切换深色模式" aria-label="切换深色模式" onclick="toggleTheme()">夜</button>
   </div>
 </header>
 
 <main id="app"></main>
-<footer class="foot">题库构成：《食品安全学》复习题（25 质量本科 1–5 班）+《食品化学》课程复习题库 +《食品工程原理》总题库 · 当前科目共 <span id="totalFoot"></span> 题 · 答案已按教材口径校对 · 记录仅保存在本机浏览器</footer>
+<footer class="foot">题库构成：《食品安全学》复习题（25 质量本科 1–5 班）+《食品化学》课程复习题库 +《食品工程原理》总题库 · 当前科目共 <span id="totalFoot"></span> 题 · 答案已按教材口径校对 · 考试安排以教务最新通知为准 · 记录仅保存在本机浏览器</footer>
 <div class="toast" id="toast"></div>
-
 <script>
 const BANK_SAFETY = {"single":[{"num":1,"stem":"在下列食品中，哪种含有较高的自然毒素，食用不当容易引发中毒？","options":[["A","西瓜"],["B","黄花菜"],["C","鸡蛋"],["D","牛奶"]],"answer":"B"},{"num":2,"stem":"在评估转基因食品的安全性过程中，以下哪一项是最重要的原则？","options":[["A","营养成分是否与传统食品相同"],["B","是否进行了长期动物试验"],["C","是否有明确的毒理学数据支持"],["D","是否通过了市场推广审批"]],"answer":"A"},{"num":3,"stem":"以下哪种污染物可以通过食物链的生物放大作用而对人体健康造成更大危害？","options":[["A","维生素B12"],["B","汞"],["C","钙"],["D","铁"]],"answer":"B"},{"num":4,"stem":"以下哪种食品最容易因储存不当而产生真菌毒素？","options":[["A","罐头食品"],["B","冷藏肉制品"],["C","发酵豆制品"],["D","谷物制品"]],"answer":"D"},{"num":5,"stem":"塑料食品包装材料中的增塑剂如果迁移进入食品，可能导致人体健康风险增加。下列哪种物质是常见的增塑剂？","options":[["A","聚乙烯"],["B","邻苯二甲酸酯"],["C","环氧树脂"],["D","聚丙烯"]],"answer":"B"},{"num":6,"stem":"在食品安全管理体系中，SSOP是指什么？","options":[["A","食品安全管理体系"],["B","良好生产规范"],["C","卫生标准操作程序"],["D","危害分析与关键控制点"]],"answer":"C"},{"num":7,"stem":"评价转基因作物与传统作物的营养价值差异，常用的方法是：","options":[["A","蛋白质含量测定"],["B","热值比较"],["C","营养成分谱分析"],["D","抗氧化能力测试"],["E","基因表达水平比较"]],"answer":"C"},{"num":8,"stem":"在评估转基因食品的安全性时，以下（  ）是国际认可的核心原则。","options":[["A","优先保护传统农业"],["B","实质等同性原则"],["C","强制标注转基因食品"],["D","全面禁止转基因食品"]],"answer":"B"},{"num":9,"stem":"植物中的苦杏仁含有哪种有毒成分？","options":[["A","生物碱"],["B","氰苷"],["C","皂苷"],["D","毒蛋白"]],"answer":"B"},{"num":10,"stem":"以下哪种蘑菇含有鹅膏毒素，是一种致死性极强的毒素？","options":[["A","牛肝菌"],["B","鸡油菌"],["C","毒蝇伞"],["D","平菇"]],"answer":"C"},{"num":11,"stem":"食品接触材料中的迁移量测试中，模拟酸性食品溶液的pH值通常设定为多少？","options":[["A","2.0"],["B","4.0或3.0"],["C","7.0"],["D","10.0"]],"answer":"B"},{"num":12,"stem":"转基因食品中的抗生素抗性基因可能引发公众担忧的原因是（  ）。","options":[["A","可能导致耐药性细菌传播"],["B","会影响植物生长速度"],["C","会降低作物产量"],["D","会导致作物早熟"]],"answer":"A"},{"num":13,"stem":"食品中常见的真菌毒素主要由哪种微生物产生？","options":[["A","细菌"],["B","霉菌"],["C","酵母菌"],["D","放线菌"]],"answer":"B"},{"num":14,"stem":"根据《中华人民共和国食品安全法》，食品生产企业应当建立食品安全追溯体系，确保食品可追溯。这一要求主要体现了食品安全管理中的哪项原则？","options":[["A","风险评估原则"],["B","预防为主原则"],["C","全过程控制原则"],["D","公众参与原则"]],"answer":"C"},{"num":15,"stem":"下列哪种毒素主要通过抑制蛋白质合成而发挥毒性作用？","options":[["A","秋水仙素"],["B","蓖麻毒素"],["C","乌头碱"],["D","河豚毒素"]],"answer":"B"},{"num":16,"stem":"下列哪种方法可用于评估转基因食品的致敏性？","options":[["A","ELISA（酶联免疫吸附测定）"],["B","PCR（聚合酶链式反应）"],["C","X射线衍射分析"],["D","热重分析"]],"answer":"A"},{"num":17,"stem":"以下哪种食品最可能因生物性污染而导致肉毒中毒？","options":[["A","罐头食品"],["B","新鲜水果"],["C","冷藏奶酪"],["D","即食肉类"]],"answer":"A"},{"num":18,"stem":"转基因食品的毒理学评价通常包括（  ） 。","options":[["A","只做短期毒性试验"],["B","长期饲养试验和致敏性测试"],["C","仅通过计算机模拟预测"],["D","不涉及致敏性评估"]],"answer":"B"},{"num":19,"stem":"下列（  ）转基因成分最不容易引发致敏反应。","options":[["A","来自大豆的蛋白质"],["B","来自玉米的淀粉酶"],["C","来自细菌的抗虫蛋白"],["D","来自烟草的抗病基因表达产物"]],"answer":"B"},{"num":20,"stem":"以下哪一项是食品中二恶英污染的主要来源？","options":[["A","动物饲料添加剂"],["B","焚烧垃圾"],["C","工业冷却水"],["D","塑料包装材料"]],"answer":"B"},{"num":21,"stem":"兽药残留对人体健康的主要危害机制是什么？","options":[["A","直接破坏人体DNA结构，导致基因突变"],["B","诱导细菌产生耐药性，干扰内分泌系统或造成慢性毒性"],["C","抑制人体神经递质分解，导致神经兴奋性异常"],["D","阻断人体钙离子通道，引发肌肉痉挛和心律失常"]],"answer":"B"},{"num":22,"stem":"鲨鱼肝中毒的主要物质是（  ）","options":[["A","组胺"],["B","鲤醇硫酸酯钠"],["C","河豚毒素"],["D","维生素 A"]],"answer":"D"},{"num":23,"stem":"在食品安全管理中，下列哪一项是预防化学性污染的关键措施？","options":[["A","延长食品储存时间"],["B","加强原料检验和控制"],["C","增加食品加工步骤"],["D","降低包装成本"]],"answer":"B"},{"num":24,"stem":"乳粉中三聚氰胺的污染属于（  ）危害。","options":[["A","物理性危害"],["B","生物性危害"],["C","化学性危害"],["D","人为危害"]],"answer":"C"},{"num":25,"stem":"秋水仙素的主要毒性作用机制是什么？","options":[["A","抑制微管聚合"],["B","抑制DNA合成"],["C","抑制蛋白质翻译"],["D","激活细胞凋亡信号通路"]],"answer":"A"},{"num":26,"stem":"以下哪一种微生物不是常见的致病菌？","options":[["A","酵母菌"],["B","肉毒梭状芽孢杆菌"],["C","金黄色葡萄球菌"],["D","沙门氏菌"]],"answer":"A"},{"num":27,"stem":"农药残留对人体健康的主要危害机制是什么？","options":[["A","引起过敏反应"],["B","干扰神经系统的正常功能"],["C","降低免疫能力"],["D","引发骨病"]],"answer":"B"},{"num":28,"stem":"下列哪种微生物最常见于家畜肉类的生物性污染？","options":[["A","大肠杆菌"],["B","李斯特菌"],["C","沙门氏菌"],["D","志贺氏菌"]],"answer":"C"},{"num":29,"stem":"关于青皮红肉鱼说法正确是（  B  ）。","options":[["A","青鱼、草鱼、鲢鱼、鲤鱼是主要的青皮红肉鱼"],["B","中毒成分为组胺、胆盐及氧化物"],["C","属于胆毒鱼类，胆汁毒素会严重损伤肝、肾，造成肝脏坏死和肾小管损害"],["D","含有大量的脂溶性维生素，特别是维生素A"]],"answer":"B"},{"num":30,"stem":"在豆类中，哪种成分需要通过加热才能破坏，以避免引起胃肠道不适？","options":[["A","蛋白质"],["B","脂肪"],["C","植酸"],["D","凝集素"]],"answer":"D"},{"num":31,"stem":"下列蔬菜中草酸含量最高的是（  ）。","options":[["A","菠菜"],["B","大白菜"],["C","黄瓜"],["D","土豆"]],"answer":"A"},{"num":32,"stem":"亚硝酸盐急性中毒的机理是（  ）","options":[["A","抑制核糖体蛋白合成"],["B","使血红蛋白变成高铁血红蛋白，失去携氧能力"],["C","抑制细胞色素氧化酶"],["D","破坏胰蛋白酶"]],"answer":"B"},{"num":33,"stem":"下列哪种植物毒素主要通过抑制蛋白质合成（核糖体失活），导致细胞死亡而引发中毒？","options":[["A","河豚毒素"],["B","蓖麻毒素"],["C","毒芹碱"],["D","秋水仙素"]],"answer":"B"},{"num":34,"stem":"下列哪种物质属于食品中常见的无机化学污染物？","options":[["A","黄曲霉毒素"],["B","铅"],["C","亚硝胺"],["D","二噁英"]],"answer":"B"},{"num":35,"stem":"关于蓖麻毒素，说法正确的是（  ）。","options":[["A","属于氰苷类，水解产生氢氰酸"],["B","是蓖麻籽中的毒蛋白，抑制细胞蛋白质合成"],["C","80℃假沸条件下即可完全破坏"],["D","主要损害甲状腺，造成甲状腺肿大"]],"answer":"B"},{"num":36,"stem":"下列哪种微生物可以在低温环境下生长，从而造成冷藏食品的污染？","options":[["A","大肠杆菌"],["B","李斯特菌"],["C","金黄色葡萄球菌"],["D","志贺氏菌"]],"answer":"B"},{"num":37,"stem":"以下哪种情况最容易导致食源性寄生虫感染？","options":[["A","食用未煮熟的猪肉"],["B","食用未经充分加热的豆类"],["C","饮用未经过滤的井水"],["D","食用过量腌制食品"]],"answer":"A"},{"num":38,"stem":"以下哪种措施能有效减少水体中重金属污染对食品安全的影响？（  ）","options":[["A","增加灌溉水量"],["B","采用生物吸附技术净化水体"],["C","提高施肥量"],["D","使用更多杀虫剂"]],"answer":"B"},{"num":39,"stem":"黄花菜中主要有毒成分是（  ）。","options":[["A","皂苷"],["B","烟碱"],["C","秋水仙碱"],["D","茄碱"]],"answer":"C"},{"num":40,"stem":"芥子甙（硫代葡萄糖苷）：硫苷类有毒成分，又称作为(  )。主要存在于甘蓝、萝卜等十字花科蔬菜及葱、大蒜等植物。是引起菜籽饼中毒的主要有毒成分。（  ）","options":[["A","致甲状腺肿原"],["B","红血球的溶血素"],["C","胃肠道、泌尿系统毒素"],["D","急性胃肠炎毒素"]],"answer":"A"},{"num":41,"stem":"发芽的马铃薯中主要有毒成分是（  ）。","options":[["A","皂苷"],["B","烟碱"],["C","秋水仙碱"],["D","茄碱"]],"answer":"D"},{"num":42,"stem":"下列哪种因素最可能导致农药在农产品中残留超标？（  ）","options":[["A","喷洒农药时天气阴雨"],["B","农药喷洒频率过高"],["C","采摘前未进行清洗"],["D","土壤肥力不足"]],"answer":"B"},{"num":43,"stem":"下列哪一种食品最容易受到副溶血性弧菌的污染？（  ）","options":[["A","水产品"],["B","乳制品"],["C","谷物"],["D","蔬菜"]],"answer":"A"},{"num":44,"stem":"以下哪种金属材料常用于食品包装且具有良好的耐腐蚀性能？（  ）","options":[["A","铁"],["B","铜"],["C","铝"],["D","锌"]],"answer":"C"},{"num":45,"stem":"菜籽饼中毒的主要有毒前体物质为（  ）。","options":[["A","氰苷"],["B","硫苷（芥子苷）"],["C","生物碱"],["D","棉酚"]],"answer":"B"},{"num":46,"stem":"以下哪种材料常用于纯净水和饮料的包装。","options":[["A","聚乙烯（PE）"],["B","聚酯（PET）"],["C","聚氯乙烯（PVC）"],["D","聚丙烯（PP）"]],"answer":"B"},{"num":47,"stem":"以下（  ）污染源最可能导致区域性大气污染并影响食品安全。","options":[["A","家庭垃圾焚烧"],["B","森林火灾"],["C","燃煤电厂"],["D","汽车尾气"]],"answer":"C"},{"num":48,"stem":"下列（  ）大气污染物最容易在蔬菜表面沉积，从而直接进入人类食物链。","options":[["A","一氧化碳"],["B","臭氧"],["C","PM2.5"],["D","氮气"]],"answer":"C"},{"num":49,"stem":"下列（  ）污染物主要通过土壤进入农作物，从而影响食品安全。","options":[["A","二氧化硫"],["B","重金属"],["C","氨氮"],["D","挥发性有机物"]],"answer":"B"},{"num":50,"stem":"空气中总悬浮颗粒物中强致癌物是（  ）。","options":[["A","苯酚"],["B","胺类"],["C","醌类"],["D","3,4-苯并芘"]],"answer":"D"},{"num":51,"stem":"大气污染对食品安全造成影响的途径中，以下（  ）最为直接。","options":[["A","通过增加空气中二氧化碳浓度促进植物光合作用"],["B","通过酸雨改变土壤pH值，导致作物吸收有毒金属元素"],["C","通过紫外线增强破坏食物中的维生素"],["D","通过提高气温促进食物发酵过程"]],"answer":"B"},{"num":52,"stem":"福岛第一核电站事故所产生的污染为（  ）。","options":[["A","农药污染"],["B","重金属污染"],["C","病原微生物污染"],["D","放射性污染"]],"answer":"D"},{"num":53,"stem":"土壤污染中最常见的是（  ）污染物。","options":[["A","塑料微粒"],["B","重金属"],["C","农药残留"],["D","放射性物质"]],"answer":"B"},{"num":54,"stem":"下列（  ）微生物引起的生物性污染最常导致食物中毒。","options":[["A","酵母菌"],["B","霉菌"],["C","病毒"],["D","细菌"]],"answer":"D"},{"num":55,"stem":"引起细菌性食物中毒的主要食物是（  ）。","options":[["A","粮油食品"],["B","动物性食品"],["C","水果"],["D","蔬菜"]],"answer":"B"},{"num":56,"stem":"加热食品应使中心温度达到（  ）以上才能保证杀灭食品中的致病菌。","options":[["A","60℃；"],["B","70℃；"],["C","80℃"],["D","90℃"]],"answer":"B"},{"num":57,"stem":"下列（  ）生物性污染因子最常被发现与即食食品的食源性疾病爆发相关。","options":[["A","李斯特菌"],["B","肉毒梭菌"],["C","大肠杆菌O157:H7"],["D","霍乱弧菌"]],"answer":"A"},{"num":58,"stem":"下列（  ）最容易受到副溶血性弧菌的污染。","options":[["A","盐渍食品"],["B","乳制品"],["C","谷物"],["D","蔬菜"]],"answer":"A"},{"num":59,"stem":"副溶血性弧菌属食物中毒的中毒食品主要是（  ）","options":[["A","奶类"],["B","畜禽肉类"],["C","蛋类"],["D","海产品"]],"answer":"D"},{"num":60,"stem":"下列（  ）能够在冷藏温度下生长，从而增加冷藏食品的安全风险。","options":[["A","沙门氏菌"],["B","李斯特菌"],["C","大肠杆菌O157:H7"],["D","金黄色葡萄球菌"]],"answer":"B"},{"num":61,"stem":"食品中常见的细菌性毒素中，最耐热的毒素是（  ）。","options":[["A","沙门氏菌内毒素"],["B","金黄色葡萄球菌肠毒素"],["C","霍乱毒素"],["D","肉毒毒素"]],"answer":"B"},{"num":62,"stem":"下列（  ）属食物中毒的范畴。","options":[["A","食源性肠道传染病"],["B","甲性肝炎"],["C","肉毒毒素中毒"],["D","暴饮暴食性胃肠炎"]],"answer":"C"},{"num":63,"stem":"下列（  ）最容易受到蜡样芽孢杆菌的污染。","options":[["A","奶酪"],["B","米饭"],["C","鱼类"],["D","水果"]],"answer":"B"},{"num":64,"stem":"酸汤子是一种传统的发酵米面食物，酸汤子事件中的酸汤子因受到（  ）污染而产生了微生物毒素——米酵菌酸，这种毒素非常危险，致死率很高。","options":[["A","肉毒梭状芽孢杆菌"],["B","脂肪杆菌"],["C","椰毒假单胞菌"],["D","酵母菌"]],"answer":"C"},{"num":65,"stem":"单端孢霉烯族毒素不包含哪种中毒途径（  ）。","options":[["A","经口摄入"],["B","皮肤接触"],["C","呼吸道吸入"],["D","血液传播"]],"answer":"D"},{"num":66,"stem":"橘霉素主要是一种是（  ）毒素。","options":[["A","肾脏"],["B","肝脏"],["C","神经"],["D","生殖"]],"answer":"A"},{"num":67,"stem":"通常所说呕吐毒素是指（  ）。","options":[["A","赭曲霉毒素"],["B","橘霉素"],["C","展青霉素"],["D","脱氧雪腐镰刀菌烯醇"]],"answer":"D"},{"num":68,"stem":"弓形虫病的终宿主是（  ）。","options":[["A","猫"],["B","猪"],["C","狗"],["D","牛"]],"answer":"A"},{"num":69,"stem":"成虫和幼虫分别寄生于同一宿主小肠和肌细胞内的是（  ）","options":[["A","绦虫"],["B","旋毛虫"],["C","蛔虫"],["D","弓形虫"]],"answer":"B"},{"num":70,"stem":"由朊病毒引起的疾病是（  ）。","options":[["A","肝炎"],["B","口蹄疫"],["C","禽流感"],["D","疯牛病"]],"answer":"D"},{"num":71,"stem":"下列 (  )方法可有效减少食品中的农药残留。","options":[["A","低温储存"],["B","高温加热"],["C","真空干燥"],["D","充气包装"]],"answer":"B"},{"num":72,"stem":"根据 CAC 对食品添加剂的定义，以下（  ）不属于食品添加剂。","options":[["A","防腐剂"],["B","着色剂"],["C","营养强化剂"],["D","增稠剂"]],"answer":"C"},{"num":73,"stem":"下面属于食品添加剂的是（  ）。","options":[["A","白砂糖"],["B","酿造酱油"],["C","山梨酸钾"],["D","小麦粉"]],"answer":"C"},{"num":74,"stem":"我国早已禁止使用的农药是（  ）。","options":[["A","有机氯类"],["B","有机磷类"],["C","氨基甲酸酯类"],["D","拟除虫菊酯类"]],"answer":"A"},{"num":75,"stem":"近年来，（  ）药物在动物性食品中的残留超标现象，在所有兽药当中是最严重的。","options":[["A","抗生素类"],["B","磺胺类"],["C","激素类"],["D","抗寄生虫类"]],"answer":"B"},{"num":76,"stem":"关于食品中重金属污染，以下说法错误的是（  ） 。","options":[["A","汞的毒性与其形态有关"],["B","镉可导致骨质疏松"],["C","砷的毒性较低且无积累性"],["D","铅可通过食物链富集"]],"answer":"C"},{"num":77,"stem":"下面属于直接致癌物，不需要代谢活化的是（  ） 。","options":[["A","N-亚硝胺"],["B","N-亚硝酰胺"],["C","苯并芘"],["D","黄曲霉毒素B1"]],"answer":"B"},{"num":78,"stem":"以下（  ）是丙烯酰胺的最主要来源。","options":[["A","油炸马铃薯制品"],["B","发酵食品"],["C","海产品"],["D","乳制品"]],"answer":"A"},{"num":79,"stem":"以下（  ）污染物具有极强的致癌性、免疫毒性及生殖毒性等多种毒性作用，被人们称为“地球上毒性最强的毒物”。","options":[["A","氯化物"],["B","二噁英"],["C","硫化物"],["D","苯并[a]芘"]],"answer":"B"},{"num":80,"stem":"某食品检测中发现含有三氯丙醇，这最可能是因为（  ）。","options":[["A","食品腐败变质"],["B","非天然酿造酱油"],["C","环境污染导致原料污染"],["D","食品运输过程中的温度控制不良"]],"answer":"B"},{"num":81,"stem":"关于食品中多氯联苯（PCBs）的描述，下列（  ）是正确的","options":[["A","主要用于农业生产"],["B","主要来源于工业冷却剂和绝缘油"],["C","对人体无害"],["D","易被阳光降解"]],"answer":"B"},{"num":82,"stem":"丙烯酰胺在食品中生成的最低温度大致是（  ）。","options":[["A","80℃"],["B","120℃"],["C","180℃"],["D","200℃"]],"answer":"B"}],"multi":[{"num":1,"stem":"以下哪些植物含有天然毒素，需谨慎食用？","options":[["A","苦杏仁"],["B","木薯"],["C","马铃薯发芽部分"],["D","花生"],["E","四季豆"],["F","番茄"]],"answer":"ABCE"},{"num":2,"stem":"关于硫胺素酶说法正确是：（  ）","options":[["A","硫胺素酶存在于蕨类植物中"],["B","机体内的硫胺素酶会引起人和动物的维生素B1缺乏症"],["C","是一种毒素，也是致癌物"],["D","可以加热杀灭"],["E","会破坏维生素 C"]],"answer":"ABD"},{"num":3,"stem":"食品中毒的常见致病因子包括哪些？","options":[["A","细菌"],["B","病毒"],["C","寄生虫"],["D","真菌毒素"],["E","植物碱"],["F","金属元素"],["G","维生素"]],"answer":"ABCDEF"},{"num":4,"stem":"转基因食品的安全性评估中，需要考虑的生态风险包括（  ）","options":[["A","对非靶标生物的影响"],["B","基因漂移的可能性"],["C","对土壤微生物群落的影响"],["D","食品包装的环保性"],["E","对水体生态系统的干扰"]],"answer":"ABCE"},{"num":5,"stem":"食品中重金属污染的主要来源包括哪些？","options":[["A","工业废水排放"],["B","大气沉降"],["C","农业施肥"],["D","天然地质条件"],["E","食品包装材料迁移"],["F","微生物代谢产物"],["G","人工合成食品添加剂"]],"answer":"ABDE"},{"num":6,"stem":"转基因食品信用安全性问题包括（  ）。","options":[["A","转基因食品的营养问题"],["B","转基因食品的毒性问题"],["C","转基因食品的过敏性问题"],["D","转基因食品中的抗生素抗性标记基因的耐药性问题"],["E","转基因食品的非期望效应"]],"answer":"ABCDE"},{"num":7,"stem":"下列哪些因素会影响食品接触材料中物质的迁移行为？","options":[["A","接触时间"],["B","食品种类"],["C","温度"],["D","包装材料种类"],["E","包装外膜颜色"]],"answer":"ABCD"},{"num":8,"stem":"以下哪些因素可能促进食品中霉菌的生长并产生霉菌毒素？","options":[["A","高水分活度"],["B","低温储存"],["C","高湿度环境"],["D","良好的通风条件"],["E","受损或破损的食品"]],"answer":"ACE"},{"num":9,"stem":"下列哪些属于我国食品安全管理体系的主要组成部分？","options":[["A","食品安全标准体系"],["B","HACCP体系"],["C","ISO 9001质量管理体系"],["D","食品安全监管机制"],["E","企业社会责任报告"]],"answer":"ABD"},{"num":10,"stem":"以下哪些措施可以有效减少大气污染？","options":[["A","推广清洁能源"],["B","增加燃煤发电厂"],["C","提高燃油车排放标准"],["D","加强工业废气处理"],["E","鼓励露天焚烧垃圾"]],"answer":"ACD"},{"num":11,"stem":"下列哪些方法可用于转基因食品的检测与识别？","options":[["A","PCR技术"],["B","ELISA实验"],["C","显微镜观察"],["D","蛋白质电泳"],["E","感官分析"]],"answer":"ABD"},{"num":12,"stem":"关于天然毒素的描述，下列说法正确的是？","options":[["A","某些毒素具有抗癌活性"],["B","所有毒素对人体都是有害的"],["C","毒素可通过一定的加工方式去除"],["D","毒素仅存在于植物中"],["E","毒素的毒性大小与其分子量有关"]],"answer":"ACE"},{"num":13,"stem":"以下哪些毒素属于蛋白质类毒素？","options":[["A","蓖麻毒素"],["B","鹅膏肽"],["C","河豚毒素"],["D","氰苷"],["E","毒芹碱"]],"answer":"AB"},{"num":14,"stem":"下列哪些属于环境污染引起的食品安全问题？","options":[["A","重金属污染"],["B","食品添加剂超标"],["C","农药残留"],["D","包装材料迁移污染"],["E","放射性污染"]],"answer":"ACE"},{"num":15,"stem":"我国对转基因食品安全监管涉及的部门包括（  ）。","options":[["A","国家市场监督管理总局"],["B","农业农村部"],["C","生态环境部"],["D","卫生健康委员会"],["E","交通运输部"]],"answer":"ABCD"},{"num":16,"stem":"转基因食品安全性评价的主要内容包括哪些？","options":[["A","毒理学试验"],["B","致敏性评估"],["C","基因表达水平检测"],["D","抗药性基因转移风险"],["E","产品外观和口感测试"]],"answer":"ABCD"},{"num":17,"stem":"下列哪些污染物可能通过大气沉降进入土壤并影响食品安全？","options":[["A","二氧化硫"],["B","一氧化碳"],["C","铅"],["D","臭氧"],["E","氟化物"],["F","甲烷"],["G","镉"]],"answer":"ACEG"},{"num":18,"stem":"食品加工过程中哪些产品可以添加国家允许的符合标准的食品添加剂：（  ）","options":[["A","酱油"],["B","纯牛奶"],["C","饮料"],["D","火腿"],["E","面粉"]],"answer":"ACDE"},{"num":19,"stem":"大气污染对食品安全的长期影响包括：（  ）","options":[["A","土壤退化"],["B","水资源污染"],["C","物种多样性下降"],["D","气候变暖"],["E","土壤肥力增强"],["F","病虫害减少"],["G","农产品产量下降"]],"answer":"ABCDG"},{"num":20,"stem":"食品中化学性污染对人体健康的危害包括？","options":[["A","引起急性中毒"],["B","诱发癌症"],["C","造成神经损伤"],["D","提高免疫力"],["E","导致内分泌紊乱"]],"answer":"ABCE"},{"num":21,"stem":"关于黄曲霉毒素的描述，以下哪些是正确的？","options":[["A","是一种由黄曲霉产生的真菌毒素"],["B","主要污染谷物和坚果类食品"],["C","高温可有效灭活黄曲霉毒素"],["D","具有强烈的致癌作用"],["E","在酸性环境中不稳定"]],"answer":"ABD"},{"num":22,"stem":"有关河豚鱼中毒说法正确的是：(  )","options":[["A","河豚毒素（TTX），理化性质稳定，是毒性极强的非蛋白类毒素。"],["B","河豚的肝、脾、肾、卵巢、睾丸、皮肤以及血液、眼球等都含有河豚毒素，其中以卵巢最毒，肝脏次之。"],["C","每年春季2-5月为河豚鱼的生殖产卵期，此时含毒素最多，因此春季易发生中毒。"],["D","河豚毒素主要作用于神经系统，抑制Na+通过神经细胞膜，可阻断神经肌肉间的传导，使神经末梢和中枢神经发生麻痹。"],["E","TTX极易从胃肠道吸收，亦可从口腔粘膜吸收，因此重患者可于发病后30分钟内死亡。"]],"answer":"ABCDE"},{"num":23,"stem":"影响微生物在食品中生长的因素包括（  ）。","options":[["A","食品的营养成分"],["B","水分"],["C","温度"],["D","pH值"],["E","颜色"]],"answer":"ABCD"},{"num":24,"stem":"以下哪些食品包装材料属于热敏感材料，需要特别注意其在高温环境下的安全性？（  ）","options":[["A","玻璃瓶"],["B","聚乙烯软袋"],["C","不锈钢罐"],["D","聚丙烯保鲜盒"]],"answer":"BD"},{"num":25,"stem":"关于食品包装材料中使用的塑料添加剂，以下哪一项描述最准确？（  ）","options":[["A","添加剂的迁移速率越快，危害越大"],["B","添加剂的迁移速率与温度、时间、材料种类有关"],["C","迁移速率是评估食品接触材料安全性的核心指标之一"],["D","添加剂迁移速率越高，安全性越高"]],"answer":"ABC"},{"num":26,"stem":"下列哪些主要因素会影响食品接触材料中物质向食品的迁移？（  ）","options":[["A","食品的pH值"],["B","材料的厚度"],["C","食品的温度"],["D","食品的体积大小"],["E","材料的表面处理方式"]],"answer":"ABCE"},{"num":27,"stem":"食品包装材料的安全性评价通常包括以下哪些测试项目？  （  ）","options":[["A","迁移测试"],["B","感官测试"],["C","生物毒性测试"],["D","材料的力学性能测试"],["E","耐温性测试"]],"answer":"ABCE"},{"num":28,"stem":"以下哪些是转基因食品安全性评估中需要关注的潜在风险？（  ）","options":[["A","新蛋白质的致敏性"],["B","抗生素抗性基因的转移"],["C","营养成分改变"],["D","作物的市场竞争力"],["E","转基因作物对环境的影响"],["F","长期食用导致肥胖"],["G","基因修饰技术的专利保护"]],"answer":"ABCE"},{"num":29,"stem":"茄碱说法正确是：（  ）","options":[["A","又称为龙葵碱或龙葵素"],["B","存在于茄子、马铃薯、龙葵等茄属植物中"],["C","一类含氮的有机化合物，碱性，味苦多为复杂的环状结构"],["D","进入人体胃肠道、泌尿系统具有毒性"],["E","黄花菜中含量较高"]],"answer":"ABCD"},{"num":30,"stem":"下列哪些食品最容易受到霉菌污染？","options":[["A","面包"],["B","奶制品"],["C","谷物"],["D","坚果"],["E","肉类"],["F","鱼类产品"],["G","蔬菜"]],"answer":"ACD"},{"num":31,"stem":"以下哪些是食品中常见的生物性污染源？（  ）","options":[["A","沙门氏菌；"],["B","黄曲霉毒素；"],["C","铅；"],["D","寄生虫；"],["E","二氧化硫"]],"answer":"ABD"},{"num":32,"stem":"空肠弯曲菌食物中毒一般会出现（  ）。","options":[["A","污染食品的种类主要是牛乳及禽肉制品"],["B","污染的重要来源是动物的粪便，其次是健康带菌者，然后是交叉污染"],["C","中毒后大便初为恶臭水样便，继而转为血便或脓液便"],["D","中毒后脐周围剧烈绞痛或刀割样疼痛"],["E","恶心、呕吐相对严重"]],"answer":"ABCD"},{"num":33,"stem":"以下（  ）污染物属于食品中常见的有机污染物？","options":[["A","苯并[a]芘"],["B","亚硝酸盐"],["C","多氯联苯（PCBs）"],["D","铅"],["E","二噁英"]],"answer":"ACE"},{"num":34,"stem":"食品中的三大致癌物质是：（  ）","options":[["A","黄曲霉毒素"],["B","亚硝酸"],["C","苯并芘"],["D","甲醛"],["E","双氧水"],["F","亚硝胺"]],"answer":"ACF"}],"fill":[{"num":1,"stem":"食品的保质期通常由食品的 ____ 和 ____ 决定。","blanks":["成分","保存条件"]},{"num":2,"stem":"大气污染物种类主要分为____和____。","blanks":["有害气体","总悬浮颗粒物"]},{"num":3,"stem":"食品安全法规的制定依据包括 ____ 、 ____ 和 ____。","blanks":["科学依据","风险评估结果","国际标准"]},{"num":4,"stem":"环境污染的污染源很多，主要有____、____、____、____。","blanks":["工业污染源","农业污染源","生活污染源","交通污染源"]},{"num":5,"stem":"黄曲霉毒素是由 ____ 和 ____ 等真菌产生的，主要污染 ____ 和 ____ 类食品。","blanks":["黄曲霉","寄生曲霉","谷物","坚果"]},{"num":6,"stem":"细菌性食物中毒的分类____、____、____。","blanks":["感染型","毒素型","混合型"]},{"num":7,"stem":"ISO 22000食品安全管理体系基于PDCA循环，其中P代表Plan，D代表Do，C代表____，A代表Act。请填写C的中文含义。","blanks":["Check检查"]},{"num":8,"stem":"河豚毒素主要存在于河豚的____和____中，处理不当可致人____。","blanks":["卵巢","肝脏","死亡"]},{"num":9,"stem":"生物性危害主要指生物（尤其是微生物）自身及其代谢过程、代谢产物（如毒素）对食品原料、加工过程和产品的污染。包括____、____、____、____和____。","blanks":["细菌性危害","真菌性危害","病毒性危害","寄生虫危害","虫鼠害"]},{"num":10,"stem":"转基因食品安全性评估过程中，首先要进行____分析，然后通过实验手段验证其____和____。","blanks":["毒理学","致敏性","遗传稳定性"]},{"num":11,"stem":"环境污染的分类按污染物的性质可分为：____、____、____和____。","blanks":["生物污染","化学污染","物理污染","放射性污染"]},{"num":12,"stem":"环境污染包括：____、____、____。","blanks":["物理性污染","化学性污染","生物性污染"]},{"num":13,"stem":"对转基因食品安全性评价从____、____与____三方面进行评价。","blanks":["致敏性","毒性","营养学"]},{"num":14,"stem":"食品包装材料的安全性评价主要包括____测试、____测试和____测试。","blanks":["迁移","生物毒性","耐温性"]},{"num":15,"stem":"在蛋制品生产过程中，为了控制沙门氏菌的传播，需对原料蛋进行 ____、____和巴氏杀菌三项关键处理。","blanks":["清洗","消毒"]},{"num":16,"stem":"食品中常见的农药残留包括____和____两大类。","blanks":["有机磷","拟除虫菊酯"]},{"num":17,"stem":"甘蔗节菱孢霉产生的毒素为____，为一种嗜神经毒素，主要损害中枢神经系统。","blanks":["3-硝基丙酸"]},{"num":18,"stem":"金属罐头包装材料的镀锡层主要作用是____，如果镀锡层损伤，可能导致____元素的迁移。","blanks":["防止腐蚀","铁"]},{"num":19,"stem":"农药的分类按来源分类：____、____、____。","blanks":["有机合成农药","生物源农药","矿物源农药"]},{"num":20,"stem":"霉菌污染食品后会产生毒素，例如黄曲霉毒素和____，这些毒素对肝脏和肾脏具有高度毒性。","blanks":["赭曲霉毒素"]},{"num":21,"stem":"重金属污染食品的主要途径包括 ____ 排放、____ 沉降和 ____ 迁移。","blanks":["工业废水","大气","包装材料"]},{"num":22,"stem":"纸包装中的____、____、____等对食品造成化学污染。","blanks":["造纸助剂","荧光增白剂","印刷油墨中的多氯联苯"]},{"num":23,"stem":"硫苷（芥子苷）中毒表现为____。","blanks":["甲状腺肿大"]},{"num":24,"stem":"二氧化硫的危害主要是产生危害植物的____以及形成____。","blanks":["伤斑","酸雨"]},{"num":25,"stem":"根据食品安全学原理，食品中最常见的病毒污染物是____和____。","blanks":["诺如病毒","甲型肝炎病毒"]},{"num":26,"stem":"马铃薯发芽部分含有____，这种毒素对____系统尤为有害。","blanks":["龙葵素","中枢神经"]},{"num":27,"stem":"食品中李斯特菌主要来源于____。","blanks":["土壤、水、人和动物粪便"]},{"num":28,"stem":"豆浆中毒的主要有毒成分是____。","blanks":["胰蛋白酶抑制剂"]},{"num":29,"stem":"常用的食品包装塑料材料包括聚乙烯（PE）、聚丙烯（PP）和 ____ 等。","blanks":["聚对苯二甲酸乙二醇酯（PET，聚酯）"]},{"num":30,"stem":"木薯的块根的有毒物质是____。","blanks":["氰苷（亚麻苦苷)"]},{"num":31,"stem":"在食品包装中，常用的阻隔性材料包括____和____，用于防止氧气和水分进入包装内部。","blanks":["镀锡马口铁（或PVDC）","玻璃"]},{"num":32,"stem":"一般按临床表现，食物中毒可分为____、____、____、____四种类型。","blanks":["肠胃型中毒","神经型中毒","溶血型中毒","肝肾损害型中毒。"]},{"num":33,"stem":"食品中影响食品安全的危害因素包括____、____以及____等。","blanks":["生物性危害","化学性危害","物理性危害"]},{"num":34,"stem":"酸雨是指pH值低于____的降水，主要由于大气中____和____的排放所导致。","blanks":["5.6","二氧化硫","氮氧化物"]},{"num":35,"stem":"展青霉素最早在____中发现。","blanks":["霉烂苹果"]},{"num":36,"stem":"经食品传播的肝炎病毒有____和____。","blanks":["甲型肝炎病毒","戊型肝炎病毒"]},{"num":37,"stem":"____是引起婴幼儿腹泻的重要病原,俗称秋季腹泻。","blanks":["轮状病毒"]},{"num":38,"stem":"____可引起非细菌性胃肠炎。所有人都可感染发病，主要感染大龄儿童和成年人。","blanks":["诺如病毒"]},{"num":39,"stem":"长期摄入含____药物残留超标的动物性食品，可损害听力及肾脏功能。","blanks":["氨基糖苷类（或庆大霉素）"]},{"num":40,"stem":"按制造方法划分，通常把食品添加剂分成____、____和____三大类。","blanks":["化学合成","生物合成","天然提取"]},{"num":41,"stem":"GB 2760-2024 按功能分我国食品添加剂共有____大类。","blanks":["23"]},{"num":42,"stem":"核果和仁果的种仁的有毒物质是____。","blanks":["氰苷（或苦杏仁苷)"]}],"judge":[{"num":1,"stem":"李斯特菌中毒食品主要有奶及奶制品、肉类制品、水产品、蔬菜及水果。其中以奶及奶制品最多见，特别是在冰箱中保存时间过长的奶制品、肉制品。","raw_answer":"正确","answer":true,"note":""},{"num":2,"stem":"玻璃包装材料相比塑料而言，具有较高的化学惰性，因此，迁移风险较低。","raw_answer":"正确","answer":true,"note":""},{"num":3,"stem":"杂醇油是比乙醇碳链长的多种高级醇的统称，包括正丙醇、异丁醇、异戊醇等，其中后者含量较高，它们是原料中蛋白质和糖类分解的产物。杂醇油在体内氧化分解缓慢，可使神经系统充血，含量高的酒常造成饮用者头痛和大醉。","raw_answer":"正确","answer":true,"note":""},{"num":4,"stem":"大气污染物可以直接通过空气传播进入水果和蔬菜表面，但不会渗透至其组织内部。","raw_answer":"错误","answer":false,"note":""},{"num":5,"stem":"食物中毒主要是指食入被霉菌毒素污染的食品导致的食物中毒，而且它具有传染性。","raw_answer":"错误","answer":false,"note":""},{"num":6,"stem":"食品中检出大肠杆菌O157:H7表明食品曾受到人畜粪便污染。","raw_answer":"正确","answer":true,"note":""},{"num":7,"stem":"肉毒梭菌食物中毒的食品发生常与人们的饮食习惯有关，中毒食品我国多为家庭自制的发酵食品（如臭豆腐、豆酱、面酱等）以及在厌氧条件下保存的肉类制品。","raw_answer":"正确","answer":true,"note":""},{"num":8,"stem":"猪脖子的肉疙瘩不能吃，食用时应易除猪脖子等处灰色、黄色或暗红色的肉疙瘩，即称为肉枣的东西，因为这些地方含有很多病菌和病毒，若食用则易感染疾病。","raw_answer":"正确","answer":true,"note":""},{"num":9,"stem":"食品中的细菌污染一定导致健康风险。","raw_answer":"错误","answer":false,"note":""},{"num":10,"stem":"1989年瑞士当局批准第五例重组DNA巧克力基因工程菌生产的凝乳酶在奶酪工业的应用，标志着转基因食品的诞生。","raw_answer":"正确","answer":true,"note":""},{"num":11,"stem":"复合包装材料粘合剂是主要安全问题，马来酸改性聚丙烯，不会对食品产生影响；聚氨酯型粘合剂，其中间体-甲苯二异氰酸酯水解后产生甲苯二胺，在酸性和高温条件下极易水解，甲苯二胺是一种致癌物质，会向食品迁移。","raw_answer":"正确","answer":true,"note":""},{"num":12,"stem":"霉菌污染通常不会产生有毒代谢产物，对食品安全没有显著影响。","raw_answer":"错误","answer":false,"note":""},{"num":13,"stem":"我国食品安全法规定食品安全指食品无毒、无害，符合应当有的营养要求，对人体不造成任何急性、亚急性或者慢性危害。","raw_answer":"正确","answer":true,"note":""},{"num":14,"stem":"转基因食品安全性评估中，通常采用“实质等同性”原则来判断其是否安全。","raw_answer":"正确","answer":true,"note":""},{"num":15,"stem":"空肠弯曲菌食物中毒食品的主要是牛乳及肉制品。","raw_answer":"正确","answer":true,"note":""},{"num":16,"stem":"评估转基因食品的安全性时，必须确保其营养成分与传统食品无显著差异。","raw_answer":"正确","answer":true,"note":""},{"num":17,"stem":"大气中的有害化学物质大部分是有机物，如多环芳烃及衍生物，烟尘和汽车废气中可检出30多种多环芳烃组分，其中3,4-苯并芘存在很普遍，致癌性也最强。","raw_answer":"正确","answer":true,"note":""},{"num":18,"stem":"黄曲霉毒素对人类和动物均具有强致癌性，尤其是对肝脏。","raw_answer":"正确","answer":true,"note":""},{"num":19,"stem":"不锈钢食品容器不能与乙醇接触，以防镉、镍游离。","raw_answer":"错误","answer":false,"note":""},{"num":20,"stem":"铝箔复合膜因为阻隔性极强，所以可以无限期保存食品而不发生氧化变质。","raw_answer":"错误","answer":false,"note":""},{"num":21,"stem":"鹅膏肽是毒蘑菇中的主要毒素成分，其毒性作用机制是抑制蛋白质合成。","raw_answer":"正确","answer":true,"note":""},{"num":22,"stem":"HACCP体系的实施仅适用于食品加工企业，不适用于餐饮服务单位。","raw_answer":"错误","answer":false,"note":""},{"num":23,"stem":"食品包装材料的安全性评估主要关注迁移物质的毒性水平。","raw_answer":"正确","answer":true,"note":""},{"num":24,"stem":"塑料树脂识别码1号-聚酯（PET）瓶可以装85℃～90℃的热水。","raw_answer":"错误。因1号瓶的耐热温度为65℃。","answer":false,"note":"因1号瓶的耐热温度为65℃。"},{"num":25,"stem":"塑料树脂识别码2号-高密度聚乙烯（HDPE）瓶可以装开水。","raw_answer":"错误。因2号瓶的耐热温度为90℃。","answer":false,"note":"因2号瓶的耐热温度为90℃。"},{"num":26,"stem":"塑料树脂识别码2号-高密度聚乙烯（HDPE）瓶主要用于清洁用品、沐浴产品、药物、油脂等的包装。","raw_answer":"正确","answer":true,"note":""},{"num":27,"stem":"塑料树脂识别码3号-聚氯乙烯（PVC）瓶身中残存的氯乙烯单体具有麻醉、致癌和致畸伤害。","raw_answer":"正确","answer":true,"note":""},{"num":28,"stem":"塑料树脂识别码4号-低密度聚乙烯（PE）可以在微波炉中加热至100℃。","raw_answer":"错误。因4号瓶的耐热温度为80℃。","answer":false,"note":"因4号瓶的耐热温度为80℃。"},{"num":29,"stem":"塑料树脂识别码5号-聚丙烯（PP）可以在微波炉中加热至100℃。","raw_answer":"正确","answer":true,"note":""},{"num":30,"stem":"塑料树脂识别码6号-聚苯乙烯（PS）不耐热，不耐强酸和强碱。","raw_answer":"正确","answer":true,"note":""},{"num":31,"stem":"圣女果是转基因果蔬产品。","raw_answer":"错误。其为传统杂交品种。","answer":false,"note":"其为传统杂交品种。"},{"num":32,"stem":"秋水仙碱主要存在于鲜黄花菜（尤其是花蕊）、秋水仙等植物中。","raw_answer":"正确","answer":true,"note":""},{"num":33,"stem":"相对于其它种类的农药而言，生物农药具有安全、有效、无污染等特点。","raw_answer":"正确","answer":true,"note":""},{"num":34,"stem":"油条中容易出现抗氧化剂超标。","raw_answer":"错误。硫酸铝钾超标。","answer":false,"note":"硫酸铝钾超标。"},{"num":35,"stem":"食品中生物性污染的检测只能通过显微镜观察完成。","raw_answer":"错误","answer":false,"note":""},{"num":36,"stem":"沙门菌属中对人致病性最强的是猪霍乱沙门菌。","raw_answer":"正确","answer":true,"note":""},{"num":37,"stem":"志贺菌食物中毒食品主要是凉拌菜。","raw_answer":"正确","answer":true,"note":""},{"num":38,"stem":"冷冻的动物性食品不是造成空肠弯曲菌食物中毒的传播源。","raw_answer":"错误","answer":false,"note":""},{"num":39,"stem":"霉菌污染通常并不直接引起疾病，所以对食品安全没有显著影响。","raw_answer":"错误","answer":false,"note":""},{"num":40,"stem":"黄曲霉毒素能通过爆炒被去毒。","raw_answer":"错误","answer":false,"note":""},{"num":41,"stem":"在有氧条件下，紫外线照射能降低黄曲霉毒素的毒性。","raw_answer":"正确","answer":true,"note":""},{"num":42,"stem":"病毒可以食品作为培养基进行繁殖。","raw_answer":"错误","answer":false,"note":""},{"num":43,"stem":"我国至今未发现本土疯牛病病例。","raw_answer":"正确","answer":true,"note":""},{"num":44,"stem":"疯牛病是一种DNA/RNA 病毒。","raw_answer":"错误","answer":false,"note":""},{"num":45,"stem":"日常烹饪煮熟牛肉可以杀灭疯牛病病毒。","raw_answer":"错误","answer":false,"note":""},{"num":46,"stem":"口蹄疫可以在人群广泛传播，吃煮熟的病畜肉会感染口蹄疫。","raw_answer":"错误","answer":false,"note":""},{"num":47,"stem":"人是猪带绦虫的终宿主，也可作为它的中间宿主。","raw_answer":"正确","answer":true,"note":""},{"num":48,"stem":"禽流感病毒传播禽肉是主要传染源，禽蛋不带毒。","raw_answer":"错误","answer":false,"note":""},{"num":49,"stem":"我国是农业大国，农药生产量和使用量都是世界第一。","raw_answer":"错误","answer":false,"note":""},{"num":50,"stem":"农药残留可以通过简单的清洗完全去除。","raw_answer":"错误","answer":false,"note":""},{"num":51,"stem":"敌百虫是有机磷农药口服中毒时，可以用碱性溶液洗胃。","raw_answer":"错误","answer":false,"note":""},{"num":52,"stem":"能添加到食品中的物质就是食品添加剂。","raw_answer":"错误","answer":false,"note":""},{"num":53,"stem":"生产红烧罐头所用的酱油，属于食品添加剂。","raw_answer":"错误","answer":false,"note":""},{"num":54,"stem":"没有食品添加剂，就没有现代的食品工业。","raw_answer":"正确","answer":true,"note":""},{"num":55,"stem":"N-亚硝酰胺主要在香肠、咸鱼等腌制食品中大量稳定存在。","raw_answer":"错误","answer":false,"note":""},{"num":56,"stem":"转基因食品的所有性状均需通过长期食用实验验证安全性。","raw_answer":"错误","answer":false,"note":""}],"terms":[{"term":"食品安全","def":"指食品无毒、无害，符合应当有的营养要求，对人体健康不造成任何急性、亚急性或者慢性危害。（《食品安全法》法定定义）"},{"term":"食品卫生","def":"为了确保食品安全性和适用性在食物链的所有阶段必须采取的一切条件和措施。"},{"term":"安全食品","def":"指生产者所生产的产品符合消费者对食品安全的需要，并经权威部门认定，在食用方式合理和正常食用量的情况下不会导致健康损害的食品。"},{"term":"无公害食品","def":"指在良好的生态环境条件下，生产过程符合一定的生产技术操作规程，生产的产品不受农药、重金属等有毒、有害物质污染，或将有毒、有害物质控制在安全允许范围内所加工的产品。"},{"term":"绿色食品","def":"指在生态环境符合国家规定标准的产地，生产过程中不使用任何有害化学合成物质，或在生产过程中限定使用允许的化学合成物质，按特定的生产操作规程生产、加工，产品质量及包装经检测符合特定标准的产品。"},{"term":"有机食品","def":"指根据有机农业和一定的生产加工标准而生产加工出来的产品。有机农业是一种在生产过程中不使用人工合成的肥料、农药、生长调节剂和饲料添加剂的农业。"},{"term":"环境","def":"是人类进行生产和生活活动场所以及人类生存与发展的物质基础，它包括自然环境和生活环境。"},{"term":"农业污染","def":"是指农业生物赖以生存繁育、为人类提供农产品的客观条件，包括土地、水体、大气、光、热以及这些自然因素的综合体带来的污染。"},{"term":"大气污染","def":"是指人类活动和自然过程引起某些物质进入大气中，呈现出足够的浓度，达到足够的时间，并因此危害了人体的舒适、健康和福利或环境的现象 。"},{"term":"水体污染","def":"是指水体受到人类或自然因素或因子的影响，使水的感官性状、物理化学性能、化学成分、生物组成等发生了恶化，污染指标超过地面水环境质量标准，称为水体污染。"},{"term":"土壤污染","def":"是指人类活动产生的有害物质进入土壤，当其含量超过土壤本身的自净能力，并使土壤的成分、性质发生变化，降低农作物的产量和质量，并危害人体健康的现象。"},{"term":"食源性疾病","def":"通过摄入食物进入人体的各种致病因子引起的、通常具有感染或中毒性质的一类疾病。"},{"term":"每日允许摄入量 acceptable daily intake（ADI）","def":"人类终生每日摄入某物质，而不产生可检测到的危害健康的估计量，以每千克体重可摄入的量表示（mg/kg）。"},{"term":"最大残留限量 maximum residue limit（MRL）","def":"在食品或农产品内部或表面法定允许的农药最大浓度，以每千克食品或农产品中农药残留的毫克数表示（mg/kg）"},{"term":"农药","def":"是指用于防治农林牧业生产中的有害生物和调节植物生长的人工合成的或者天然物质。"},{"term":"农药残留","def":"是指农药施用后，残存在生物体、农副产品和环境中的微量农药原体、有毒代谢产物、降解物和杂质的总称，残留的数量叫残留量。"},{"term":"兽药","def":"是指用于预防、治疗、诊断动物疾病或者有目的地调节动物生理机能的物质‌。——《兽药管理条例》"},{"term":"兽药残留","def":"是指动物产品的任何可食部分所含兽药的母体化合物及/或其代谢物，以及与兽药有关的杂质。"},{"term":"休药期","def":"又叫停药期，指的是动物从停止使用药物到被允许屠宰上市或产出奶、蛋等产品之间必须间隔的时间。"},{"term":"食品添加剂","def":"是为改善食品品质和色、香、味以及为防腐和加工工艺的需要加入食品中的化学合成或者天然物质。食品用香料、胶基糖果中基础剂物质、食品工业用加工助剂、营养强化剂也包括在内。"},{"term":"最大无作用量 Maximal No-Effect Level（MNL）","def":"在规定试验条件、一定接触时间内，采用当前最灵敏的检测指标，未能观察到外源化学物对受试动物产生任何损害作用的最高剂量（mg/kg）。"},{"term":"食物中毒","def":"摄入了含有生物性、化学性有毒有害物质的食品或者把有毒有害物质当作食品摄入后出现的非传染性的急性、亚急性疾病。"},{"term":"转基因食品","def":"是利用现代分子生物技术，将某些生物（动物、植物或微生物）的基因转移到其他物种中去，通过对生物基因的改造，改变生物的某些特性，使其在性状、营养品质、消费品质等方面向人们所需要的目标转变，这种以转基因生物为食物或为原料加工生产的食品就是转基因食品。"}],"short":[{"num":1,"q":"什么是食源性疾病？食源性疾病主要包括哪些范畴？","a":"食源性疾病是通过摄入食物进入人体的各种致病因子引起的、通常具有感染或中毒性质的一类疾病。\n食源性疾病主要包括下列范畴：（1）食物中毒；（2）食源性肠道传染病；（3）食源性寄生虫病；（4）人畜共患病；（5）食物过敏；（6）其他"},{"num":2,"q":"列举三种食品中常见的有机化学污染物，并分别说明其来源与危害。","a":"（1）苯并[a]芘：来源于高温油炸或烧烤食品，具有强致癌性。\n多氯联苯（PCBs）：来源于工业污染，可通过食物链富集，损害肝脏。\n（3）二噁英：来源于垃圾焚烧和某些工业过程，具有极强的毒性和致畸性。"},{"num":3,"q":"举例说明动物源性食品中含有天然毒素的情况，并描述其对人体的危害。","a":"动物源性食品中的天然毒素如河豚毒素、鲨鱼肝脏中的维生素A过量以及贝类中的麻痹性贝类毒素。河豚毒素是一种神经毒素，摄入后可导致麻痹甚至死亡；维生素A过量可能引起头痛、视力模糊和骨骼疼痛；麻痹性贝类毒素则引起神经系统的中毒反应。"},{"num":4,"q":"请简述转基因食品检测的意义及其重要性。","a":"转基因食品检测的意义在于识别食品中是否含有转基因成分，确保标签信息的准确性，保障消费者的知情权和选择权。此外，检测还能帮助监管机构评估食品的安全性，并防止非法转基因食品进入市场。"},{"num":5,"q":"简述酒类的卫生问题","a":"（1）蒸馏酒的卫生问题\n1）原料的卫生：酿酒所用高粱、大米、玉米和小麦的质量均应符合国家《粮食卫生标准》的有关规定；发酵所用纯菌种应防止退化、变异和污染。\n2）蒸馏酒中可能存在的有害物质：甲醇、杂醇油、醛类、铅、其他有害物质。\n（2）发酵酒的卫生问题有以下四方面：\n1）N-二甲基亚硝胺：N-二甲基亚硝胺是啤酒的主要卫生问题之一，其来源为大麦芽的直接烘干。目前我国多采用发芽、干燥两用箱，以热空气进行干燥，不再直接烘干，明显减少了N-二甲基亚硝胺的产生。\n2）黄曲霉毒素B1：主要来自于受黄曲霉毒素污染的原料，因此，保证原料的质量具有十分重要的意义。\n3）二氧化硫残留：在果酒的生产中，果汁在进入主发酵之前需加入适量的二氧化硫，以起到杀菌、澄清、增酸和护色的作用。若使用量不当或发酵时间过短，就可以造成残留。\n4）微生物污染：发酵酒乙醇含量低，较容易受到微生物污染。我国规定了发酵酒的微生物指标。\n（3）配制酒的酒基和辅料（包括水果、水果汁、食用糖、食用香精和色素）必须符合相关卫生标准。"},{"num":6,"q":"什么叫食物过敏和食物过敏原？常见过敏性食品有哪些？食物过敏的症状有哪些？","a":"食物过敏指所摄入体内的食物中的某些组成成分，作为抗原诱导机体产生免疫应答而发生的一种变态反应性疾病。\n食物过敏原指存在于食品中可以引发人体食品过敏的成分。\n常见的过敏性食品有8类：（1）牛奶及乳制品；（2）蛋及蛋制品；（3）花生及制品；（4）大豆和其他豆类以及各种豆制品；（5）小麦、大麦、燕麦等谷物及其制品；（6）鱼类及其制品；（7）甲壳类及其制品；（8）坚果类及其制品。\n食物过敏的症状主要有：皮肤瘙痒；哮喘；荨麻疹；胃肠功能紊乱等。"},{"num":7,"q":"食品中重金属污染的主要来源有哪些？如何减少其对人体的危害？","a":"重金属污染主要来源于工业排放、废水灌溉、食品包装材料等。\n减少危害的方法包括加强环境治理、严格食品检测标准、推广绿色生产方式，以及提高公众食品安全意识。"},{"num":8,"q":"简述动物源性食品中天然有毒物质的种类及其危害。","a":"动物源性食品中的天然有毒物质主要包括组胺、毒素蛋白和某些海洋生物毒素。例如，鱼类中的组胺可引起过敏反应，贝类中的麻痹性贝毒素会导致神经麻痹甚至死亡。这些毒素通常因食物腐败或特定物种特有而产生，需合理储存和选择食材。"},{"num":9,"q":"请简述黄花菜中毒机理及正确食用方法。","a":"鲜黄花菜中的秋水仙碱在人体内被氧化为二秋水仙碱，后者具有强烈毒性，可导致恶心、呕吐、腹泻等消化道症状，严重时甚至出现血尿、便血，抑制骨髓造血功能、麻痹神经和平滑肌，可麻痹呼吸中枢导致死亡。因此，鲜黄花菜需妥善处理后方可食用，处理方法包括先去掉花蕊，清洗干净后焯水，再放入冷水中浸泡一两个小时，并充分煮熟，这样能有效去除有毒物质，避免食物中毒。此外，干黄花菜在食用前也需要提前泡发，放入温水中浸泡1-2小时，然后清洗干净即可。"},{"num":10,"q":"论述食品添加剂在肉制品中的安全使用原则。","a":"食品添加剂在肉制品中的使用应遵循科学性、必要性和安全性三大原则。添加前应经过毒理学评估和法规审批，用量不得超过国家标准，并应明确标注于产品标签上以供消费者识别和选择。"},{"num":11,"q":"请解释为什么病毒污染在食品安全领域中难以控制，并举例说明。","a":"病毒污染在食品安全领域中难以控制的原因主要有以下几点：\n（1）病毒体积小，难以通过常规过滤或物理方法去除。\n（2）抗逆性强，许多病毒在低温、低pH值等极端环境下仍能存活。\n（3）传播途径广泛，可通过水源、食物、空气、接触等多种方式传播。\n（4）一些病毒如诺如病毒和甲型肝炎病毒在食品处理过程中容易通过人手传播。 举例来说，诺如病毒在海鲜（尤其是贝类）中较为常见，因其附着能力强且耐受力高，常规处理难以彻底清除。"},{"num":12,"q":"阐述大气污染对食品安全的间接影响机制，并给出一个具体实例。","a":"大气污染对食品安全的间接影响主要体现在环境变化对农业生产系统的干扰。例如，酸雨可改变土壤pH值，使得某些金属元素（如镉、铅）更容易被植物吸收，从而进入农产品中，危害人体健康。"},{"num":13,"q":"根据霉菌的特点，分析粮豆类食品发生霉菌污染的条件和预防措施。","a":"霉菌的特点是典型的需氧菌，耐盐耐低温，但如果食品水分低于15%就不能生长。发生霉菌污染的条件有氧气或水分大于15%。\n预防措施：对于粮豆类食品控制氧气不可行，只有控制水分含量，水分都要干燥到15%以下。"},{"num":14,"q":"简述转基因食品安全性评价的原则","a":"（1）实质等同性原则：根据转基因食品及同类传统食品两者的特性表现及成分进行分析比较：转基因食品和传统同类产品比较特性、化学成分、营养成分、所含毒素等。即生物技术产生的食品及食品成分，如果与一种现有的食物或食物成分在实质上是相当的，则可以认为是安全的。\n（2）IFBC（国际食品生物技术委员会）提出采用判定树（decision-tree）的原则与方法对转基因食品进行安全性评价。\n1）了解被评价食品的遗传学背景与基因改造方法；\n2）检测食品中可能存在的毒素；\n3）进行毒理学实验。\n（3）FAO/WHO联合专家评议会制定的生物技术食品的安全性评价政策与原则着重强调：\n1）安全性评价应以科学为依据，不能过高估计该类食品的危害性，也不能过低估计该类食品可能存在的问题。\n2）任何生物技术食品的安全性评价应首先阐明其分子、生物学和化学特性。\n3）对基因改造微生物而制作的食品，如果其分子、生物和化学分析表明与传统食品一致，则主要对其杂质和加工过程进行评价，强调在加工过程中实施HACCP（危害分析和关键控制点）和GMP。\n4）对基因改造的动物性食品，动物本身的健康可作为安全性评价的标志。\n5）对已进行安全性评价并批准用于消费的食品，需进行有计划的使用后的人群健康监测。"},{"num":15,"q":"请分析食品接触材料中重金属污染的主要来源及其控制措施。","a":"食品接触材料中的重金属污染主要来源于材料本身的杂质、生产过程中的添加剂以及储存运输中的环境污染。常见金属元素包括铅、镉、砷、汞等。\n控制措施包括：（1）选用低重金属含量的基础原料；（2）采用先进的提纯工艺；（3）实施严格的生产质量管理体系；（4）定期检测材料的重金属迁移量；（5）遵循国家和国际标准（如欧盟REACH法规、FDA标准）。"},{"num":16,"q":"细菌性食物中毒的常见原因有哪些？","a":"（1）交叉污染和环境污染；要分一般作业区和清洁区；生熟分开。\n（2）加工人员带菌污染；穿戴、手消毒、风淋、消毒池。食品从业人员健康证。\n（3）食物未烧熟煮透、杀菌不彻底；\n（4）熟食存放时间过长和（或）温度控制不当；\n（5）所用餐具、加工设备不洁等。"},{"num":17,"q":"简述农药污染食品的主要途径？","a":"1、施用农药后对作物或食品的直接污染；\n2、农产品从污染的环境中吸收农药而造成间接污染；\n3、来自食物链和生物富集作用；\n4、运输及贮存中由于和农药混放而造成食品污染；\n5、意外事故和人为投毒。"},{"num":18,"q":"简述有机磷类农药中毒的作用机制","a":"有机磷酸酯类进入人体后，其磷酸酯与胆碱酯酶活性部分紧密结合，形成磷酰化胆碱酯酶，使其丧失水解乙酰胆碱的能力，导致胆碱能神经释放的乙酰胆碱过多积聚，引起胆碱能神经及部分中枢神经功能过度兴奋，继而转入抑制和衰竭，产生中毒症状。"},{"num":19,"q":"影响食品安全的危害因素包括哪些方面？举例说明。","a":"影响食品安全的危害因素包括生物性危害、化学性危害以及物理性危害等。\n生物性危害：例如细菌（沙门氏菌，肉毒梭菌，葡萄球菌）、霉菌（黄曲霉，镰刀霉菌）、病毒（肝炎病毒、诺如病毒）寄生虫（绦虫，弓形虫）和虫鼠害（昆虫、老鼠）等。\n化学性危害：例如天然毒素及过敏原、农药残留、药物残留、激素残留、重金属超标、添加剂的滥用或非法使用（吊白块）、食品包装材料、容器与设备带来的危害（印刷油墨，胶粘剂）和其他化学性危害（二恶英、苯并芘）等。\n物理性危害：例如玻璃、金属、塑料、石头、树叶、钮扣、木头、毛发等外来异物。"},{"num":20,"q":"什么是酸雨？对动植物的危害及影响食品安全的途径是什么？","a":"酸雨：通常是指pH值小于5.6的酸性降水，包括酸雨、酸雪、酸冰雹等。\n酸雨对动植物的危害及影响食品安全的途径有：\n1）酸雨对水生生态系统的影响是使淡水湖泊和河流酸化，影响鱼类的繁殖，导致鱼类死亡；\n2）酸雨对陆生生态系统也带来潜在的危害:土壤酸化，破坏森林和植物的生长;\n3）土壤酸化后会导致某些金属元素转化为可溶性化合物，土壤溶液中重金属浓度增高，然后转入江、河、湖、海和地下水，引起水体重金属元素浓度增高，通过食物链在水生生物、粮食和蔬菜中积累，从而影响食品的安全性。"},{"num":21,"q":"食品中兽药残留污染的主要原因？","a":"（1）不遵守休药期有关规定\n（2）不正确使用兽药和滥用兽药，使用未经批准的药物\n（3）饲料加工过程受到兽药污染\n（4）按错误的用药方法用药，或未做用药记录\n（5）屠宰前使用兽药"},{"num":22,"q":"兽药残留对人体健康的危害有哪些？","a":"（1）毒性作用\n（2）过敏反应和变态反应\n（3）细菌耐药性\n（4）菌群失调\n（5）致畸、致癌、致突变作用\n（6）激素的副作用"},{"num":23,"q":"解释持久性有机污染物（POPs）在食品安全中的重要性及其潜在危害。","a":"持久性有机污染物（POPs）是一类具有高度毒性和生物累积性的化学物质，能在环境中长期存在并通过食物链进入人体。其潜在危害包括对神经系统、生殖系统和免疫系统的损害，以及增加患癌风险。"},{"num":24,"q":"天然有毒物质引起食物中毒的原因主要有哪些？","a":"（1）食物过敏；（2）食物成份不正常；（3）遗传因素；（4）食用量过大。"}],"essay":[{"num":1,"q":"结合食品安全案例，谈谈你对我国食品安全问题的看法，以及解决我国食品安全问题的对策。"},{"num":2,"q":"列举 1 起典型的食品化学污染案例，说明其污染物来源、中毒机理、主要危害，并结合该案例谈谈如何防控食品化学性污染。"},{"num":3,"q":"某学校食堂发生疑似食物中毒事件，多名学生用餐后陆续出现恶心、呕吐、腹痛、腹泻等症状。请结合食品安全相关知识，简述该食物中毒事件的处置流程。"}]};
 const BANK_CHEM = {"single": [{"stem": "食品化学是研究食品的（　）及其在加工、贮藏过程中变化规律的科学", "options": [["A", "物理组成"], ["B", "化学组成、结构、性质"], ["C", "微生物区系"], ["D", "感官特性"]], "answer": "B"}, {"stem": "下列属于食品化学研究范畴的是", "options": [["A", "食品中致病微生物的侵染机理"], ["B", "淀粉的糊化与老化"], ["C", "食品包装机械的结构设计"], ["D", "食品市场价格波动"]], "answer": "B"}, {"stem": "下列物质中属于食品中天然存在的有毒成分的是", "options": [["A", "苯甲酸钠"], ["B", "山梨酸钾"], ["C", "龙葵素"], ["D", "亚硝酸钠"]], "answer": "C"}, {"stem": "与食品化学关系最不密切的学科是", "options": [["A", "有机化学"], ["B", "分析化学"], ["C", "理论力学"], ["D", "食品生物化学"]], "answer": "C"}, {"stem": "下列变化中不属于食品加工贮藏中典型化学变化的是", "options": [["A", "美拉德反应"], ["B", "油脂氧化"], ["C", "淀粉老化"], ["D", "食品的机械破碎"]], "answer": "D"}, {"stem": "食品中的结合水是指", "options": [["A", "与溶质分子通过氢键等作用紧密结合、不易流动的水"], ["B", "能自由流动的水"], ["C", "作为溶剂参与化学反应的水"], ["D", "可被微生物利用的水"]], "answer": "A"}, {"stem": "关于结合水的叙述，正确的是", "options": [["A", "可被微生物利用"], ["B", "在－40 ℃下不结冰"], ["C", "流动性强"], ["D", "能作为溶剂溶解溶质"]], "answer": "B"}, {"stem": "水分活度Aw的定义是", "options": [["A", "食品中水分含量与食品总质量之比"], ["B", "食品中水蒸气的分压与同温度纯水饱和蒸气压之比"], ["C", "食品中自由水与结合水之比"], ["D", "食品中水的质量与干物质质量之比"]], "answer": "B"}, {"stem": "下列关于水分活度的叙述，错误的是", "options": [["A", "Aw反映食品中水被微生物利用的程度"], ["B", "Aw是在相同温度下测定的"], ["C", "含水量相同的食品，其Aw一定相同"], ["D", "Aw越小，微生物越难生长"]], "answer": "C"}, {"stem": "大多数细菌生长所需的最低水分活度约为", "options": [["A", "0.99"], ["B", "0.91"], ["C", "0.80"], ["D", "0.60"]], "answer": "B"}, {"stem": "大多数霉菌生长所需的最低水分活度约为", "options": [["A", "0.91"], ["B", "0.88"], ["C", "0.80"], ["D", "0.60"]], "answer": "C"}, {"stem": "关于水分活度降低对食品保藏的影响，叙述错误的是", "options": [["A", "可抑制微生物生长"], ["B", "可减慢酶促反应速度"], ["C", "Aw过低时油脂氧化速度可能加快"], ["D", "Aw降低后食品中所有化学反应都停止"]], "answer": "D"}, {"stem": "水分子具有强极性的根本原因是", "options": [["A", "水分子为直线型结构"], ["B", "氧的电负性大，O—H键有极性且分子呈V形，正负电荷中心不重合"], ["C", "水分子之间不能形成氢键"], ["D", "水分子的相对分子质量小"]], "answer": "B"}, {"stem": "冰的密度比液态水小，主要原因是", "options": [["A", "冰中水分子排列规则，存在较多空隙"], ["B", "冰中氢键被破坏"], ["C", "冰中水分子之间没有氢键"], ["D", "冰的温度较低"]], "answer": "A"}, {"stem": "测定含较多挥发性成分或热敏性食品的水分含量，宜采用", "options": [["A", "常压105 ℃干燥法"], ["B", "卡尔·费休法"], ["C", "灼烧法"], ["D", "比重法"]], "answer": "B"}, {"stem": "食品中水分的主要功能不包括", "options": [["A", "作为溶剂溶解溶质"], ["B", "作为反应介质参与水解反应"], ["C", "维持食品的质构"], ["D", "为人体提供主要能量"]], "answer": "D"}, {"stem": "食品冻结时，缓慢冻结形成的冰晶大，对食品品质的影响是", "options": [["A", "有利于保持细胞结构"], ["B", "会机械损伤细胞，解冻后汁液流失多"], ["C", "使食品口感更细腻"], ["D", "可提高食品的营养价值"]], "answer": "B"}, {"stem": "下列糖中属于酮糖的是", "options": [["A", "葡萄糖"], ["B", "果糖"], ["C", "半乳糖"], ["D", "核糖"]], "answer": "B"}, {"stem": "葡萄糖与半乳糖互为", "options": [["A", "对映异构体"], ["B", "差向异构体"], ["C", "端基异构体"], ["D", "构造异构体"]], "answer": "B"}, {"stem": "下列糖中属于非还原糖的是", "options": [["A", "麦芽糖"], ["B", "乳糖"], ["C", "蔗糖"], ["D", "葡萄糖"]], "answer": "C"}, {"stem": "蔗糖水解后生成的单糖是", "options": [["A", "葡萄糖和半乳糖"], ["B", "葡萄糖和果糖"], ["C", "果糖和半乳糖"], ["D", "两分子葡萄糖"]], "answer": "B"}, {"stem": "常见糖类中甜度最高的是", "options": [["A", "蔗糖"], ["B", "葡萄糖"], ["C", "果糖"], ["D", "麦芽糖"]], "answer": "C"}, {"stem": "直链淀粉中葡萄糖单位的主要连接方式是", "options": [["A", "α-1,4-糖苷键"], ["B", "β-1,4-糖苷键"], ["C", "α-1,6-糖苷键"], ["D", "α-1,2-糖苷键"]], "answer": "A"}, {"stem": "支链淀粉中分支处的连接键是", "options": [["A", "α-1,4-糖苷键"], ["B", "β-1,4-糖苷键"], ["C", "α-1,6-糖苷键"], ["D", "β-1,6-糖苷键"]], "answer": "C"}, {"stem": "淀粉糊化是指", "options": [["A", "淀粉分子水解为葡萄糖"], ["B", "淀粉颗粒在水中受热吸水膨胀、结构破裂、黏度上升的过程"], ["C", "糊化后的淀粉重新排列变硬的过程"], ["D", "淀粉与碘作用显蓝色"]], "answer": "B"}, {"stem": "淀粉老化（回生）是指", "options": [["A", "淀粉颗粒吸水膨胀"], ["B", "糊化后的淀粉分子重新排列、缔合，使硬度增大、口感变差的现象"], ["C", "淀粉被淀粉酶水解"], ["D", "淀粉发生焦糖化反应"]], "answer": "B"}, {"stem": "下列因素中不利于淀粉糊化的是", "options": [["A", "加热"], ["B", "适量的水"], ["C", "高浓度蔗糖"], ["D", "充分搅拌"]], "answer": "C"}, {"stem": "淀粉经交联处理后，主要可以提高了淀粉的", "options": [["A", "溶解性"], ["B", "耐热、耐酸和耐剪切稳定性"], ["C", "甜度"], ["D", "还原性"]], "answer": "B"}, {"stem": "纤维素不能被人体消化利用，是因为人体缺乏", "options": [["A", "α-淀粉酶"], ["B", "β-1,4-葡萄糖苷酶"], ["C", "蛋白酶"], ["D", "脂肪酶"]], "answer": "B"}, {"stem": "果胶的主要化学组成是", "options": [["A", "葡萄糖"], ["B", "半乳糖醛酸"], ["C", "果糖"], ["D", "甘露糖"]], "answer": "B"}, {"stem": "高酯果胶形成凝胶的常用条件是", "options": [["A", "高糖、高酸"], ["B", "低糖、高酸"], ["C", "高糖、碱性"], ["D", "低糖、中性"]], "answer": "A"}, {"stem": "美拉德反应是指", "options": [["A", "糖在无氨基化合物存在下加热发生的褐变反应"], ["B", "还原糖与氨基化合物之间发生的复杂反应，最终生成类黑精等物质"], ["C", "抗坏血酸氧化引起的褐变"], ["D", "多酚氧化酶催化的褐变"]], "answer": "B"}, {"stem": "美拉德反应造成的营养损失主要体现在", "options": [["A", "维生素C的损失"], ["B", "赖氨酸等必需氨基酸的损失"], ["C", "矿物质的损失"], ["D", "水分的损失"]], "answer": "B"}, {"stem": "下列属于功能性糖醇的是", "options": [["A", "木糖醇"], ["B", "蔗糖"], ["C", "麦芽糖"], ["D", "乳糖"]], "answer": "B"}, {"stem": "低聚果糖、低聚异麦芽糖等低聚糖被称为“益生元”，其主要作用是", "options": [["A", "为人体提供大量能量"], ["B", "促进肠道内双歧杆菌等有益菌增殖"], ["C", "直接杀灭肠道致病菌"], ["D", "阻止脂肪的吸收"]], "answer": "B"}, {"stem": "下列脂肪酸中属于必需脂肪酸的是", "options": [["A", "油酸"], ["B", "亚油酸"], ["C", "棕榈酸"], ["D", "硬脂酸"]], "answer": "B"}, {"stem": "油脂的熔点随脂肪酸不饱和度的变化规律是", "options": [["A", "不饱和度越高，熔点越高"], ["B", "不饱和度越高，熔点越低"], ["C", "与不饱和度无关"], ["D", "只与碳链长度有关"]], "answer": "B"}, {"stem": "碘值主要反映油脂中", "options": [["A", "游离脂肪酸的含量"], ["B", "不饱和脂肪酸（双键）的多少"], ["C", "甘油的含量"], ["D", "水分的含量"]], "answer": "B"}, {"stem": "酸价是指", "options": [["A", "中和1 g油脂中游离脂肪酸所需氢氧化钾的毫克数"], ["B", "100 g油脂吸收碘的克数"], ["C", "1 g油脂皂化所需氢氧化钾的毫克数"], ["D", "油脂氧化产生的过氧化物量"]], "answer": "A"}, {"stem": "过氧化值是衡量油脂", "options": [["A", "水解程度的指标"], ["B", "氧化初期产物（氢过氧化物）多少的指标"], ["C", "不饱和程度的指标"], ["D", "精炼程度的指标"]], "answer": "B"}, {"stem": "油脂自动氧化初级阶段的主要产物是", "options": [["A", "醛"], ["B", "酮"], ["C", "氢过氧化物"], ["D", "游离脂肪酸"]], "answer": "C"}, {"stem": "油脂自动氧化反应属于", "options": [["A", "离子型反应"], ["B", "自由基链式反应"], ["C", "水解反应"], ["D", "缩合反应"]], "answer": "B"}, {"stem": "下列措施中不能延缓油脂氧化的是", "options": [["A", "避光、低温贮藏"], ["B", "充氮或真空包装"], ["C", "加入BHT、TBHQ等抗氧化剂"], ["D", "加大油脂与空气的接触面积"]], "answer": "D"}, {"stem": "油脂氢化的主要目的是", "options": [["A", "提高营养价值"], ["B", "提高油脂的熔点和稳定性，便于加工和贮藏"], ["C", "去除油脂中的蛋白质"], ["D", "增加维生素含量"]], "answer": "B"}, {"stem": "油脂氢化过程中可能产生的不利于健康的问题是", "options": [["A", "产生反式脂肪酸"], ["B", "产生亚硝酸盐"], ["C", "产生黄曲霉毒素"], ["D", "产生苯并芘"]], "answer": "A"}, {"stem": "食品乳化剂的HLB值越大，说明其", "options": [["A", "亲水性越强"], ["B", "亲油性越强"], ["C", "乳化能力越弱"], ["D", "熔点越高"]], "answer": "A"}, {"stem": "下列物质中常用作食品乳化剂的是", "options": [["A", "单硬脂酸甘油酯"], ["B", "氯化钠"], ["C", "碳酸氢钠"], ["D", "蔗糖"]], "answer": "A"}, {"stem": "磷脂在食品中的主要作用之一是", "options": [["A", "作为乳化剂"], ["B", "作为防腐剂"], ["C", "作为着色剂"], ["D", "作为甜味剂"]], "answer": "A"}, {"stem": "油脂精炼的典型工序顺序为", "options": [["A", "脱胶—脱酸—脱色—脱臭"], ["B", "脱色—脱胶—脱臭—脱酸"], ["C", "脱臭—脱色—脱酸—脱胶"], ["D", "脱酸—脱臭—脱胶—脱色"]], "answer": "A"}, {"stem": "食品中脂肪的主要生理功能不包括", "options": [["A", "提供能量"], ["B", "提供必需脂肪酸"], ["C", "促进脂溶性维生素的吸收"], ["D", "构成骨骼的主要成分"]], "answer": "D"}, {"stem": "成人的必需氨基酸共有", "options": [["A", "6种"], ["B", "8种"], ["C", "10种"], ["D", "12种"]], "answer": "B"}, {"stem": "谷类蛋白质的第一限制性氨基酸通常是", "options": [["A", "赖氨酸"], ["B", "蛋氨酸"], ["C", "色氨酸"], ["D", "苏氨酸"]], "answer": "A"}, {"stem": "豆类蛋白质的第一限制性氨基酸通常是", "options": [["A", "赖氨酸"], ["B", "含硫氨基酸（蛋氨酸、半胱氨酸）"], ["C", "色氨酸"], ["D", "苯丙氨酸"]], "answer": "B"}, {"stem": "下列不属于蛋白质二级结构的是", "options": [["A", "α-螺旋"], ["B", "β-折叠"], ["C", "β-转角"], ["D", "氨基酸的排列顺序"]], "answer": "D"}, {"stem": "维持蛋白质三级结构的主要作用力不包括", "options": [["A", "疏水相互作用"], ["B", "氢键"], ["C", "离子键"], ["D", "肽键"]], "answer": "D"}, {"stem": "蛋白质变性是指", "options": [["A", "蛋白质一级结构被破坏"], ["B", "在理化因素作用下，蛋白质二级及以上的空间结构被破坏，性质发生改变"], ["C", "蛋白质完全水解为氨基酸"], ["D", "蛋白质被硫酸铵沉淀"]], "answer": "B"}, {"stem": "蛋白质在等电点时", "options": [["A", "所带净电荷为零，溶解度最低"], ["B", "所带正电荷最多"], ["C", "所带负电荷最多"], ["D", "溶解度最高"]], "answer": "A"}, {"stem": "盐析法沉淀蛋白质常用的盐是", "options": [["A", "氯化钠"], ["B", "硫酸铵"], ["C", "碳酸钙"], ["D", "硝酸钾"]], "answer": "B"}, {"stem": "蛋白质的乳化性是指", "options": [["A", "蛋白质与水结合的性质"], ["B", "蛋白质在油水界面定向排列、使乳状液稳定的性质"], ["C", "蛋白质形成泡沫的性质"], ["D", "蛋白质形成凝胶的性质"]], "answer": "B"}, {"stem": "凯氏定氮法测定食品中蛋白质含量，是通过测定", "options": [["A", "氮含量再乘以蛋白质换算系数"], ["B", "氨基酸总量"], ["C", "肽键数量"], ["D", "蛋白质的紫外吸收值"]], "answer": "A"}, {"stem": "蛋白质与还原糖发生美拉德反应时，最容易损失的氨基酸是", "options": [["A", "丙氨酸"], ["B", "赖氨酸"], ["C", "谷氨酸"], ["D", "甘氨酸"]], "answer": "D"}, {"stem": "面团中形成面筋的主要蛋白质是", "options": [["A", "酪蛋白"], ["B", "麦谷蛋白和麦醇溶蛋白"], ["C", "乳清蛋白"], ["D", "卵清蛋白"]], "answer": "A"}, {"stem": "牛乳中的主要蛋白质是", "options": [["A", "酪蛋白"], ["B", "卵白蛋白"], ["C", "麦谷蛋白"], ["D", "胶原蛋白"]], "answer": "A"}, {"stem": "影响蛋白质起泡性的因素不包括", "options": [["A", "蛋白质的种类和浓度"], ["B", "pH值"], ["C", "温度"], ["D", "食品的包装材料"]], "answer": "C"}, {"stem": "蛋白质营养价值评价中，PDCAAS是指", "options": [["A", "蛋白质消化率校正的氨基酸评分"], ["B", "蛋白质效率比"], ["C", "生物价"], ["D", "净蛋白质利用率"]], "answer": "A"}, {"stem": "蛋白质在强酸、强碱或加热条件下发生的主要变化是", "options": [["A", "一级结构不变，空间结构被破坏而变性"], ["B", "肽键全部断裂生成氨基酸"], ["C", "完全失去营养价值"], ["D", "转化为脂肪"]], "answer": "A"}, {"stem": "下列属于脂溶性维生素的是", "options": [["A", "维生素B1"], ["B", "维生素C"], ["C", "维生素E"], ["D", "叶酸"]], "answer": "A"}, {"stem": "维生素A缺乏可引起", "options": [["A", "夜盲症"], ["B", "佝偻病"], ["C", "坏血病"], ["D", "脚气病"]], "answer": "A"}, {"stem": "β-胡萝卜素在体内可转化为", "options": [["A", "维生素A"], ["B", "维生素D"], ["C", "维生素E"], ["D", "维生素K"]], "answer": "A"}, {"stem": "维生素D的主要生理功能是", "options": [["A", "促进钙、磷的吸收和骨骼钙化"], ["B", "维持正常视觉"], ["C", "参与血液凝固"], ["D", "抗氧化"]], "answer": "A"}, {"stem": "维生素E的主要生理功能是", "options": [["A", "抗氧化，保护细胞膜脂质"], ["B", "促进血液凝固"], ["C", "促进钙的吸收"], ["D", "参与能量代谢"]], "answer": "A"}, {"stem": "长期缺乏维生素C会引起", "options": [["A", "坏血病"], ["B", "癞皮病"], ["C", "佝偻病"], ["D", "夜盲症"]], "answer": "A"}, {"stem": "维生素B1缺乏可引起", "options": [["A", "脚气病"], ["B", "坏血病"], ["C", "癞皮病"], ["D", "口角炎"]], "answer": "A"}, {"stem": "维生素B2缺乏的典型表现是", "options": [["A", "口角炎、唇炎、舌炎"], ["B", "夜盲症"], ["C", "佝偻病"], ["D", "出血不止"]], "answer": "A"}, {"stem": "烟酸（尼克酸）缺乏可引起", "options": [["A", "癞皮病"], ["B", "脚气病"], ["C", "坏血病"], ["D", "佝偻病"]], "answer": "A"}, {"stem": "维生素C在食品加工中最易受到的破坏因素是", "options": [["A", "加热、氧化和碱性条件"], ["B", "低温和酸性条件"], ["C", "真空和避光"], ["D", "冷冻干燥"]], "answer": "A"}, {"stem": "下列维生素中，在碱性条件下加热最容易被破坏的是", "options": [["A", "维生素C和维生素B1"], ["B", "维生素A和维生素D"], ["C", "维生素E和维生素K"], ["D", "烟酸和生物素"]], "answer": "A"}, {"stem": "与血液凝固功能密切相关的维生素是", "options": [["A", "维生素K"], ["B", "维生素A"], ["C", "维生素C"], ["D", "维生素D"]], "answer": "A"}, {"stem": "下列元素中属于常量元素的是", "options": [["A", "铁"], ["B", "锌"], ["C", "钙"], ["D", "硒"]], "answer": "A"}, {"stem": "下列元素中属于微量元素的是", "options": [["A", "钾"], ["B", "钠"], ["C", "铁"], ["D", "镁"]], "answer": "A"}, {"stem": "食品灰分是指", "options": [["A", "食品经高温灼烧后残留的无机物"], ["B", "食品中的水分"], ["C", "食品中的有机酸"], ["D", "食品中的蛋白质"]], "answer": "C"}, {"stem": "影响钙吸收的主要不利因素是", "options": [["A", "维生素D"], ["B", "乳糖"], ["C", "植酸和草酸"], ["D", "适量的蛋白质"]], "answer": "C"}, {"stem": "促进非血红素铁吸收的因素是", "options": [["A", "维生素C"], ["B", "植酸"], ["C", "单宁"], ["D", "磷酸盐"]], "answer": "A"}, {"stem": "长期缺乏碘可引起", "options": [["A", "甲状腺肿大"], ["B", "佝偻病"], ["C", "缺铁性贫血"], ["D", "夜盲症"]], "answer": "C"}, {"stem": "硒的生理功能主要与下列哪项有关", "options": [["A", "抗氧化，是谷胱甘肽过氧化物酶的组成成分"], ["B", "血液凝固"], ["C", "视觉形成"], ["D", "骨骼形成"]], "answer": "A"}, {"stem": "食品加工中矿物质损失的主要途径是", "options": [["A", "烫漂、浸泡时溶于水而流失"], ["B", "高温分解为气体逸出"], ["C", "与蛋白质结合而失去活性"], ["D", "被微生物利用"]], "answer": "A"}, {"stem": "矿物质在食品中的主要功能不包括", "options": [["A", "构成骨骼和牙齿"], ["B", "维持体液渗透压和酸碱平衡"], ["C", "作为酶的辅因子"], ["D", "为人体提供主要能量"]], "answer": "A"}, {"stem": "钠摄入过多与下列哪种健康问题关系最密切", "options": [["A", "高血压"], ["B", "夜盲症"], ["C", "坏血病"], ["D", "佝偻病"]], "answer": "A"}, {"stem": "绝大多数酶的化学本质是", "options": [["A", "蛋白质"], ["B", "脂肪"], ["C", "多糖"], ["D", "核酸"]], "answer": "A"}, {"stem": "酶的最适温度是指", "options": [["A", "酶开始变性的温度"], ["B", "酶活性最高时的温度"], ["C", "酶完全失活的温度"], ["D", "酶的凝固点"]], "answer": "A"}, {"stem": "酶促褐变的主要酶是", "options": [["A", "多酚氧化酶"], ["B", "淀粉酶"], ["C", "蛋白酶"], ["D", "脂肪酶"]], "answer": "D"}, {"stem": "下列措施中不能抑制酶促褐变的是", "options": [["A", "加热灭酶"], ["B", "添加抗坏血酸"], ["C", "降低pH值"], ["D", "提高氧气浓度"]], "answer": "A"}, {"stem": "果汁澄清中常用的酶是", "options": [["A", "果胶酶"], ["B", "脂肪酶"], ["C", "多酚氧化酶"], ["D", "过氧化氢酶"]], "answer": "B"}, {"stem": "α-淀粉酶作用于淀粉时，主要", "options": [["A", "从分子内部随机水解α-1,4-糖苷键，使淀粉液化"], ["B", "从非还原端逐个水解产生葡萄糖"], ["C", "只水解α-1,6-糖苷键"], ["D", "水解纤维素中的β-1,4-糖苷键"]], "answer": "A"}, {"stem": "用于肉类嫩化的常用酶是", "options": [["A", "木瓜蛋白酶"], ["B", "多酚氧化酶"], ["C", "果胶酶"], ["D", "葡萄糖氧化酶"]], "answer": "D"}, {"stem": "影响酶促反应速度的因素不包括", "options": [["A", "温度"], ["B", "pH值"], ["C", "底物浓度"], ["D", "食品的包装形式"]], "answer": "A"}], "multi": [{"stem": "下列关于水分活度与食品保藏关系的叙述，正确的有", "options": [["A", "Aw 反映食品中水被微生物利用的有效程度"], ["B", "Aw 越低，微生物越难生长繁殖"], ["C", "Aw 相同的食品，含水量一定相同"], ["D", "Aw 过低时油脂氧化速度可能反而加快"]], "answer": "ABD"}, {"stem": "下列属于非酶褐变的反应有", "options": [["A", "美拉德反应"], ["B", "焦糖化反应"], ["C", "抗坏血酸氧化褐变"], ["D", "多酚氧化酶催化的褐变"]], "answer": "ABC"}, {"stem": "影响淀粉糊化的因素有", "options": [["A", "加热温度与时间"], ["B", "水分含量"], ["C", "高浓度蔗糖"], ["D", "pH 值与搅拌"]], "answer": "ABD"}, {"stem": "下列关于油脂氧化的叙述，正确的有", "options": [["A", "自动氧化是自由基链式反应"], ["B", "初期主要产物是氢过氧化物"], ["C", "光照、高温和金属离子会加速氧化"], ["D", "碘值越高越不容易氧化"]], "answer": "ABC"}, {"stem": "维持蛋白质空间结构的作用力包括", "options": [["A", "氢键"], ["B", "疏水相互作用"], ["C", "离子键"], ["D", "二硫键"]], "answer": "ABCD"}, {"stem": "下列属于脂溶性维生素的有", "options": [["A", "维生素A"], ["B", "维生素D"], ["C", "维生素B1"], ["D", "维生素K"]], "answer": "ABD"}, {"stem": "促进非血红素铁吸收的因素有", "options": [["A", "维生素C"], ["B", "肉类中的因子（MFP 因子）"], ["C", "植酸"], ["D", "单宁"]], "answer": "AB"}, {"stem": "下列措施能抑制酶促褐变的有", "options": [["A", "烫漂或加热灭酶"], ["B", "添加抗坏血酸"], ["C", "降低 pH 值"], ["D", "提高氧气浓度"]], "answer": "ABC"}, {"stem": "影响酶促反应速度的因素有", "options": [["A", "温度"], ["B", "pH 值"], ["C", "底物浓度"], ["D", "酶浓度与抑制剂"]], "answer": "ABCD"}, {"stem": "下列关于食品中矿物质损失的叙述，正确的有", "options": [["A", "烫漂、浸泡会造成水溶性矿物质流失"], ["B", "精碾、精磨会损失麸皮和胚芽中的矿物质"], ["C", "矿物质在加工中不会发生任何变化"], ["D", "与植酸、草酸结合会影响其吸收利用"]], "answer": "ABD"}], "fill": [{"stem": "食品化学是研究食品的化学组成、结构、性质及其在加工、贮藏过程中____的科学", "blanks": ["变化规律（变化规律的科学）"]}, {"stem": "天然存在于马铃薯中的有毒糖苷类物质是____", "blanks": ["龙葵素（茄碱）（龙葵素）（茄碱）（龙葵碱）"]}, {"stem": "食品中的水分按存在形式可分为____和____", "blanks": ["结合水（自由水）"]}, {"stem": "水分活度（Aw）是指食品中水蒸气的分压与同温度下____的饱和蒸气压之比", "blanks": ["纯水"]}, {"stem": "大多数细菌生长所需的最低水分活度约为____", "blanks": ["0.91（0.9）"]}, {"stem": "结合水在____℃下不结冰", "blanks": ["－40（-40）（零下40）（-40℃）"]}, {"stem": "测定热敏性或含较多挥发性成分食品的水分，宜采用____法", "blanks": ["卡尔·费休（卡尔费休）（卡尔-费休）（卡尔 费休）"]}, {"stem": "食品冻结时，____冻结形成的冰晶细小，有利于保持食品品质", "blanks": ["速冻"]}, {"stem": "淀粉由____和____两类多糖组成", "blanks": ["直链淀粉（支链淀粉）"]}, {"stem": "直链淀粉中葡萄糖单位主要由____糖苷键连接", "blanks": ["α-1,4（α-1，4）（α-1,4-）"]}, {"stem": "淀粉颗粒在水中受热吸水膨胀、结构破裂、黏度上升的现象称为____", "blanks": ["淀粉糊化（糊化）"]}, {"stem": "糊化后的淀粉冷却后分子重新排列、变硬的现象称为____", "blanks": ["淀粉老化（老化）（回生）"]}, {"stem": "蔗糖水解生成葡萄糖和果糖，这种混合糖液称为____", "blanks": ["转化糖"]}, {"stem": "果胶的主要组成单位是____", "blanks": ["半乳糖醛酸（D-半乳糖醛酸）"]}, {"stem": "还原糖与氨基化合物在加热条件下发生的褐变反应称为____反应", "blanks": ["美拉德"]}, {"stem": "糖类在没有氨基化合物存在时高温加热产生褐色物质的反应称为____反应", "blanks": ["焦糖化"]}, {"stem": "中和1 g油脂中游离脂肪酸所需氢氧化钾的毫克数称为____", "blanks": ["酸价（酸值）"]}, {"stem": "100 g油脂吸收碘的克数称为____", "blanks": ["碘值（碘价）"]}, {"stem": "油脂自动氧化初级阶段的主要产物是____", "blanks": ["氢过氧化物（过氧化物）（过氧化氢物）"]}, {"stem": "油脂氢化过程中可能产生对健康不利的____脂肪酸", "blanks": ["反式"]}, {"stem": "衡量乳化剂亲水亲油相对强弱的指标是____", "blanks": ["HLB值（HLB）（亲水亲油平衡值）"]}, {"stem": "油脂精炼通常包括脱胶、____、脱色和脱臭等工序", "blanks": ["脱酸"]}, {"stem": "成人必需氨基酸共有____种", "blanks": ["8（8种）"]}, {"stem": "谷类蛋白质的第一限制性氨基酸是____", "blanks": ["赖氨酸"]}, {"stem": "蛋白质所带净电荷为零、溶解度最低时的pH值称为____", "blanks": ["等电点（等电点pI）"]}, {"stem": "在理化因素作用下，蛋白质的空间结构被破坏而性质改变的现象称为____", "blanks": ["蛋白质变性（变性）"]}, {"stem": "维持蛋白质二级结构的主要作用力是____", "blanks": ["氢键"]}, {"stem": "盐析法沉淀蛋白质常用的中性盐是____", "blanks": ["硫酸铵（(NH4)2SO4）"]}, {"stem": "测定食品中蛋白质含量的经典方法是____", "blanks": ["凯氏定氮法（凯氏定氮）"]}, {"stem": "面团中形成面筋的两种主要蛋白质是____和____", "blanks": ["麦谷蛋白（麦醇溶蛋白）"]}, {"stem": "维生素按溶解性可分为____维生素和水溶性维生素两大类", "blanks": ["脂溶性"]}, {"stem": "维生素A缺乏可引起____症", "blanks": ["夜盲（夜盲症）"]}, {"stem": "维生素D的主要功能是促进____的吸收和骨骼钙化", "blanks": ["钙、磷（钙和磷）（钙磷）"]}, {"stem": "维生素E又称____，具有抗氧化作用", "blanks": ["生育酚"]}, {"stem": "维生素C缺乏可引起____病", "blanks": ["坏血（坏血病）"]}, {"stem": "维生素B1缺乏可引起____病", "blanks": ["脚气（脚气病）"]}, {"stem": "食品经高温灼烧后残留的无机物称为____", "blanks": ["灰分"]}, {"stem": "构成骨骼和牙齿的主要矿物质元素是____", "blanks": ["钙、磷（钙和磷）（钙磷）"]}, {"stem": "长期缺乏____可引起甲状腺肿大", "blanks": ["碘"]}, {"stem": "维生素C可促进____铁的吸收", "blanks": ["非血红素"]}, {"stem": "植酸和草酸会____（填“促进”或“抑制”）钙的吸收", "blanks": ["抑制"]}, {"stem": "硒是____的组成成分，具有抗氧化作用", "blanks": ["谷胱甘肽过氧化物酶（谷胱甘肽过氧化物酶GSH-Px）"]}, {"stem": "绝大多数酶的化学本质是____", "blanks": ["蛋白质"]}, {"stem": "酶促反应速度达到最大速度一半时的底物浓度称为____", "blanks": ["米氏常数（Km值）（Km）"]}, {"stem": "Km值越小，酶与底物的亲和力越____", "blanks": ["大（强）"]}, {"stem": "多酚氧化酶催化酚类物质氧化引起的褐变称为____", "blanks": ["酶促褐变"]}, {"stem": "果汁澄清中常用的酶是____", "blanks": ["果胶酶"]}, {"stem": "α-淀粉酶主要作用于淀粉分子中的____糖苷键", "blanks": ["α-1,4（α-1，4）"]}, {"stem": "肉类嫩化中常用的植物蛋白酶有木瓜蛋白酶和____", "blanks": ["菠萝蛋白酶（无花果蛋白酶）（菠萝酶）"]}, {"stem": "酶活力通常用单位时间内____的减少量或产物的生成量来表示", "blanks": ["底物"]}], "judge": [{"stem": "食品化学是研究食品的化学组成、结构、性质及其在加工贮藏过程中变化规律的科学", "answer": true, "note": "食品化学正是研究食品化学组成、结构、性质及加工贮藏中变化规律的科学。"}, {"stem": "食品化学只研究食品中的营养成分，不涉及有害成分和风味成分", "answer": false, "note": "食品化学既研究营养成分，也研究有害成分、风味成分和食品添加剂等。"}, {"stem": "食品加工贮藏过程中的褐变、氧化、淀粉老化等现象都属于食品化学的研究内容", "answer": true, "note": "褐变、氧化、淀粉老化都是典型的食品化学变化。"}, {"stem": "结合水在－40 ℃下不结冰，也不能被微生物利用", "answer": true, "note": "结合水与溶质结合紧密，−40 ℃下不结冰，也不能被微生物利用。"}, {"stem": "自由水可以被微生物利用，是引起食品腐败变质的主要水分", "answer": true, "note": "自由水能被微生物利用、能参与化学反应，是引起腐败变质的主要水分。"}, {"stem": "水分活度越小，微生物的生长繁殖越受抑制", "answer": true, "note": "Aw 越低，可供微生物利用的水越少，生长繁殖越受抑制。"}, {"stem": "大多数细菌生长所需的最低水分活度高于大多数霉菌", "answer": true, "note": "大多数细菌需 Aw≥0.91，而霉菌多在 0.80 左右即可生长。"}, {"stem": "水分活度降低后，食品中所有化学反应都会停止", "answer": false, "note": "Aw 降低只能减慢反应速度，化学反应不会完全停止。"}, {"stem": "冷冻食品采用速冻可使冰晶细小，减少对细胞结构的破坏", "answer": true, "note": "速冻形成的冰晶细小均匀，对细胞结构破坏小。"}, {"stem": "所有单糖都具有还原性，都能与斐林试剂发生反应", "answer": true, "note": "单糖都有游离的醛基或酮基，属还原糖，能与斐林试剂反应。"}, {"stem": "蔗糖是还原糖，能与斐林试剂发生反应", "answer": false, "note": "蔗糖是二糖，无游离醛基、无还原性，属非还原糖。"}, {"stem": "果糖是酮糖，其甜度高于蔗糖", "answer": true, "note": "果糖为酮糖，甜度约为蔗糖的 1.2—1.8 倍，是常见糖中甜度最高的。"}, {"stem": "直链淀粉主要由α-1,6-糖苷键连接而成", "answer": false, "note": "直链淀粉主要由 α-1,4-糖苷键连接，α-1,6-糖苷键是支链淀粉的分支键。"}, {"stem": "淀粉糊化后黏度上升，冷却后可能发生老化（回生）", "answer": true, "note": "糊化使黏度上升，冷却后分子重排即发生老化（回生）。"}, {"stem": "糊化后的淀粉比未糊化的淀粉更容易被淀粉酶水解", "answer": true, "note": "糊化后结晶区解体、结构疏松，更易被淀粉酶水解。"}, {"stem": "纤维素与淀粉都由葡萄糖组成，但葡萄糖单位之间的连接键不同", "answer": true, "note": "两者都由葡萄糖组成，但淀粉为 α-糖苷键，纤维素为 β-1,4-糖苷键。"}, {"stem": "果胶的主要组成单位是半乳糖醛酸", "answer": true, "note": "果胶的主要组成单位是 D-半乳糖醛酸，以 α-1,4 键相连。"}, {"stem": "美拉德反应是还原糖与氨基化合物之间的反应，可产生褐色物质和风味物质", "answer": true, "note": "美拉德反应即还原糖羰基与氨基化合物之间的反应，生成类黑精和风味物质。"}, {"stem": "焦糖化反应必须在氨基化合物参与下才能发生", "answer": false, "note": "焦糖化反应是糖在无氨基化合物存在下高温脱水聚合的反应。"}, {"stem": "不饱和脂肪酸含量越高的油脂，其熔点越低", "answer": true, "note": "不饱和度越高，分子间作用力越弱，熔点越低。"}, {"stem": "碘值越高，说明油脂的不饱和程度越高", "answer": true, "note": "碘值反映双键多少，碘值越高不饱和程度越高。"}, {"stem": "油脂自动氧化是自由基链式反应，初期主要产物是氢过氧化物", "answer": true, "note": "自动氧化为自由基链式反应，初期主要产物是氢过氧化物。"}, {"stem": "油脂氢化可以提高油脂的熔点和稳定性，但可能产生反式脂肪酸", "answer": true, "note": "氢化提高熔点和氧化稳定性，但会产生反式脂肪酸。"}, {"stem": "酸价越高，说明油脂中游离脂肪酸的含量越少", "answer": false, "note": "酸价越高说明游离脂肪酸越多，油脂水解酸败越严重。"}, {"stem": "HLB值越大的乳化剂，其亲油性越强", "answer": false, "note": "HLB 值越大亲水性越强，HLB 值小才亲油性强。"}, {"stem": "成人的必需氨基酸共有8种", "answer": true, "note": "成人必需氨基酸为 8 种（婴儿另加组氨酸）。"}, {"stem": "蛋白质变性后一级结构被破坏，所以营养价值完全丧失", "answer": false, "note": "变性只破坏空间结构，一级结构不变，营养价值不会完全丧失，反而有利于消化吸收。"}, {"stem": "蛋白质在等电点时溶解度最低", "answer": true, "note": "等电点时净电荷为零，静电斥力最小，溶解度最低。"}, {"stem": "盐析是利用高浓度中性盐使蛋白质沉淀，属于变性沉淀", "answer": false, "note": "盐析是靠高浓度中性盐破坏水化膜和双电层使蛋白质沉淀，不变性，脱盐后可复溶。"}, {"stem": "肽键是维持蛋白质二级结构的主要作用力", "answer": false, "note": "肽键是维持一级结构的主键，二级结构主要靠氢键维持。"}, {"stem": "美拉德反应会造成食品中赖氨酸的损失", "answer": true, "note": "赖氨酸的 ε-氨基最易参与美拉德反应，造成赖氨酸损失。"}, {"stem": "面团中的面筋主要由麦谷蛋白和麦醇溶蛋白组成", "answer": true, "note": "面筋主要由麦谷蛋白（决定弹性）和麦醇溶蛋白（决定延伸性）组成。"}, {"stem": "蛋白质的起泡性与乳化性都与其在界面上的吸附及界面膜的稳定性有关", "answer": true, "note": "二者都依赖蛋白质在界面的吸附、界面张力的降低和界面膜的黏弹性。"}, {"stem": "凯氏定氮法测定的是食品中蛋白质的真实含量", "answer": false, "note": "凯氏定氮法测的是总氮量，再乘以换算系数得粗蛋白，不能反映真实蛋白质含量（非蛋白氮会被计入）。"}, {"stem": "脂溶性维生素包括维生素A、D、E、K", "answer": true, "note": "脂溶性维生素为 A、D、E、K。"}, {"stem": "维生素C缺乏会引起坏血病", "answer": true, "note": "维生素C 缺乏引起坏血病。"}, {"stem": "维生素B1在碱性条件下比较稳定，不易被破坏", "answer": false, "note": "维生素B1 在碱性条件下很不稳定，加热更易破坏。"}, {"stem": "β-胡萝卜素可在体内转化为维生素A", "answer": true, "note": "β-胡萝卜素是维生素A 原，可在体内转化为维生素A。"}, {"stem": "维生素D缺乏可引起佝偻病", "answer": true, "note": "维生素D 缺乏影响钙磷吸收，儿童可患佝偻病，成人可患骨软化症。"}, {"stem": "水溶性维生素可以在体内大量贮存，因此不容易缺乏", "answer": false, "note": "水溶性维生素在体内几乎不能贮存，多余部分随尿排出，需每日补充，容易缺乏。"}, {"stem": "钙、磷、镁、钾、钠都属于常量元素", "answer": true, "note": "钙、磷、镁、钾、钠、氯、硫均为常量元素。"}, {"stem": "植酸和草酸会促进钙的吸收", "answer": false, "note": "植酸、草酸与钙结合成难溶性盐，会抑制钙的吸收。"}, {"stem": "维生素C可促进非血红素铁的吸收", "answer": true, "note": "维生素C 可将 Fe³⁺ 还原为 Fe²⁺ 并形成可溶性螯合物，促进非血红素铁吸收。"}, {"stem": "食品灰分主要反映食品中无机物（矿物质）的总量", "answer": true, "note": "灰分是高温灼烧后的无机残留物，反映矿物质总量。"}, {"stem": "微量元素在人体的需要量很少，因此对健康没有影响", "answer": false, "note": "微量元素需要量虽少，但参与酶和激素的构成，缺乏或过量都会危害健康。"}, {"stem": "酶的催化具有高效性、专一性和反应条件温和的特点", "answer": true, "note": "高效性、专一性、条件温和是酶的三大催化特点。"}, {"stem": "酶活力随温度的升高而一直增大", "answer": false, "note": "酶活力随温度升高先升后降，超过最适温度后迅速失活。"}, {"stem": "酶促褐变主要由多酚氧化酶催化，并且需要氧气参与", "answer": true, "note": "酶促褐变由多酚氧化酶催化酚类氧化，必须有氧参与。"}, {"stem": "加热、添加抗坏血酸、降低pH值均可抑制酶促褐变", "answer": true, "note": "加热灭酶、抗坏血酸还原醌类、降低 pH 均能抑制酶促褐变。"}], "term": [{"term": "结合水", "def": "与食品中溶质分子（蛋白质、多糖等）通过氢键、偶极作用等紧密结合的水。特点：不易流动、−40 ℃下不结冰、不能作为溶剂、不能被微生物利用。"}, {"term": "自由水", "def": "与溶质结合很弱、可自由流动的水。能溶解溶质、作为反应介质、能被微生物利用，是引起食品腐败变质和品质变化的主要水分。"}, {"term": "水分活度", "def": "食品中水蒸气的分压（p）与同温度下纯水饱和蒸气压（p₀）之比，Aw=p/p₀，取值 0—1，表示食品中水被微生物和化学反应利用的有效程度。"}, {"term": "吸附等温线", "def": "在一定温度下，食品的平衡含水量与水分活度之间关系的曲线。反映食品吸附或解吸水分的特性，常分Ⅰ（结合水）、Ⅱ（多层吸附水）、Ⅲ（自由水）三个区。"}, {"term": "还原糖", "def": "分子中含有游离醛基或酮基、能还原斐林试剂和托伦试剂的糖类。如葡萄糖、果糖、麦芽糖、乳糖。"}, {"term": "转化糖", "def": "蔗糖经酸水解或酶水解后生成的等量葡萄糖与果糖的混合糖液，因旋光性由右旋变为左旋而得名，甜度高于蔗糖。"}, {"term": "淀粉糊化", "def": "淀粉颗粒在水中受热吸水膨胀、结晶区解体、结构破裂、黏度显著上升并形成半透明糊状物的现象，是淀粉由有序变无序的过程。"}, {"term": "淀粉老化", "def": "糊化后的淀粉在冷却（尤其 2—4 ℃低温）条件下，分子重新排列缔合形成新的结晶，使硬度增大、口感变差、消化率下降的现象，也称回生。"}, {"term": "美拉德反应", "def": "还原糖的羰基与氨基化合物（氨基酸、肽、蛋白质）的氨基发生的缩合、重排、聚合等一系列复杂反应，最终生成类黑精及多种风味物质，属非酶褐变。"}, {"term": "膳食纤维", "def": "不能被人体消化吸收的多糖类及木质素的总称，包括纤维素、半纤维素、果胶、树胶、抗性淀粉等，具有促进肠道蠕动、降血糖血脂等生理功能。"}, {"term": "必需脂肪酸", "def": "人体自身不能合成、必须由食物供给的多不饱和脂肪酸，主要包括亚油酸（C18:2, n-6）和α-亚麻酸（C18:3, n-3）。"}, {"term": "碘值", "def": "100 g 油脂所能吸收碘的克数（g I₂/100 g 油脂），反映油脂中双键的多少，即不饱和程度。碘值越高，不饱和度越高，越易氧化。"}, {"term": "酸价", "def": "中和 1 g 油脂中游离脂肪酸所需氢氧化钾的毫克数（mg KOH/g 油），反映油脂水解产生游离脂肪酸的程度，是判断油脂酸败的指标。"}, {"term": "过氧化值", "def": "1 kg 油脂中氢过氧化物（以活性氧计）的量，单位为 mmol/kg 或 meq/kg，反映油脂自动氧化初期产物的多少。"}, {"term": "乳化剂", "def": "分子中同时具有亲水基团和亲油基团，能吸附在油水界面、降低界面张力、使互不相溶的油和水形成稳定乳状液的物质。其亲水亲油性强弱用 HLB 值表示。"}, {"term": "必需氨基酸", "def": "人体不能合成或合成速度不能满足机体需要、必须从食物中摄取的氨基酸。成人 8 种：赖氨酸、蛋氨酸、色氨酸、苏氨酸、缬氨酸、亮氨酸、异亮氨酸、苯丙氨酸（婴儿另需组氨酸）。"}, {"term": "蛋白质变性", "def": "在热、酸碱、有机溶剂、重金属盐、辐照等理化因素作用下，蛋白质二级及以上的空间结构被破坏，理化性质和功能性质发生改变，而一级结构（肽键）未被破坏的现象。"}, {"term": "等电点", "def": "蛋白质分子所带正、负电荷相等、净电荷为零时的 pH 值。此时分子间静电斥力最小，溶解度最低，最易沉淀。"}, {"term": "抗坏血酸", "def": "即维生素 C，含烯二醇结构的还原性物质，易被氧化为脱氢抗坏血酸。参与胶原蛋白合成中的羟化反应，具有抗氧化、促进铁吸收等作用。"}, {"term": "灰分", "def": "食品经高温（550—600 ℃）灼烧后残留的无机物，主要代表食品中矿物质（无机盐）的总量，是评价食品矿物质含量的粗略指标。"}, {"term": "必需微量元素", "def": "人体正常生理活动必需、但需要量很少（一般占体重 0.01% 以下）的元素，如铁、锌、铜、碘、硒、锰、钴、钼、铬等，缺乏或过量都会危害健康。"}, {"term": "酶促褐变", "def": "在氧气存在的条件下，多酚氧化酶催化食品中的酚类物质氧化为醌，醌再进一步聚合生成黑色素，使果蔬等发生褐变的现象。"}], "short": [{"num": 1, "q": "简述食品化学研究的主要内容，以及食品化学在食品工业中的意义。", "a": "研究内容：①食品的化学组成、结构与性质（水分、碳水化合物、脂类、蛋白质、维生素、矿物质、酶、色素、风味物质等）；②食品在加工、贮藏、运输过程中成分的变化规律及其机理（褐变、氧化、老化、变性等）；③食品品质与安全相关的化学问题（有害物质生成、添加剂应用）；④新技术、新工艺对食品化学性质的影响。\n意义：为加工工艺和贮藏保鲜提供理论依据；指导控制食品的色、香、味、质构和营养；为新产品开发、新资源利用提供思路；为食品安全控制和法规标准制定提供科学基础。"}, {"num": 2, "q": "简述结合水与自由水的主要区别。", "a": "①结合程度：结合水与蛋白质、多糖等通过氢键紧密结合；自由水结合很弱。②流动性：结合水不易流动；自由水可自由流动。③结冰：结合水在−40 ℃下不结冰；自由水 0 ℃左右即结冰。④溶解性：结合水不能作溶剂；自由水能溶解溶质。⑤微生物利用：结合水不能被微生物利用；自由水能被微生物利用。⑥化学性质：结合水一般不参与化学反应，自由水是反应介质并参与水解等反应。"}, {"num": 3, "q": "什么是水分活度？为什么水分活度比含水量更能反映食品的保藏性？", "a": "水分活度 Aw 是食品中水蒸气分压与同温度纯水饱和蒸气压之比，表示食品中水的有效程度。原因：①微生物只能利用自由水，Aw 直接反映可供微生物利用的水量，而含水量还包含不能被利用的结合水；②相同含水量的食品，因溶质种类、浓度和结构不同，Aw 可相差很大，其耐藏性完全不同；③Aw 同时决定酶活性、化学反应速度（氧化、褐变、水解）和微生物生长，是预测食品稳定性的综合指标。因此以 Aw 判断保藏性更科学。"}, {"num": 4, "q": "简述水分活度与微生物生长及食品保藏的关系。", "a": "各类微生物生长都有最低 Aw 要求：大多数细菌 0.91，大多数酵母 0.88，大多数霉菌 0.80（耐旱霉菌可低至 0.65）。Aw 低于其最低值时，微生物不能生长甚至死亡；Aw 在 0.60 以下，几乎所有微生物都不能繁殖。因此降低 Aw（干燥、盐腌、糖渍、冷冻浓缩）是食品保藏的基本手段。但 Aw 过低时油脂氧化可能加快，需配合抗氧化措施。"}, {"num": 5, "q": "为什么冷冻食品采用速冻优于缓冻？", "a": "①速冻降温快，组织内形成的冰晶数量多、细小且分布均匀，对细胞膜和细胞壁的机械损伤小；②缓冻形成的冰晶大，会刺破细胞，解冻后汁液大量流失，质地变软、营养损失；③速冻时溶质浓缩程度轻、时间短，蛋白质变性和细胞损伤小；④速冻可更快通过−1—-5 ℃最大冰晶生成带，微生物和酶的作用时间短。因此速冻食品解冻后品质更接近新鲜状态。"}, {"num": 6, "q": "简述淀粉糊化和老化的概念、影响因素及应用。", "a": "糊化：淀粉颗粒在水中受热吸水膨胀、结晶区解体、黏度上升形成糊状物的现象。影响因素：温度与时间、水分含量、直链/支链比例、糖和盐（高浓度蔗糖、盐会推迟糊化）、pH、脂类、搅拌。\n老化：糊化淀粉冷却后分子重排缔合成结晶、变硬的现象。影响因素：温度（2—4 ℃最快，低温冷冻和高温都不易老化）、水分（30%—60% 最易老化）、直链淀粉比例（直链越多越易老化）、糖和脂类（可延缓）。\n应用：糊化用于勾芡、粉丝、粉条、方便食品、面包蒸煮；老化控制用于面包保鲜（加乳化剂、酶制剂）、米饭保鲜，而粉丝生产又利用老化定型。"}, {"num": 7, "q": "简述美拉德反应的条件、主要产物及其对食品品质的影响。", "a": "条件：还原糖（羰基）+ 氨基化合物（氨基酸、肽、蛋白质）+ 加热或长期贮藏；水分适中、pH 偏碱（pH 6—8 以上）反应快，温度每升高 10 ℃速度约增 2—3 倍，铜铁离子可催化。\n产物：初期缩合生成席夫碱，经阿马多里重排生成酮糖胺，再经裂解、Strecker 降解产生醛、酮、吡嗪、呋喃等风味物质，最终聚合生成类黑精（褐色）。\n影响：有利——产生诱人的色泽（面包、烤肉、酱油）和香气；不利——消耗赖氨酸等必需氨基酸，降低蛋白质营养价值；破坏维生素 C；产生丙烯酰胺等有害物；导致果蔬、奶粉褐变和贮藏品质下降。"}, {"num": 8, "q": "比较直链淀粉与支链淀粉在结构和性质上的差异。", "a": "结构：直链淀粉由 α-D-葡萄糖经 α-1,4-糖苷键连接成线状（少量分支），聚合度约数百至一千；支链淀粉主链 α-1,4 连接，每隔 20—25 个葡萄糖单位有一个 α-1,6 分支，呈树枝状，聚合度可达上百万。\n性质：直链淀粉溶于热水、不溶于冷水，易老化、黏性小、成膜性和凝胶性强，与碘显深蓝色；支链淀粉需加热才糊化，黏性大、不易老化、保水性好，与碘显紫红色。二者比例决定淀粉的糊化、老化、黏弹性和加工适应性（糯玉米、糯米几乎全为支链淀粉）。"}, {"num": 9, "q": "简述果胶的凝胶条件及其在果酱生产中的应用。", "a": "高酯果胶（酯化度>50%）凝胶条件：糖含量 65%—70%、pH 2.8—3.4、果胶浓度 0.5%—1.5%，靠糖降低水化膜、酸降低电荷使分子交联成网状。低酯果胶（酯化度<50%）需加钙、镁等二价离子，在较宽 pH 和低糖条件下即可凝胶。\n应用：果酱、果冻利用果胶的凝胶性形成凝胶体；生产中常加果胶或高甲氧基果胶调整凝胶强度，并控制加糖量、pH（加柠檬酸）和熬煮终点（可溶性固形物 65% 左右）以保证凝胶。"}, {"num": 10, "q": "简述油脂自动氧化的机理及影响因素，并说明常用的抗氧化措施。", "a": "机理：自由基链式反应。①引发：光、热、金属离子使 RH 脱氢生成 R·；②传递：R·+O₂→ROO·，ROO·+RH→ROOH+R·，不断生成氢过氧化物；③终止：自由基相互结合生成稳定产物。氢过氧化物进一步分解为醛、酮、酸等，产生哈败味。\n影响因素：脂肪酸不饱和度（亚油酸、亚麻酸最易氧化）、氧分压、光照（紫外线）、温度、金属离子（Fe、Cu）、水分活度（极低时氧化加快）、抗氧化剂和酶（脂氧合酶）。\n抗氧化措施：避光、低温、密封、充氮或真空包装；去除或螯合金属离子（加柠檬酸）；添加抗氧化剂（BHA、BHT、TBHQ、PG、生育酚、抗坏血酸）；氢化或调配油脂提高饱和度；控制水分活度。"}, {"num": 11, "q": "简述碘值、酸价、过氧化值的含义及其在评价油脂品质中的意义。", "a": "碘值：100 g 油脂吸收碘的克数，反映双键数量（不饱和度）。碘值高说明不饱和程度高、熔点低、易氧化；碘值下降说明油脂氧化或氢化程度增加。\n酸价：中和 1 g 油脂中游离脂肪酸所需的 KOH 毫克数，反映水解酸败程度。酸价升高说明油脂水解、精炼不良或贮藏变质。\n过氧化值：1 kg 油脂中氢过氧化物量，反映氧化初期程度。过氧化值升高说明已开始氧化酸败。\n三者结合可判断油脂的新鲜度、精炼程度和耐藏性；国家标准对不同油脂规定了限量。"}, {"num": 12, "q": "简述油脂氢化的目的、原理及可能带来的问题。", "a": "目的：提高熔点、由液态油变为半固态起酥油或人造奶油；提高氧化稳定性和色泽；便于加工、贮藏和运输。\n原理：在镍等催化剂作用下，氢与脂肪酸双键发生加成，使不饱和脂肪酸饱和，部分双键位置和构型改变。\n问题：①产生反式脂肪酸，增加心血管疾病风险；②碘值下降、必需脂肪酸减少，营养价值降低；③可能残留镍催化剂；④氢化油色泽变白、风味改变。现代工艺通过全氢化、低反式催化剂和酶法酯交换减少反式脂肪酸。"}, {"num": 13, "q": "简述蛋白质变性的概念、影响因素及在食品加工中的利弊。", "a": "概念：在理化因素作用下，蛋白质二级及以上的空间结构被破坏，理化性质和功能性质改变，而一级结构不变的现象。表现为溶解度下降、黏度增加、生物活性丧失、易被酶水解。\n影响因素：物理因素（加热、冷冻、高压、超声波、辐照、剧烈搅拌）；化学因素（强酸强碱、有机溶剂、重金属盐、尿素和胍等变性剂、表面活性剂）。\n利：加热变性使酶失活、杀菌；豆浆加热破坏胰蛋白酶抑制剂；蛋白质变性后易消化吸收；变性有利于凝胶、乳化。弊：热变性导致乳清蛋白沉淀、蛋清发硬；过度加热破坏赖氨酸、产生不良风味；冷冻变性使鱼肉持水性下降。"}, {"num": 14, "q": "简述蛋白质的乳化性和起泡性及其影响因素。", "a": "乳化性：蛋白质吸附在油水界面，以亲水基团朝水、疏水基团朝油定向排列，降低界面张力并在界面形成黏弹性膜，使乳状液稳定的性质，常用乳化能力与乳化稳定性表示。影响因素：蛋白质种类与浓度、pH（接近等电点乳化性差）、离子强度、温度、油脂种类与比例、均质条件。\n起泡性：蛋白质在气—液界面吸附、降低表面张力并形成有一定强度的薄膜，从而包裹气体形成泡沫的能力，用起泡能力和泡沫稳定性表示。影响因素：蛋白质种类（球蛋白、卵清蛋白好）、浓度、pH、温度、糖和脂类（脂类不利）、搅拌或均质强度。"}, {"num": 15, "q": "简述蛋白质的主要功能性质及其在食品中的应用。", "a": "①水化与持水性：影响肉制品、面团、乳制品的口感与出品率。②凝胶性：大豆蛋白、蛋清蛋白用于火腿、豆腐、果冻。③乳化性：酪蛋白酸钠、大豆分离蛋白用于乳饮料、蛋黄酱、香肠。④起泡性：卵清蛋白用于蛋糕、蛋白糖。⑤面团形成性：麦谷蛋白和麦醇溶蛋白形成面筋，用于面包、面条。⑥溶解性：影响饮料、乳粉的冲调性。⑦风味结合与呈味：提供鲜味、肉味（Maillard 反应）。⑧成膜性：用于可食膜和肠衣。"}, {"num": 16, "q": "简述维生素的分类及各自的特点。", "a": "按溶解性分两类。脂溶性维生素 A、D、E、K：溶于油脂和有机溶剂，随脂类吸收，需胆汁和脂肪参与；可在体内（肝脏、脂肪组织）贮存，过量可致中毒；对光、氧、热较敏感，加工中随油脂流失。水溶性维生素 B 族（B1、B2、B6、B12、烟酸、叶酸、泛酸、生物素）和维生素 C：溶于水，经肠道直接吸收，多余部分随尿排出，体内几乎不能贮存，需每日供给；对热、碱、光、氧敏感，加工中易随水流失和受热破坏；一般无毒性，缺乏症出现快。"}, {"num": 17, "q": "简述食品加工贮藏过程中维生素损失的主要原因及减少损失的措施。", "a": "原因：①水溶性维生素在清洗、烫漂、浸泡、煮制时溶出流失；②加热破坏，尤其碱性条件下 B1、C 极易破坏；③氧化（切分后暴露于氧、脂氧合酶、金属离子催化）；④光照使核黄素、维生素 C、维生素 A 分解；⑤长期贮藏中缓慢氧化降解；⑥精碾精磨去除谷物胚芽和麸皮，损失 B 族和维生素 E。\n措施：缩短清洗浸泡时间、先洗后切；烫漂用高温短时并回收烫漂水；减少碱性处理，适当酸性条件；真空或充氮包装、避光低温贮藏；添加抗坏血酸等抗氧化剂；减少精加工，提倡粗粮；采用冷冻、冻干等温和干燥方式。"}, {"num": 18, "q": "简述维生素C的化学性质及其在食品加工中的变化。", "a": "性质：白色结晶，易溶于水，具烯二醇结构，是强还原剂，易被氧化为脱氢抗坏血酸（仍有活性），进一步水解为 2,3-二酮古洛糖酸而失效；对热、光、碱、氧、金属离子（Cu²⁺、Fe³⁺）和抗坏血酸氧化酶敏感，酸性条件下较稳定。\n加工中的变化：切分、破碎使酶和氧接触而快速氧化；烫漂可灭酶但会造成水溶性损失；高温长时间加热、碱性条件、铜铁器皿加速破坏；贮藏中随温度和氧含量升高而降解。措施：低温短时加热、灭酶、避光、减少与金属接触、添加抗氧化剂。"}, {"num": 19, "q": "简述矿物质的分类及主要生理功能。", "a": "按含量分为常量元素（钙、磷、镁、钾、钠、氯、硫等，占体重 0.01% 以上）和微量元素（铁、锌、铜、碘、硒、锰、钴、钼、铬等）。\n生理功能：①构成骨骼和牙齿（钙、磷、镁）；②维持体液渗透压和酸碱平衡（钠、钾、氯）；③维持神经肌肉兴奋性和心肌功能（钾、钙、钠）；④作为酶的辅因子和激活剂（锌、镁、铜、硒）；⑤参与血红蛋白和甲状腺激素的构成（铁、碘、硒）；⑥参与凝血（钙）。"}, {"num": 20, "q": "简述酶催化反应的主要特点。", "a": "①高效性：催化效率比一般催化剂高 10⁷—10¹³ 倍；②专一性：一种酶只催化一种或一类底物、一种类型的反应（绝对、相对、立体专一性）；③反应条件温和：多在常温、常压、近中性 pH 下进行；④易受温度、pH、抑制剂和激活剂影响，稳定性较差；⑤酶是生物大分子（多为蛋白质），具有特定的活性中心；⑥只能改变反应速度，不改变反应方向和平衡点。"}, {"num": 21, "q": "简述影响酶促反应速度的主要因素。", "a": "①温度：随温度升高速度加快，超过最适温度后酶变性失活，呈先升后降曲线；②pH：影响酶和底物的解离状态，每种酶有最适 pH；③底物浓度：低浓度时速度与底物浓度成正比（近似一级），高浓度时趋于最大速度 Vmax（饱和）；④酶浓度：底物充足时与酶浓度成正比；⑤抑制剂（如重金属、有机磷）和激活剂（如 Mg²⁺、Cl⁻）；⑥水分活度、压力、辐照和超声波等。"}, {"num": 22, "q": "简述酶促褐变的机理及防止措施。", "a": "机理：酚类底物（如儿茶酚、绿原酸、酪氨酸）在多酚氧化酶（含 Cu²⁺）催化下被分子氧氧化为邻醌，醌再经聚合或与氨基酸、蛋白质结合生成黑色素，使果蔬切面、果汁发生褐变。三个条件：酚类底物、多酚氧化酶、氧气。\n防止措施：①加热烫漂灭酶（70—95 ℃，几分钟）；②添加抗坏血酸、亚硫酸盐、半胱氨酸等还原剂或络合剂；③降低 pH（加柠檬酸至 pH 3 以下）；④排除或隔绝氧气（真空、充氮、浸渍、涂膜）；⑤选用低酚、低酶活品种，减少机械损伤；⑥低温贮藏降低酶活。"}, {"num": 23, "q": "简述酶在食品工业中的主要应用。", "a": "①淀粉糖与淀粉加工：α-淀粉酶液化、糖化酶和 β-淀粉酶制糖浆、麦芽糖、葡萄糖；葡萄糖异构酶制高果糖浆；普鲁兰酶改善淀粉糊性质。②果汁加工：果胶酶澄清、提高出汁率；纤维素酶、半纤维素酶辅助。③乳品：凝乳酶制干酪；乳糖酶水解乳糖，解决乳糖不耐受。④肉类：木瓜蛋白酶、菠萝蛋白酶嫩化。⑤酿造：淀粉酶、糖化酶、蛋白酶用于啤酒、黄酒、酱油。⑥焙烤：淀粉酶、蛋白酶、木聚糖酶改善面团和面包品质；脂肪酶增香。⑦蛋白加工：蛋白酶水解制取肽类和氨基酸调味料。⑧葡萄糖氧化酶用于除氧保鲜。"}], "essay": [{"num": 1, "q": "", "a": "一、研究内容\n1. 食品的化学组成、结构与性质：水分、碳水化合物、脂类、蛋白质、维生素、矿物质、酶、色素与风味物质。2. 加工贮藏中的变化规律及机理：淀粉糊化与老化、油脂氧化、蛋白质变性、维生素损失、酶促褐变、美拉德反应。3. 食品品质与安全相关的化学问题：有害物质生成与控制、添加剂合理使用。4. 新技术对食品化学性质的影响。\n二、在食品工业中的意义\n1. 为工艺设计提供依据：如杀菌温度、烫漂时间、干燥方式的选择。2. 控制品质：保持色泽、风味、质构，延缓老化与氧化。3. 保持营养：减少维生素和必需氨基酸损失。4. 保障安全：控制丙烯酰胺、苯并芘、反式脂肪酸等有害物的生成。5. 促进新产品与新资源开发，如功能性糖醇、膳食纤维、植物蛋白。6. 为法规与标准提供科学依据。"}, {"num": 2, "q": "", "a": "一、结合水：与蛋白质、多糖等通过氢键紧密结合，−40 ℃不结冰、不能作溶剂、不能被微生物利用、流动性极差。自由水：结合弱、可自由流动、能溶解溶质、是反应介质、能被微生物利用。\n二、与保藏的关系\n1. 微生物只能利用自由水：Aw 0.91 以下细菌受抑，0.80 以下多数霉菌受抑。\n2. 自由水是酶促反应和水解、氧化反应的介质，含量高则变质快。\n3. 结合水增加可提高食品稳定性：如蛋白质凝胶、淀粉糊化后持水，使自由水减少。\n4. 实例：干燥蔬菜 Aw<0.6 可长期保存；咸鱼、蜜饯靠盐糖降低 Aw；冷冻使自由水结冰，Aw 下降而抑制微生物；面包、饼干含水量低但若吸湿，自由水增加即霉变。"}, {"num": 3, "q": "", "a": "一、定义：Aw=p/p₀，食品中水蒸气分压与同温度纯水饱和蒸气压之比，0—1。\n二、为何更能反映保藏性\n1. 微生物和酶利用的是有效水而非总水；结合水虽计入含水量却不可利用。\n2. 相同含水量可因溶质种类和浓度不同而有不同 Aw：如 15% 水的蜂蜜 Aw 很低，而 15% 水的面包易霉变。\n3. Aw 同时决定微生物生长下限、酶活性和化学反应速度：Aw 降低抑制细菌、霉菌，减慢氧化和水解；但 Aw 过低（<0.2）时油脂氧化反而加快。\n4. 因此 Aw 是预测食品稳定性、确定干燥终点和保质期的科学依据，也是法规中判断干燥食品、半干食品的依据。"}, {"num": 4, "q": "", "a": "一、概念\n糊化：淀粉颗粒在水中受热吸水膨胀、结晶区解体、黏度上升形成糊状物。老化：糊化淀粉冷却后分子重排缔合成结晶，变硬、口感变差。\n二、影响因素\n糊化：温度和时间、水分、直/支链比例、糖盐浓度、pH、脂类和搅拌。老化：温度（2—4 ℃最快）、水分（30%—60% 最易）、直链淀粉比例、糖和脂类、反复冻融。\n三、应用\n1. 利用糊化：勾芡、粉丝漏粉、方便米面、面包蒸煮、啤酒辅料糊化。\n2. 抑制老化：面包、米饭加乳化剂（单甘酯）、酶制剂、糖脂，采用高温或冷冻贮藏保鲜。\n3. 利用老化：粉丝、米线通过老化获得筋道口感；抗性淀粉制备。\n4. 速冻食品要快速通过最大冰晶带，减少淀粉老化和质构劣变。"}, {"num": 5, "q": "", "a": "一、条件：还原糖（葡萄糖、果糖、麦芽糖、乳糖）+ 氨基化合物（氨基酸、肽、蛋白质）；需加热或长期贮藏；pH 6—8 偏碱反应快；水分 10%—15% 最适；铜、铁离子催化。\n二、主要产物：席夫碱→阿马多里重排产物→Strecker 醛、酮、吡嗪、呋喃、噻唑等风味物→类黑精（褐色素）。\n三、对营养的影响：消耗赖氨酸、精氨酸等必需氨基酸，蛋白质生物价下降；破坏维生素 C 和 B 族；产生丙烯酰胺（>120 ℃，天冬酰胺+还原糖）。\n四、对色泽的影响：有利——面包、烤肉、酱油、咖啡的诱人色泽；不利——奶粉、果蔬汁、干燥食品贮藏中的非酶褐变。\n五、对风味的影响：产生烤香、坚果香、焦糖香；过度则产生焦苦味。控制手段：控制温度和时间、调节 pH、控制水分活度、添加亚硫酸盐或含硫氨基酸、避免还原糖与赖氨酸共存。"}, {"num": 6, "q": "", "a": "一、分子结构\n直链淀粉：α-D-葡萄糖经 α-1,4 糖苷键连接成线状，少量 α-1,6 分支，聚合度数百至一千，空间上呈螺旋结构。支链淀粉：主链 α-1,4，分支处 α-1,6，每 20—25 个葡萄糖单位一个分支，树枝状，聚合度可达 10⁵—10⁶。\n二、理化性质\n1. 溶解性：直链淀粉溶于热水不溶于冷水；支链淀粉需加热糊化。\n2. 糊化与黏度：支链淀粉糊化后黏度大、透明度高、保水性好；直链淀粉黏度小、易成膜。\n3. 老化：直链淀粉极易老化，支链淀粉不易老化。\n4. 与碘反应：直链显深蓝色，支链显紫红色。\n5. 凝胶性：直链淀粉凝胶性强、硬而脆；支链淀粉凝胶软、黏弹性好。\n三、加工意义：糯米几乎全为支链淀粉，黏糯；籼米直链含量高，松散；淀粉中直/支比例决定粉丝、米饭、糕点品质。"}, {"num": 7, "q": "", "a": "一、机理：自由基链式反应，分引发、传递、终止三步。RH→R·→ROO·→ROOH，ROOH 分解产生醛酮酸，产生哈败味；二次氧化生成聚合物。\n二、影响因素：不饱和度（亚油酸>油酸）、氧分压、光照（尤其紫外线）、温度、金属离子（Fe²⁺、Cu²⁺）、水分活度（过低氧化加快）、脂氧合酶、抗氧化剂含量。\n三、抗氧化措施\n1. 物理：避光、低温、密封、充氮或真空、减少与空气接触面积、使用不透明包装。\n2. 化学：添加 BHA、BHT、TBHQ、PG、生育酚、迷迭香提取物；添加柠檬酸等螯合剂除去金属离子；添加抗坏血酸及其酯。\n3. 工艺：氢化、酯交换、调配提高饱和度；精炼除去杂质和过氧化物；控制原料品质。\n4. 贮藏：缩短货架期、控制温度、避光。"}, {"num": 8, "q": "", "a": "一、含义\n碘值：100 g 油脂吸收碘的克数，反映双键多少即不饱和度。酸价：中和 1 g 油脂中游离脂肪酸所需 KOH 毫克数，反映水解程度。过氧化值：1 kg 油脂中氢过氧化物毫摩尔数，反映氧化初期程度。\n二、意义\n1. 判断油脂种类和纯度：碘值可区分大豆油、菜籽油、棕榈油，也用于判断氢化程度。\n2. 判断新鲜度：酸价、过氧化值升高说明已水解酸败或氧化酸败；国标规定食用植物油酸价≤3 mg KOH/g、过氧化值≤0.25 g/100 g（不同油种略有差异）。\n3. 指导加工：氢化时以碘值控制终点；煎炸油以酸价、过氧化值作为废弃指标。\n4. 预测货架期：三者结合可评价油脂耐藏性和抗氧化措施效果。"}, {"num": 9, "q": "", "a": "一、目的：提高熔点，使液态油变为半固态起酥油、人造奶油；提高氧化稳定性和色泽，便于加工、贮藏、运输。\n二、原理：镍催化下氢气与脂肪酸碳碳双键加成，使不饱和脂肪酸饱和；同时发生位置异构和构型异构（顺式→反式）。\n三、可能带来的问题\n1. 产生反式脂肪酸：升高 LDL、降低 HDL，增加冠心病风险。\n2. 必需脂肪酸减少，营养价值下降。\n3. 催化剂镍残留。\n4. 色泽变白、天然风味损失。\n四、控制：采用全氢化-酯交换工艺、低反式催化剂、酶法酯交换；标注反式脂肪酸含量；控制氢化程度和工艺参数；开发棕榈油分提等替代方案。"}, {"num": 10, "q": "", "a": "一、概念：蛋白质在热、酸碱、有机溶剂、重金属盐、辐照、高压等作用下，二级及以上空间结构被破坏，理化性质和功能性质改变，一级结构保持不变。表现为溶解度降低、黏度升高、生物活性丧失、易被蛋白酶水解。\n二、影响因素：物理（加热、冷冻、高压、超声波、辐照、剧烈搅拌）；化学（强酸强碱、乙醇丙酮等有机溶剂、重金属盐、尿素胍类、表面活性剂）。\n三、利：加热灭酶杀菌；破坏大豆胰蛋白酶抑制剂和凝集素；蛋白质变性后易消化吸收，提高消化率；有利于凝胶形成（豆腐、皮蛋）、乳化。\n四、弊：乳清蛋白热变性沉淀、蛋清硬化；过度加热使赖氨酸与还原糖发生美拉德反应，营养下降并可能产生有害物；冷冻变性使鱼肉持水性下降、解冻流失；影响乳粉冲调性。\n五、应用控制：根据目的选择适度加热；乳品采用低温短时杀菌；肉制品控制冻结速率和添加保水剂。"}, {"num": 11, "q": "", "a": "一、含义\n乳化性：蛋白质吸附于油水界面，亲水基朝水、疏水基朝油定向排列，降低界面张力并形成黏弹性界面膜，使乳状液稳定的能力。起泡性：蛋白质吸附于气—液界面，降低表面张力并形成薄膜包裹气体形成泡沫的能力。\n二、影响因素：蛋白质种类与浓度、pH（等电点附近乳化性最差、起泡性中等）、离子强度、温度、油脂含量（脂类降低起泡性）、糖、搅拌或均质强度、蛋白质的溶解性和表面疏水性。\n三、应用：乳化——乳饮料、蛋黄酱、冰淇淋、香肠、咖啡伴侣；起泡——蛋糕、蛋白糖、棉花糖、啤酒泡沫。\n四、提高途径：适度热处理、酶解提高表面活性、添加多糖增稠稳定、控制 pH 远离等电点。"}, {"num": 12, "q": "", "a": "一、分类\n脂溶性：A、D、E、K。特点：溶于油脂和有机溶剂，随脂肪吸收，需胆汁参与；可在肝脏和脂肪组织贮存，过量可中毒；对光、氧、热敏感，加工中随油脂流失，宜避光低温保存。\n水溶性：B 族（B1、B2、B6、B12、烟酸、叶酸、泛酸、生物素）和维生素 C。特点：溶于水，直接吸收，多余随尿排出，体内几乎不能贮存，需每日供给；对热、碱、光、氧敏感，加工中易随水流失和受热破坏；一般无毒性，缺乏症状出现快。\n二、贮存稳定性：脂溶性维生素在避光、低温、真空下稳定，维生素 A、E 遇光氧易氧化；水溶性维生素 B1、C 在碱性、加热条件下最不稳定，B2 怕光。\n三、加工变化：烫漂、煮制造成水溶性维生素溶出；高温杀菌和长期贮藏造成氧化损失；精碾损失 B 族；油脂氧化损失维生素 E；辐照和金属离子加速破坏。\n四、减少损失：高温短时、先洗后切、减少碱性处理、避光真空包装、强化添加。"}, {"num": 13, "q": "", "a": "一、分类：常量元素（钙、磷、镁、钾、钠、氯、硫，占体重 0.01% 以上）；微量元素（铁、锌、铜、碘、硒、锰、钴、钼、铬等）。\n二、生理功能：构成骨骼和牙齿（钙、磷、镁）；维持渗透压和酸碱平衡（钠、钾、氯）；维持神经肌肉兴奋性；构成血红蛋白（铁）、甲状腺激素（碘）、谷胱甘肽过氧化物酶（硒）；作为酶辅因子（锌、镁、铜、锰）；参与凝血（钙）。\n三、影响吸收的因素\n促进：维生素 D、乳糖、适量蛋白质和氨基酸、维生素 C（促铁）、酸性环境。\n抑制：植酸、草酸与钙铁形成难溶盐；膳食纤维过多；单宁、咖啡因；过量的磷、锌、铁之间的竞争；脂肪过多形成钙皂。\n四、加工影响：烫漂浸泡流失水溶性矿物质；精碾损失麸皮胚芽中的矿物质；可与植酸、草酸结合影响利用；也可通过强化弥补。"}, {"num": 14, "q": "", "a": "一、机理：酚类底物（儿茶酚、绿原酸、酪氨酸）+ 多酚氧化酶（含 Cu²⁺）+ 分子氧 → 邻醌 → 聚合或与氨基酸、蛋白质结合生成黑色素，导致苹果、土豆、蘑菇、果汁褐变。\n二、防止措施\n1. 加热灭酶：烫漂 70—95 ℃、1—5 min，注意热敏品质。\n2. 化学抑制：抗坏血酸（还原醌）、亚硫酸盐、半胱氨酸、EDTA 络合铜、柠檬酸降低 pH 至 3 以下。\n3. 隔氧：真空、充氮、浸渍、涂膜、抽真空包装。\n4. 原料与工艺：选择低酚低酶品种；减少切割损伤；低温操作；整果贮藏。\n5. 酶法：葡萄糖氧化酶除氧。\n三、生产实例：苹果汁榨汁时加抗坏血酸并灭酶；马铃薯切片烫漂后冷冻；蘑菇罐头烫漂护色；鲜切果蔬低温气调包装。"}, {"num": 15, "q": "", "a": "一、特点\n1. 高效性：比一般催化剂高 10⁷—10¹³ 倍。\n2. 专一性：绝对、相对和立体专一性。\n3. 条件温和：常温常压近中性 pH。\n4. 易受温度、pH 影响，超过最适条件迅速失活。\n5. 需要特定的活性中心和辅因子，酶本身多为蛋白质。\n6. 只改变反应速度，不改变平衡点。\n二、应用\n1. 淀粉糖：α-淀粉酶液化、糖化酶糖化、葡萄糖异构酶制高果糖浆、普鲁兰酶提高糊精分支。\n2. 果汁：果胶酶澄清、提高出汁率；纤维素酶。\n3. 乳品：凝乳酶制干酪；乳糖酶水解乳糖。\n4. 肉制品：木瓜蛋白酶、菠萝蛋白酶嫩化。\n5. 酿造：淀粉酶、糖化酶、蛋白酶用于啤酒、黄酒、酱油。\n6. 焙烤：淀粉酶、木聚糖酶、脂肪酶改善面团和保鲜。\n7. 其他：葡萄糖氧化酶除氧、溶菌酶防腐、转谷氨酰胺酶改善质构。"}]};
@@ -511,6 +804,31 @@ const SUBJECTS = {
   eng:{key:'eng', name:'食品工程原理', short:'食工', mark:'工', tag:'食品工程原理总题库', en:'FOOD ENGINEERING · 期末', prefix:'g-', bank:BANK_ENG, essay:[],
     typeOverride:{essay:{name:'计算题', icon:'算', desc:'写出步骤，对照参考答案'}}}
 };
+const EXAM_INFO = {
+  chem:{iso:'2026-12-30T15:45:00+08:00', month:12, day:30, wd:'周三', dateText:'12 月 30 日', time:'15:45', timeCn:'下午 3:45', room:'42-223'},
+  eng:{iso:'2027-01-07T15:45:00+08:00', month:1, day:7, wd:'周四', dateText:'1 月 7 日', time:'15:45', timeCn:'下午 3:45', room:'42-218'},
+  safety:{iso:'2027-01-11T15:45:00+08:00', month:1, day:11, wd:'周一', dateText:'1 月 11 日', time:'15:45', timeCn:'下午 3:45', room:'42-206'}
+};
+const EXAM_ORDER = ['chem','eng','safety'];
+function examInfo(k){ return EXAM_INFO[k] || EXAM_INFO.safety; }
+function examStatus(iso){
+  const now = Date.now(), t = new Date(iso).getTime();
+  if(now >= t) return {passed:true, days:0, label:'已考完'};
+  const cst = new Date(now + 8*3600000);
+  const a = Date.UTC(cst.getUTCFullYear(), cst.getUTCMonth(), cst.getUTCDate());
+  const bj = new Date(t + 8*3600000);
+  const b = Date.UTC(bj.getUTCFullYear(), bj.getUTCMonth(), bj.getUTCDate());
+  const d = Math.round((b-a)/86400000);
+  return {passed:false, days:d, label:d<=0?'今天开考':(d===1?'明天开考':'还有 '+d+' 天')};
+}
+function tickCountdowns(){
+  document.querySelectorAll('.js-cd').forEach(el=>{
+    const info = examStatus(el.dataset.iso);
+    el.textContent = info.label;
+    el.classList.toggle('urgent', !info.passed && info.days <= 10);
+    el.classList.toggle('done', info.passed);
+  });
+}
 function tInfo(t){ return (CUR.typeOverride && CUR.typeOverride[t]) || TYPES[t]; }
 let CUR = SUBJECTS.safety;
 let ITEMS = [], BYID = {}, COUNT = {}, TOTAL = 0, OBJECTIVE = 0;
@@ -655,8 +973,9 @@ function startPractice(typeOrIds, opts={}){
   if(opts.limit) ids = ids.slice(0, opts.limit);
   if(!ids.length){ toast('这里还没有题目'); return; }
 
+  const allSubj = ids.length && ids.every(id=>isSubjective(BYID[id]));
   state.p = {
-    ids, idx:0, answers:{}, done:{}, showAnswer:false, mode:opts.mode||'practice',
+    ids, idx:0, answers:{}, done:{}, showAnswer:allSubj, mode:opts.mode||'practice',
     title: opts.title || (Array.isArray(typeOrIds) ? '专项练习' : typeOrIds==='wrong' ? '错题重练' : typeOrIds==='star' ? '收藏夹' : typeOrIds==='all' ? '全部题目' : tInfo(typeOrIds).name),
     total: ids.length, started: Date.now(), remain: opts.minutes? opts.minutes*60 : 0
   };
@@ -703,15 +1022,16 @@ function fmtTime(s){ const m=Math.floor(s/60), sec=s%60; return String(m).padSta
    ========================================================= */
 function render(){
   const app=document.getElementById('app');
+  document.body.dataset.subj = CUR.key;
   document.querySelectorAll('#nav button').forEach(b=>{
     const v=b.dataset.view;
     b.classList.toggle('on', v===state.view || (v==='home'&&['quiz','result'].includes(state.view)));
   });
-  document.getElementById('themeBtn').textContent = document.documentElement.dataset.theme==='dark' ? '☀' : '☾';
+  document.getElementById('themeBtn').textContent = document.documentElement.dataset.theme==='dark' ? '日' : '夜';
   document.getElementById('totalFoot').textContent = TOTAL;
   document.getElementById('brandMark').textContent = CUR.mark;
-  document.getElementById('brandName').textContent = CUR.name;
-  document.getElementById('brandSub').textContent = CUR.en || 'FINAL REVIEW · 期末';
+  document.getElementById('brandName').textContent = '期末复习';
+  document.getElementById('brandSub').textContent = 'FINAL REVIEW · 三科题库';
   if(state.view==='home') app.innerHTML = viewHome();
   else if(state.view==='quiz') app.innerHTML = viewQuiz();
   else if(state.view==='result') app.innerHTML = viewResult();
@@ -734,73 +1054,91 @@ function viewHome(){
   const exams = store.exams.filter(e=>!e.subj || e.subj===CUR.key).slice(0,3);
   const wrongN = ITEMS.filter(q=>store.wrong[q.id]).length;
   const allTotal = Object.keys(SUBJECTS).reduce((s,k)=>s+subjItems(k).length,0);
-  const subjCards = Object.keys(SUBJECTS).map(k=>{
-    const s=SUBJECTS[k], st2=subjectStats(k), on=k===CUR.key;
-    return `<button class="subj-card ${on?'on':''}" onclick="setSubject('${k}')">
-      <div class="sc-top"><span class="sc-mark">${s.mark}</span><span class="sc-name">${s.name}</span>${on?'<span class="sc-now">当前</span>':''}</div>
-      <div class="sc-meta">${st2.total} 题 · 已练 ${st2.done} · 错题 ${st2.wrong}${st2.acc===null?'':` · 正确率 ${st2.acc}%`}</div>
-      <div class="bar"><i style="width:${st2.total?Math.round(st2.done/st2.total*100):0}%"></i></div>
-      <div class="sc-foot"><span>${s.tag}</span><b>${st2.total?Math.round(st2.done/st2.total*100):0}%</b></div>
+  const curExam = examInfo(CUR.key);
+
+  const examBoard = EXAM_ORDER.map(k=>{
+    const s=SUBJECTS[k], e=examInfo(k), es=examStatus(e.iso);
+    return `<li><button class="exam-item ${k===CUR.key?'on':''}" data-k="${k}" onclick="setSubject('${k}')">
+      <span class="ei-date"><b>${e.day}</b><small>${e.month} 月 · ${e.wd}</small></span>
+      <span class="ei-body"><span class="ei-name">${s.name}</span><span class="ei-where">${e.timeCn} · ${e.room} 教室</span></span>
+      <span class="ei-cd js-cd ${!es.passed&&es.days<=10?'urgent':''} ${es.passed?'done':''}" data-iso="${e.iso}">${es.label}</span>
+    </button></li>`;
+  }).join('');
+
+  const subjCards = Object.keys(SUBJECTS).map((k,i)=>{
+    const s=SUBJECTS[k], st2=subjectStats(k), on=k===CUR.key, e=examInfo(k);
+    const pct=st2.total?Math.round(st2.done/st2.total*100):0;
+    return `<button class="subj-card ${on?'on':''}" data-k="${k}" onclick="setSubject('${k}')">
+      <span class="sc-top"><span class="sc-mark">${s.mark}</span><span class="sc-index">${String(i+1).padStart(2,'0')}</span>${on?'<span class="sc-now">当前</span>':''}</span>
+      <span class="sc-name">${s.name}</span>
+      <span class="sc-en">${s.en}</span>
+      <span class="sc-exam"><span class="sc-exam-time">${e.dateText} ${e.wd} · ${e.time}</span><span class="sc-exam-room">${e.room}</span></span>
+      <span class="sc-meta">题库 ${st2.total} 题 · 已练 ${st2.done} · 错题 ${st2.wrong}${st2.acc===null?'':` · 正确率 ${st2.acc}%`}</span>
+      <span class="bar"><i style="width:${pct}%"></i></span>
+      <span class="sc-foot"><span>${s.tag}</span><b>${pct}%</b></span>
     </button>`;
   }).join('');
 
-  const cards = TYPE_ORDER.filter(t=>ITEMS.some(q=>q.type===t)).map(t=>{
+  const cards = TYPE_ORDER.filter(t=>ITEMS.some(q=>q.type===t)).map((t,i)=>{
     const ti = tInfo(t);
     const qs = ITEMS.filter(q=>q.type===t);
     const done = qs.filter(q=>store.rec[q.id]).length;
     const pct = qs.length?Math.round(done/qs.length*100):0;
-    return `<button class="type-card" onclick="startPractice('${t}')">
-      <div class="tc-top">
-        <span class="tc-icon">${ti.icon}</span>
-        <span>
-          <span class="tc-name" style="display:block">${ti.name}</span>
-          <span class="tc-count">${qs.length} 题</span>
-        </span>
-      </div>
-      <div class="tc-desc">${ti.desc}</div>
-      <div class="bar"><i style="width:${pct}%"></i></div>
-      <div class="tc-foot"><span>已练 ${done}/${qs.length}</span><b>${pct}%</b></div>
+    return `<button class="type-row" onclick="startPractice('${t}')">
+      <span class="tr-no">${String(i+1).padStart(2,'0')}</span>
+      <span class="tr-icon">${ti.icon}</span>
+      <span class="tr-main"><span class="tr-name">${ti.name}</span><span class="tr-desc">${ti.desc}</span></span>
+      <span class="tr-count"><b>${qs.length}</b><span>题</span></span>
+      <span class="tr-prog"><span class="bar"><i style="width:${pct}%"></i></span><span class="tr-stat">已练 ${done}/${qs.length} · ${pct}%</span></span>
+      <span class="tr-arrow">→</span>
     </button>`;
   }).join('');
 
-  const searchHits = state.search.trim() ? ITEMS.filter(q=>
-      (q.stem||'').includes(state.search.trim()) || (q.answer||'').includes(state.search.trim())
-    ).slice(0,8) : [];
   return `
   <section class="hero">
-    <div class="subj-switch">
-      ${Object.keys(SUBJECTS).map(k=>`<button class="subj-pill ${k===CUR.key?'on':''}" onclick="setSubject('${k}')"><b>${SUBJECTS[k].short}</b><span>${subjItems(k).length} 题</span></button>`).join('')}
-    </div>
-    <h1>三门课一套刷<br><em>把考点刷成肌肉记忆</em></h1>
-    <p>${allTotal} 道题 · ${TYPE_ORDER.filter(t=>ITEMS.some(q=>q.type===t)).length} 种题型 · 三门课独立记录错题与掌握度，本机保存进度</p>
-    <div class="hero-actions">
-      <button class="btn primary" onclick="startPractice('single')">开始刷单选题 →</button>
-      <button class="btn ghost" onclick="startExam()">模拟考试 30 题</button>
-      <button class="btn ghost" onclick="startPractice('wrong')">错题重练 ${wrongN?`(${wrongN})`:''}</button>
-    </div>
-    <div class="hero-stats">
-      <div><b>${todayN}</b><span>今日已练</span></div>
-      <div><b>${acc}<small style="font-size:13px">%</small></b><span>客观题正确率</span></div>
-      <div><b>${st}<small style="font-size:13px">天</small></b><span>连续打卡</span></div>
-      <div><b>${answered}<small style="font-size:13px">/${TOTAL}</small></b><span>累计作答</span></div>
-    </div>
-    <div class="search-wrap">
-      <div class="search-box">
-        <span style="opacity:.7">⌕</span>
-        <input id="searchInput" placeholder="搜索题干或答案关键词，如「黄曲霉毒素」" value="${esc(state.search)}" oninput="onSearch(this.value)">
-        <button class="icon-btn" style="width:26px;height:26px;border-radius:8px;background:rgba(255,255,255,.15);border-color:rgba(255,255,255,.2);color:#fff;${state.search?'':'display:none'}" id="searchClear" onclick="clearSearch()">×</button>
+    <div class="hero-copy">
+      <div class="hero-top"><span class="eyebrow">FINAL REVIEW · 2026 秋</span></div>
+      <span class="seal" aria-hidden="true">期末<br>复习</span>
+      <h1>把书读薄，<br>把题<span class="hl">做透</span>。</h1>
+      <p class="hero-sub">食品安全学、食品化学、食品工程原理，三科 <b>${allTotal}</b> 道题。按题型刷、按错题补，把不会的题一题一题留下来。</p>
+      <div class="hero-actions">
+        <button class="btn solid" onclick="startPractice('single')">开始刷题 <span class="ar">→</span></button>
+        <button class="btn line" onclick="startExam()">30 题模拟考</button>
+        <button class="btn text" onclick="startPractice('wrong')" ${wrongN?'':'disabled'}>错题重练${wrongN?` (${wrongN})`:''}</button>
       </div>
-      <div id="searchHits">${searchHitsHTML(state.search)}</div>
+      <p class="hero-current">当前题库：<b>${CUR.name}</b> · ${TOTAL} 题 · 本场考试 <em>${curExam.dateText} ${curExam.time}，${curExam.room} 教室</em></p>
     </div>
+    <aside class="exam-board" aria-label="考试日程">
+      <div class="eb-head"><h2>考试日程</h2><span class="eb-kicker">EXAM TIMETABLE</span></div>
+      <ol class="exam-list">${examBoard}</ol>
+      <p class="eb-foot">点击任一科目，可切换对应题库。考试安排如有调整，以教务最新通知为准。</p>
+    </aside>
   </section>
 
-  <div class="section-head"><h2>考试科目</h2><span>点击切换，记录互不干扰</span></div>
+  <div class="ledger">
+    <div class="ledger-item"><span class="lg-label">今日已练</span><b class="lg-val">${todayN}<small>题</small></b></div>
+    <div class="ledger-item"><span class="lg-label">客观题正确率</span><b class="lg-val">${acc}<small>%</small></b></div>
+    <div class="ledger-item"><span class="lg-label">连续打卡</span><b class="lg-val">${st}<small>天</small></b></div>
+    <div class="ledger-item"><span class="lg-label">累计作答</span><b class="lg-val">${answered}<small>/${TOTAL}</small></b></div>
+  </div>
+
+  <div class="search-panel">
+    <span class="sp-label">题库检索</span>
+    <div class="search-box">
+      <span class="sp-icon" aria-hidden="true">⌕</span>
+      <input id="searchInput" placeholder="搜索题干或答案关键词，如「黄曲霉毒素」" value="${esc(state.search)}" oninput="onSearch(this.value)">
+      <button class="sp-clear" id="searchClear" onclick="clearSearch()" style="${state.search?'':'display:none'}">清除</button>
+    </div>
+  </div>
+  <div id="searchHits">${searchHitsHTML(state.search)}</div>
+
+  <div class="section-head"><span class="sh-no">01</span><h2>选择科目</h2><span class="sh-sub">三科独立记录，点击卡片切换</span></div>
   <div class="subj-cards">${subjCards}</div>
 
-  <div class="section-head"><h2>${CUR.name} · 按题型练习</h2><span>点击卡片直接开始</span>
-    <button class="link" onclick="startPractice('all',{shuffle:true})">随机全部 →</button>
+  <div class="section-head"><span class="sh-no">02</span><h2>${CUR.name} · 按题型练习</h2><span class="sh-sub">共 ${TOTAL} 题 · 点击直接开始</span>
+    <button class="link" onclick="startPractice('all',{shuffle:true})">随机练全部 →</button>
   </div>
-  <div class="cards">${cards}</div>
+  <div class="type-list">${cards}</div>
 
   <div class="two-col">
     <div class="panel">
@@ -828,12 +1166,13 @@ function viewHome(){
 function searchHitsHTML(v){
   v=(v||'').trim();
   if(!v) return '';
-  const hits=ITEMS.filter(q=>(q.stem||'').includes(v)||(q.answer||'').includes(v)).slice(0,8);
-  if(!hits.length) return `<div class="panel" style="margin-top:8px;padding:6px"><div class="empty">没有找到「${esc(v)}」，换个关键词试试</div></div>`;
-  return `<div class="panel" style="margin-top:8px;padding:8px">
-    ${hits.map(q=>`<div class="list-item" style="border:0;padding:9px 10px" onclick="startPractice(['${q.id}'],{title:'搜索回顾'})">
-      <div class="li-main"><div class="li-stem">${esc(q.stem)}</div>
-      <div class="li-sub"><span class="badge">${typeName(q)}</span><span class="li-ans">${esc(shortAns(q))}</span></div></div>
+  const hits=ITEMS.filter(q=>String(q.stem||'').includes(v)||String(answerText(q)||'').includes(v)||String(shortAns(q)||'').includes(v)).slice(0,8);
+  if(!hits.length) return `<div class="search-hits"><div class="empty">没有找到「${esc(v)}」，换个关键词试试</div></div>`;
+  return `<div class="search-hits">
+    ${hits.map(q=>`<div class="hit-item" onclick="startPractice(['${q.id}'],{title:'搜索回顾'})">
+      <span class="badge">${typeName(q)}</span>
+      <span class="hit-main"><span class="hit-stem">${esc(q.stem)}</span><span class="hit-ans">${esc(shortAns(q))}</span></span>
+      <span class="hit-arrow">→</span>
     </div>`).join('')}
   </div>`;
 }
@@ -859,6 +1198,7 @@ function curQ(){ return state.p ? BYID[state.p.ids[state.p.idx]] : null; }
 
 function viewQuiz(){
   const p=state.p; if(!p) return '<div class="empty">没有题目</div>';
+  const ex=examInfo(CUR.key);
   const q=curQ();
   const done=!!p.done[q.id];
   const ans=p.answers[q.id];
@@ -943,7 +1283,7 @@ function viewQuiz(){
   return `
   <div class="quiz-head">
     <button class="back-btn" onclick="quitQuiz()">←</button>
-    <div class="quiz-title">${esc(p.title)}<small>${p.mode==='exam'?'模拟考试 · 交卷后统一判分':isSubjective(q)?(q.type==='essay'?(CUR.key==='eng'?'计算题 · 参考答案已展开，直接下一题即可':'开放题 · 参考答案已展开，直接下一题即可'):'背诵卡 · 可看答案，也可直接下一题'):'练习模式 · 答完即时反馈，可直接跳过'}</small></div>
+    <div class="quiz-title">${esc(p.title)}<small>${CUR.name} · ${ex.dateText} ${ex.time} · ${ex.room} 教室 · ${p.mode==='exam'?'模拟考试 · 交卷后统一判分':isSubjective(q)?(q.type==='essay'?(CUR.key==='eng'?'计算题 · 参考答案已展开，直接下一题即可':'开放题 · 参考答案已展开，直接下一题即可'):q.type==='short'?'简答题 · 参考答案已展开，直接下一题即可':'名词解释 · 参考答案已展开，直接下一题即可'):'练习模式 · 答完即时反馈，可直接跳过'}</small></div>
     <div class="quiz-tools">
       ${p.mode==='exam'?`<span class="timer ${p.remain<=300?'low':''}" id="timer">${fmtTime(p.remain)}</span>
         <button class="switch" onclick="state.showPalette=!state.showPalette;render()">答题卡</button>`:''}
@@ -1149,7 +1489,7 @@ function viewResult(){
     <h2>${title}</h2>
     <p class="sub">${esc(r.title)} · 共 ${r.total} 题 · 作答 ${r.answered} 题</p>
     <div class="res-stats">
-      <div><b style="color:var(--brand)">${r.ok}</b><span>答对</span></div>
+      <div><b style="color:var(--accent)">${r.ok}</b><span>答对</span></div>
       <div><b style="color:var(--red)">${Math.max(r.answered-r.ok,0)}</b><span>答错</span></div>
       <div><b>${r.total-r.answered}</b><span>未作答</span></div>
     </div>
@@ -1223,7 +1563,7 @@ function viewStats(){
   }).join('');
 
   return `
-  <div class="page-head"><h1>学习统计</h1><p>当前科目：${CUR.name} · 只统计本机作答记录，换设备不会同步。</p></div>
+  <div class="page-head"><h1>学习统计</h1><p>当前科目：${CUR.name} · 考试 ${examInfo(CUR.key).dateText} ${examInfo(CUR.key).time} · ${examInfo(CUR.key).room} 教室 · 只统计本机作答记录，换设备不会同步。</p></div>
   <div class="filter-row">${Object.keys(SUBJECTS).map(k=>`<button class="chip ${k===CUR.key?'on':''}" onclick="setSubject('${k}');go('stats')">${SUBJECTS[k].name}</button>`).join('')}</div>
   <div class="stat-grid">
     <div class="stat-box"><b>${objQs.length}</b><span>客观题已作答</span></div>
@@ -1255,11 +1595,12 @@ function toggleTheme(){
   const next=document.documentElement.dataset.theme==='dark'?'light':'dark';
   document.documentElement.dataset.theme=next;
   store.theme=next; save();
-  document.getElementById('themeBtn').textContent=next==='dark'?'☀':'☾';
+  document.getElementById('themeBtn').textContent=next==='dark'?'日':'夜';
 }
 function afterRender(){
   const el=document.getElementById('searchInput');
   if(el && state.search){ el.focus(); el.setSelectionRange(el.value.length,el.value.length); }
+  tickCountdowns();
 }
 document.addEventListener('keydown',e=>{
   if(state.view!=='quiz'||!state.p) return;
@@ -1290,6 +1631,7 @@ document.addEventListener('keydown',e=>{
   document.documentElement.dataset.theme = store.theme==='dark'?'dark':'light';
   resetToday();
   render();
+  setInterval(tickCountdowns, 30000);
 })();
 </script>
 </body>
