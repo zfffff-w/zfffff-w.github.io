@@ -1,0 +1,26 @@
+name: update-site
+on:
+  push:
+    paths:
+      - '.tmp_parts/**'
+  workflow_dispatch:
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Rebuild index.html
+        run: |
+          ls .tmp_parts/part*.b64 >/dev/null 2>&1 || { echo "no parts"; exit 0; }
+          cat .tmp_parts/part*.b64 | tr -d '\n' | base64 -d > /tmp/site.gz
+          gunzip -t /tmp/site.gz || { echo "incomplete archive, waiting"; exit 0; }
+          gunzip -c /tmp/site.gz > index.html
+      - name: Commit
+        run: |
+          if git diff --quiet -- index.html; then echo "no change"; exit 0; fi
+          git config user.name "site-bot"
+          git config user.email "site-bot@users.noreply.github.com"
+          git add index.html
+          git commit -m "[skip ci] update index.html"
+          git pull --rebase || true
+          git push
