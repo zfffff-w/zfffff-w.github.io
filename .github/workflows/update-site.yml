@@ -1,0 +1,24 @@
+name: update-site
+on:
+  push:
+    paths:
+      - '.tmp_parts/go.txt'
+permissions:
+  contents: write
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch and verify page
+        run: |
+          curl -fsSL --retry 3 -o /tmp/new.html "https://aka.doubaocdn.com/s/aU9uln7vRU"
+          echo "0b7b296baf740eff2c72a6fe7aa5a0c05c908f7aa6574856be32a5d18049a24b  /tmp/new.html" | sha256sum -c -
+          cp /tmp/new.html index.html
+      - name: Commit
+        run: |
+          git config user.name "site-bot"
+          git config user.email "site-bot@users.noreply.github.com"
+          git add index.html
+          git commit -m "Fix fill-in blanks and answer variants display"
+          git push
