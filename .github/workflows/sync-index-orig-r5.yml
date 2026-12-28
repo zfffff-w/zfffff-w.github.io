@@ -1,0 +1,27 @@
+name: Sync index orig r5
+
+on:
+  push:
+    paths:
+      - '.github/workflows/sync-index-orig-r5.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch and verify index
+        run: |
+          curl -fsSL --retry 5 --retry-all-errors 'https://aka.doubaocdn.com/s/lqop93FgP0' -o index.html.new
+          echo 'da8a5a2c3d0f337742114d475c0d0c91f1a7896df9d836ec859992b67d703ad7  index.html.new' | sha256sum -c -
+          mv index.html.new index.html
+          wc -c index.html
+      - name: Commit
+        run: |
+          git config user.name 'index-sync'
+          git config user.email 'index-sync@users.noreply.github.com'
+          git add index.html
+          if git diff --cached --quiet; then echo 'no changes'; else git commit -m 'fix: restore original stems and safety answers from source docx' && git pull --rebase origin main && git push; fi
