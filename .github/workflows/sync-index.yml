@@ -1,0 +1,24 @@
+name: sync-index
+on:
+  push:
+    paths:
+      - '.github/workflows/sync-index.yml'
+permissions:
+  contents: write
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: fetch new index
+        run: |
+          curl -L -sS "https://aka.doubaocdn.com/s/wf3ZsRUd7V" -o index.html
+          ls -l index.html
+          head -c 80 index.html
+      - name: commit and push
+        run: |
+          git config user.name "sync-bot"
+          git config user.email "sync-bot@users.noreply.github.com"
+          git add index.html
+          git diff --cached --quiet || git commit -m "chore: update index.html (v5 errata)"
+          git push
