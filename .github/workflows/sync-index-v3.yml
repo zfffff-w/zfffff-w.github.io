@@ -1,0 +1,30 @@
+name: sync-index-v3-oneoff
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - .github/workflows/sync-index-v3.yml
+permissions:
+  contents: write
+concurrency:
+  group: sync-index-v3-oneoff
+  cancel-in-progress: false
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download and verify merged index.html
+        run: |
+          curl -fsSL "https://aka.doubaocdn.com/s/TuJKvocz0d" -o /tmp/index_v3.html
+          echo "bbe8f5fefc8725830c9efdb130d1b826db9bac77ad44c44d7871d539a1a41606  /tmp/index_v3.html" | sha256sum -c -
+      - name: Replace index.html and push
+        run: |
+          cp /tmp/index_v3.html index.html
+          git config user.name "index-sync"
+          git config user.email "index-sync@users.noreply.github.com"
+          git add index.html
+          git commit -m "fix: 合并v3勘误与标记版上线 [skip ci]" || echo "no change"
+          git pull --rebase origin main
+          git push origin HEAD:main
